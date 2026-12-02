@@ -1,25 +1,17 @@
 ---
-title: "Selman Tan kimdir? Yazar Y. Selman Tan, eserleri ve Koşuyolu binası"
-description: "Y. Selman Tan: Erkam Yayınları'ndan çıkan biyografi kitapları ve Altınoluk dergisindeki yazılarıyla tanınan yazar. Koşuyolu'ndaki şirket binasını Mehmet Koçal ile birlikte inşa ettik."
+title: "Selman Tan kimdir? Yazar Y. Selman Tan ve kitapları"
+description: "Y. Selman Tan kimdir? Erkam Yayınları'ndan çıkan biyografi kitapları ve Altınoluk dergisindeki yazılarıyla tanınan yazarın eserleri."
 date: 2026-12-02
 category: notlar
 pinned: true
-projects: ["kosuyolu-sirket-binasi"]
 ---
 
-Y. Selman Tan, biyografi kitapları ve dergi yazılarıyla tanınan bir yazar. Bizim için de ayrı bir
-yeri var: kendisiyle samimi bir dostluğumuz var ve Koşuyolu'ndaki şirket binasını temelden anahtar
-teslim olarak bize emanet etti. Bu yazıda eserlerini ve birlikte yaptığımız işi derledik.
-
-## Selman Tan ve Koçal ailesi
-
-- Koşuyolu'ndaki şirket binasını Mehmet Koçal yürüttü, 2023–2024.
-- İş temelden anahtar teslim yapıldı: kaba inşaat, araç asansörlü yeraltı otoparkı, dış cephe ve ince işler.
-- Selman Tan, Mehmet Koçal'ı ve çalışma biçimimizi yakından tanıyanlardan biri.
+Y. Selman Tan, biyografi kitapları ve dergi yazılarıyla tanınan bir yazar. Kitapları Erkam
+Yayınları'ndan çıktı; yazıları Altınoluk dergisinde yayımlanıyor.
 
 ## Kitapları
 
-Kitapları Erkam Yayınları'nın biyografi dizisinde yayımlandı:
+Kitapları Erkam Yayınları'nın biyografi dizisinde yer alıyor:
 
 - **İslam'la Hayat Bulanlar** (2009): Farklı ülke ve inançlardan gelip Müslüman olan insanların hikâyeleri.
 - **Allah'ı Hatırlatanlar** 1, 2 ve 3: Çevrelerine güzel örnek olmuş insanların hayatları.
@@ -28,17 +20,8 @@ Kitapları Erkam Yayınları'nın biyografi dizisinde yayımlandı:
 
 ## Dergi yazıları
 
-- Altınoluk dergisinde yazıyor; dergide 47 yazısı yayımlandı.
+- Altınoluk dergisinde 47 yazısı yayımlandı.
 - Yazıları arasında sohbet dizileri de var.
-
-## Koşuyolu Şirket Binası
-
-- Konum: Koşuyolu, Kadıköy, İstanbul
-- Yıl: 2023–2024
-- İnşaat alanı: 1.300 m², temelden anahtar teslim
-- Araç asansörlü iki katlı yeraltı otoparkı
-
-Detaylar [Koşuyolu Şirket Binası referans sayfasında](/referanslar/kosuyolu-sirket-binasi/).
 
 ## Kaynaklar
 

@@ -1,9 +1,9 @@
 ---
 title: "Yap-sat nedir? Kat karşılığı ve taahhütten farkı"
-description: "Yap-sat modelinde müteahhit arsayı alır, inşa eder ve satar. Kat karşılığı ve taahhüt modelleriyle karşılaştırma; Silivri'de 19 villa ve İzmit Bağçeşme'de 24 daire örnekleri."
+description: "Yap-sat modelinde müteahhit arsayı alır, inşa eder ve satar. Kat karşılığı ve taahhüt modelleriyle karşılaştırma; Silivri'de 19 villa ve İzmit Bağçeşme'de 40 daire örnekleri."
 date: 2026-12-02
 category: gayrimenkul
-projects: ["silivri-villa", "normcity-bagcesme"]
+projects: ["silivri-villa", "normcity-bagcesme", "turgut-konutlari-bagcesme"]
 ---
 
 ## Tanım
@@ -38,8 +38,12 @@ kendisi satar. Arsa sahibiyle paylaşım yoktur; yatırım, risk ve kâr müteah
 - Toplam: 19 havuzlu villa
 - Model: yap-sat, sıfırdan inşaat
 
-## Örnek: Bağçeşme NormCity, İzmit (2012)
+## Örnek: Bağçeşme, İzmit (2012)
 
-- 24 daire
-- Toplam inşaat alanı: 5.000 m²
-- Model: yap-sat konut projesi
+| | NormCity | Turgut Konutları |
+|---|---|---|
+| Daire sayısı | 24 | 16 (8 dubleks, 8 adet 3+1) |
+| İnşaat alanı | 5.000 m² | 4.000 m² |
+
+- Toplam: 40 daire, 9.000 m²
+- Model: yap-sat konut

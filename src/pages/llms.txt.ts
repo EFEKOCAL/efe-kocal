@@ -3,6 +3,7 @@ import { getCollection } from "astro:content";
 import { CATEGORIES, CONTACT, SITE } from "../config";
 import { SERVICES } from "../data/services";
 import { isPublished } from "../lib/posts";
+import { DINAR } from "../data/dinar";
 
 // /llms.txt — yapay zekâ arama motorları için sitenin düz metin özeti (llmstxt.org önerisi).
 export const GET: APIRoute = async ({ site }) => {
@@ -18,6 +19,7 @@ export const GET: APIRoute = async ({ site }) => {
     "",
     `Bölge: ${SITE.area}. Telefon/WhatsApp: ${CONTACT.phone} (${CONTACT.phoneLabel}). E-posta ve keşif formu: iletişim sayfasında.`,
     "",
+    ...(DINAR.ACTIVE ? ["## Aktif iş", `- [${DINAR.title}](${abs(DINAR.path)}): ${DINAR.short}`, ""] : []),
     "## Hizmetler",
     ...SERVICES.map((s) => `- [${s.title}](${abs(`/yapi/${s.slug}/`)}): ${s.short}`),
     "",

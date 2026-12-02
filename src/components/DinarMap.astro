@@ -1,0 +1,81 @@
+---
+/*
+ * Dinar arsası: uydu görüntüsü üzerine kendi işaretlemelerimiz.
+ * Koordinatlar görselin piksel düzleminde (734 x 532). Kuzey yukarıda.
+ * Ölçek: 170 m cephe ≈ 181 px → ~0,94 m/px.
+ * compact: ana sayfa kartı için yalnızca parsel ve cephe.
+ */
+import { Image } from "astro:assets";
+import { DINAR as D } from "../data/dinar";
+
+const { compact = false, eager = false } = Astro.props as { compact?: boolean; eager?: boolean };
+
+const W = 734, H = 532;
+const parcel = [[263, 222], [436, 271], [355, 355], [260, 249]];
+const [A, B] = [parcel[0], parcel[1]];
+// cephe ölçü çizgisi: kenarın yol tarafına (kuzeye) kaydırılmış paraleli
+const len = Math.hypot(B[0] - A[0], B[1] - A[1]);
+const nx = (B[1] - A[1]) / len, ny = -(B[0] - A[0]) / len; // kuzeye bakan normal
+const off = 16;
+const A2 = [A[0] + nx * off, A[1] + ny * off], B2 = [B[0] + nx * off, B[1] + ny * off];
+const angle = (Math.atan2(B[1] - A[1], B[0] - A[0]) * 180) / Math.PI;
+const mid = [(A2[0] + B2[0]) / 2 + nx * 4, (A2[1] + B2[1]) / 2 + ny * 4];
+const center = [330, 280];
+
+const pct = (x: number, y: number) => `left:${((x / W) * 100).toFixed(2)}%;top:${((y / H) * 100).toFixed(2)}%`;
+
+// Yakındaki noktalar (görseldeki yerleri)
+const spots = [
+  { x: 553, y: 112, label: "Otogar", dist: "~200 m" },
+  { x: 640, y: 88, label: "Devlet Hastanesi", dist: "~300 m" },
+  { x: 168, y: 128, label: "Kavşak", dist: "Çivril · Keçiborlu" },
+];
+
+// Şehir yönleri: arsadan gerçek pusula açısı (kuzey = 0°), görsel kenarına yerleştirilir
+const cities = [
+  { name: "Afyonkarahisar", km: "110 km", deg: 24 },
+  { name: "Konya", km: "286 km", deg: 96 },
+  { name: "Isparta", km: "60 km", deg: 132 },
+  { name: "Burdur · Antalya", km: "58 · 183 km", deg: 160 },
+  { name: "Çardak Hvl. · Denizli", km: "60 · 111 km", deg: 245 },
+  { name: "Çivril · Uşak", km: "56 · 113 km", deg: 312 },
+];
+const ix = 70, iy = 44; // kenardan iç boşluk (px)
+const edge = cities.map((c) => {
+  const r = (c.deg * Math.PI) / 180;
+  const dx = Math.sin(r), dy = -Math.cos(r);
+  // arsa merkezinden o yöne giden ışının iç dikdörtgeni kestiği nokta
+  const tx = dx > 0 ? (W - ix - center[0]) / dx : dx < 0 ? (ix - center[0]) / dx : Infinity;
+  const ty = dy > 0 ? (H - iy - center[1]) / dy : dy < 0 ? (iy - center[1]) / dy : Infinity;
+  const t = Math.min(tx, ty);
+  const x = center[0] + dx * t, y = center[1] + dy * t;
+  return { ...c, style: pct(x, y), side: x > W * 0.6 ? "r" : x < W * 0.4 ? "l" : "c" };
+});
+---
+
+<figure class:list={["dmap", { "dmap-compact": compact }]}>
+  <Image src={D.image} alt={D.imageAlt} widths={compact ? [500, 900] : [800, 1400]} sizes={compact ? "(max-width: 980px) 100vw, 460px" : "(max-width: 1200px) 100vw, 1160px"} loading={eager ? "eager" : "lazy"} />
+  <svg class="dmap-svg" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <marker id={compact ? "tk-c" : "tk"} viewBox="0 0 2 10" refX="1" refY="5" markerWidth="2" markerHeight="10" orient="auto"><rect width="2" height="10" fill="#fff" /></marker>
+    </defs>
+    <polygon class="dmap-parcel" points={parcel.map((p) => p.join(",")).join(" ")} />
+    <line class="dmap-dim" x1={A2[0]} y1={A2[1]} x2={B2[0]} y2={B2[1]} marker-start={`url(#${compact ? "tk-c" : "tk"})`} marker-end={`url(#${compact ? "tk-c" : "tk"})`} />
+    {!compact && spots.slice(0, 2).map((s) => <line class="dmap-link" x1={B[0] - 6} y1={B[1] - 4} x2={s.x} y2={s.y + 12} />)}
+  </svg>
+  <span class="dmap-front" style={`${pct(mid[0], mid[1])};transform:translate(-50%,-50%) rotate(${angle.toFixed(1)}deg)`}>170 m cephe</span>
+  <span class="dmap-parcel-label" style={pct(345, 288)}>
+    <strong>10.554 m²</strong>
+    {!compact && <small>1289 ada 1 parsel</small>}
+  </span>
+  {!compact && spots.map((s) => (
+    <span class="dmap-spot" style={pct(s.x, s.y)}><b>{s.label}</b><i>{s.dist}</i></span>
+  ))}
+  {!compact && edge.map((c) => (
+    <span class:list={["dmap-city", `dmap-city-${c.side}`]} style={c.style}>
+      <span class="dmap-arrow" style={`transform:rotate(${c.deg}deg)`} aria-hidden="true">↑</span>
+      <span><b>{c.name}</b><i>{c.km}</i></span>
+    </span>
+  ))}
+  {!compact && <span class="dmap-north" aria-hidden="true">K ↑</span>}
+</figure>

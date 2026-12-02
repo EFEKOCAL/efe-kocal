@@ -21,9 +21,9 @@ const og = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" vi
   <rect x="80" y="80" width="84" height="84" rx="18" fill="#26241f" stroke="#ffffff" stroke-opacity="0.08"/>
   <text x="122" y="136" text-anchor="middle" font-family="Georgia" font-weight="700" font-size="38" fill="${copper}">EK</text>
   <text x="80" y="300" font-family="Georgia" font-size="96" fill="${cream}">Efe Koçal</text>
-  <text x="82" y="370" font-family="Segoe UI" font-weight="600" font-size="30" letter-spacing="5" fill="${copper}">TAAHHÜT · DEKORASYON · GAYRİMENKUL</text>
+  <text x="82" y="370" font-family="Segoe UI" font-weight="600" font-size="30" letter-spacing="5" fill="${copper}">İNŞAAT · TAAHHÜT · GAYRİMENKUL</text>
   <line x1="80" y1="470" x2="1120" y2="470" stroke="#ffffff" stroke-opacity="0.14"/>
-  <text x="80" y="530" font-family="Segoe UI" font-size="28" fill="${cream}" fill-opacity="0.72">2005'ten bu yana · İstanbul · Kocaeli · Sakarya · Erbil</text>
+  <text x="80" y="530" font-family="Segoe UI" font-size="28" fill="${cream}" fill-opacity="0.72">1999'dan bu yana · İstanbul · Kocaeli · Sakarya · Erbil</text>
 </svg>`;
 
 const icon = (size) => `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 64 64">

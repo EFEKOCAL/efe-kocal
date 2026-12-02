@@ -21,9 +21,8 @@ const steps = [
 
 /* Referanslardan derlenen rakamlar. Yeni referans geldikçe güncelle. */
 const figures = [
-  { v: "2005–2024", d: "Referans yılları" },
-  { v: String(all.length), d: "Referans iş" },
-  { v: "9", d: "Carrefour ve Champion mağazası" },
+  { v: "1999'dan beri", d: "Deprem sonrası güçlendirmeden bugüne, devam eden işlerle" },
+  { v: "9", d: "Carrefour mağazası ve ChampionSA marketi, toplam" },
   { v: "60.000 m²", d: "Tek projede kapalı otopark (Carrefour Maltepe)" },
   { v: "68", d: "Daire kentsel dönüşüm (Suadiye, Hendek)" },
   { v: "19", d: "Havuzlu yap-sat villa (Silivri)" },
@@ -43,11 +42,11 @@ const jsonLd = {
 };
 ---
 
-<Base title="Yapı & Gayrimenkul" description="Taahhüt & inşaat, dış cephe, ince işler & boya, dekorasyon & iç mimari ve gayrimenkul geliştirme. 2005–2024 arası referanslar." jsonLd={jsonLd}>
+<Base title="Yapı & Gayrimenkul" description="İnşaat, taahhüt ve gayrimenkul geliştirme; dış cephe, ince işler ve dekorasyon. 1999 depremi sonrası güçlendirmeden bugüne referanslar." jsonLd={jsonLd}>
   <PageHeader
     eyebrow="Yapı & Gayrimenkul"
-    title="Taahhüt, cephe, ince işler, dekorasyon ve gayrimenkul geliştirme."
-    lead={`2005–2024 arasında ${all.length} referans: AVM ve mağaza, otel, okul, hastane, villa, kentsel dönüşüm.`}
+    title="İnşaat, taahhüt ve gayrimenkul geliştirme."
+    lead="1999 depremi sonrasından bugüne, devam eden işlerle: AVM ve mağaza, otel, orduevi, okul, hastane, villa, kentsel dönüşüm. Dış cephe, ince işler ve dekorasyon da hizmetlerimiz arasında."
   >
     <div class="hero-cta" style="margin-bottom:0">
       <a href={url("/iletisim/")} class="btn">Keşif talep et</a>

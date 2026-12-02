@@ -1,8 +1,9 @@
 ---
-title: "Carrefour ve Champion Mağazaları"
+title: "Carrefour Mağazaları ve ChampionSA Marketleri"
+seoTitle: "CarrefourSA Mağazaları ve ChampionSA Marketleri — Cephe, Otopark ve AVM Dekorasyonu"
 categories: [cephe, ince, dekorasyon, taahhut]
 era: aile
-summary: "2005–2006 yıllarında İstanbul, Ankara, Adana ve İzmit'te 9 Carrefour ve Champion mağazasında dış ve iç cephe, açık ve kapalı otopark tadilatı ve AVM dekorasyonu."
+summary: "2005–2006 yıllarında İstanbul, Ankara, Adana ve İzmit'te Carrefour mağazaları ve ChampionSA marketlerinde, toplam 9 noktada dış ve iç cephe, açık ve kapalı otopark tadilatı ve AVM dekorasyonu."
 location: "İstanbul, Ankara, Adana, İzmit"
 year: "2005–2006"
 client: "CarrefourSA"
@@ -15,6 +16,7 @@ scope:
   - "Boya ve yağlı boya"
   - "Mobilya işleri"
   - "Bowling salonu yenileme"
+  - "ChampionSA marketleri (2007'den itibaren CarrefourSA Express)"
 featured: true
 order: 1
 images: ["./carrefour/maltepe-1.jpg", "./carrefour/maltepe-2.jpg"]
@@ -66,8 +68,10 @@ credits:
 - AVM iç ve dış cephe
 - Parvi alanı yağlı boya uygulaması
 
-## Champion Mağazaları — İstanbul
+## ChampionSA Marketleri — İstanbul
 
-- Champion Maltepe
-- Champion İstinye
-- Champion Kurtuluş
+[ChampionSA](/blog/championsa-neydi/): CarrefourSA'nın market formatı; 2007'de adı CarrefourSA Express oldu.
+
+- ChampionSA Maltepe
+- ChampionSA İstinye
+- ChampionSA Kurtuluş

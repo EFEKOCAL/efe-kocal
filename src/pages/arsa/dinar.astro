@@ -1,0 +1,165 @@
+---
+import Base from "../../layouts/Base.astro";
+import CtaBand from "../../components/CtaBand.astro";
+import DinarMap from "../../components/DinarMap.astro";
+import RouteMap from "../../components/RouteMap.astro";
+import { CONTACT } from "../../config";
+import { DINAR as D } from "../../data/dinar";
+import { url, waLink } from "../../lib/url";
+
+// Paylaşım görseli: scripts/og-dinar.mjs ile üretilir (public/og-dinar.png)
+const og = url("/og-dinar.png");
+const pageUrl = new URL(url(D.path), Astro.site).href;
+const mapEmbed = `https://maps.google.com/maps?q=${D.lat},${D.lng}&z=16&t=k&output=embed`;
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "RealEstateListing",
+      name: D.title,
+      description: D.short,
+      url: pageUrl,
+      inLanguage: "tr-TR",
+      image: new URL(og, Astro.site).href,
+      about: {
+        "@type": "Place",
+        name: "Dinar 1289 ada 1 parsel",
+        geo: { "@type": "GeoCoordinates", latitude: D.lat, longitude: D.lng },
+        address: { "@type": "PostalAddress", addressLocality: "Dinar", addressRegion: "Afyonkarahisar", addressCountry: "TR" },
+      },
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Ana sayfa", item: new URL(url("/"), Astro.site).href },
+        { "@type": "ListItem", position: 2, name: "Dinar arsası", item: pageUrl },
+      ],
+    },
+  ],
+};
+---
+
+<Base title="Dinar'da kat karşılığı arsa, 10.554 m²" description={D.short} image={og} jsonLd={jsonLd}>
+  <article>
+    <header class="article-head">
+      <div class="wrap">
+        <a href={url("/")} class="back">← Ana sayfa</a>
+        <div class="tags">
+          <span class="tag tag-live">Aktif · Müteahhit aranıyor</span>
+          <span class="tag">Kat karşılığı</span>
+          <span class="tag">Afyonkarahisar / Dinar</span>
+        </div>
+        <h1>{D.title}</h1>
+        <p class="lead">
+          Arsa sahibi olarak Dinar'daki 1289 ada 1 parsel için kat karşılığı çalışacak müteahhit arıyoruz.
+          Düşündüğümüz proje: altta AVM, üstte konut, kapalı otopark.
+        </p>
+        <div class="hero-cta" style="margin:1.8em 0 0">
+          {CONTACT.whatsapp && <a href={waLink(D.waMessage)} class="btn btn-wa" target="_blank" rel="noopener">WhatsApp'tan görüşelim</a>}
+          <a href={D.mapsLink} class="btn btn-ghost" target="_blank" rel="noopener">Google Maps'te aç</a>
+        </div>
+      </div>
+    </header>
+
+    <div class="wrap">
+      <DinarMap eager />
+      <ul class="credits" style="margin-top:10px"><li>Görsel: {D.credit}. İşaretlemeler bize ait; şehir okları gerçek pusula yönünü gösterir.</li></ul>
+    </div>
+  </article>
+
+  <section class="section-tight section-dark">
+    <div class="wrap">
+      <dl class="figures figures-4">
+        {D.figures.map((f) => <div><dt>{f.value}</dt><dd>{f.label}</dd></div>)}
+      </dl>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap two-col">
+      <div>
+        <p class="eyebrow">Proje fikri</p>
+        <h2>Altta AVM, üstte konut</h2>
+        <p class="muted">İmar: emsal {D.imar.emsal}, Hmax {D.imar.hmax}. Bu, yaklaşık <strong>{D.imar.alan}</strong> emsal inşaat alanı demek. Kat ve daire sayısı, paylaşım oranı müteahhitle birlikte netleşir.</p>
+        <div class="stack" aria-label="Proje kurgusu: üstte konut, zeminde AVM, bodrumda kapalı otopark">
+          <div class="stack-row stack-home">
+            <strong>Konut katları</strong>
+            <span>Ağırlık 2+1, 3+1 ve daha büyük daireler. 1+1 az sayıda.</span>
+          </div>
+          <div class="stack-row stack-mall">
+            <strong>AVM / ticari katlar</strong>
+            <span>D320 ve otogar cephesi</span>
+          </div>
+          <div class="stack-row stack-park">
+            <strong>Kapalı otopark</strong>
+            <span>Bodrum kat</span>
+          </div>
+        </div>
+      </div>
+      <aside>
+        <p class="eyebrow">Tapu bilgileri</p>
+        <dl class="facts">{D.tapu.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+        <p class="small muted" style="margin-top:1em">Kaynak: TKGM Parsel Sorgu. Tapu ve imar belgeleri görüşmede paylaşılır.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="wrap">
+      <p class="eyebrow">Konum</p>
+      <h2>Dinar'ın giriş noktasında</h2>
+      <div class="loc-grid">
+        {D.location.map((l) => (
+          <div class="loc-item">
+            <h3>{l.title}</h3>
+            <p>{l.text}</p>
+          </div>
+        ))}
+      </div>
+      <p class="small muted" style="margin-top:1.4em">Mesafeler kuş uçuşu ve yaklaşıktır.</p>
+      <div class="map-frame">
+        <iframe src={mapEmbed} title="Dinar arsası konumu" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+      <p style="margin-top:1em"><a href={D.mapsLink} class="link-arrow" target="_blank" rel="noopener">Raptiyeli konumu Google Maps'te aç →</a></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <p class="eyebrow">Yol üstü</p>
+      <h2>Şehirlerarası trafik önünden geçiyor</h2>
+      <p class="muted" style="max-width:40em">Turuncu ve siyah hatlardaki şehirler arasında giden araçların en kısa yolu arsanın önündeki D320'den geçer.</p>
+      <div class="route-grid">
+        <RouteMap />
+        <aside>
+          <p class="eyebrow">Arsadan mesafeler</p>
+          <dl class="facts dist">
+            {D.distances.map(([c, km, t]) => <div><dt>{c}</dt><dd>{km} <span class="muted">· {t}</span></dd></div>)}
+          </dl>
+          <p class="small muted" style="margin-top:1em">Karayoluyla, yaklaşık. Dinar Otogarı'ndan Antalya ve Isparta başta olmak üzere şehirlerarası otobüs seferleri var.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="wrap">
+      <p class="eyebrow">Süreç</p>
+      <h2>Nasıl ilerliyoruz</h2>
+      <ol class="process process-light">
+        <li><h3>Yazın</h3><p>WhatsApp'tan ya da telefonla ulaşın.</p></li>
+        <li><h3>Yerinde görüşme</h3><p>Arsayı birlikte gezelim.</p></li>
+        <li><h3>Proje</h3><p>İmara göre kat ve daire planı.</p></li>
+        <li><h3>Oran</h3><p>Paylaşım yüz yüze konuşulur.</p></li>
+        <li><h3>Sözleşme</h3><p>Kat karşılığı sözleşme ve başlangıç.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <CtaBand
+    title="Bu arsa için teklifiniz mi var?"
+    text="Kat karşılığı çalışan müteahhitlerle görüşüyoruz. Yazın, arsayı birlikte gezelim."
+    wa={D.waMessage}
+  />
+</Base>

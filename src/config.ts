@@ -8,11 +8,11 @@ export const SITE = {
   description:
     "Mehmet Koçal'ın yılların taahhüt tecrübesi, Efe Koçal'ın mühendislik bakışı. Taahhüt, dış cephe, dekorasyon ve gayrimenkul geliştirme.",
   locale: "tr_TR",
-  role: "Bilgisayar Mühendisi · Yapı & Gayrimenkul",
+  role: "Bilgisayar Mühendisliği Öğrencisi · Yapı & Gayrimenkul",
   city: "İstanbul",
   district: "Üsküdar",
   area: "Sultantepe, Üsküdar, İstanbul", // sitede görünen konum (ofis adresi değil, bölge)
-  university: "", // örn: "… Üniversitesi, Bilgisayar Mühendisliği"
+  university: "Marmara Üniversitesi Bilgisayar Mühendisliği",
   // Google Search Console "HTML etiketi" doğrulama kodu (content="..." içindeki değer). DNS ile doğrulanırsa gerek yok.
   googleVerification: "",
 };
@@ -24,7 +24,7 @@ export const CONTACT = {
   whatsappMessage: "Merhaba, sizi efekocal.com siteniz üzerinden gördüm.",
   email: "efekocal00@gmail.com", // domain alınınca iletisim@efekocal.com yapılacak
   instagram: "", // "efekocal"
-  linkedin: "", //  "https://www.linkedin.com/in/..."
+  linkedin: "https://www.linkedin.com/in/efe-ko%C3%A7al-283760254/",
   github: "https://github.com/EFEKOCAL",
 };
 

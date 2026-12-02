@@ -21,6 +21,8 @@ const projects = defineCollection({
       location: z.string().optional(),
       year: z.string().optional(),
       client: z.string().optional(),
+      // İşveren adına tıklanınca açılacak site içi sayfa (ör. blog yazısı): "/blog/selman-tan-kimdir/"
+      clientLink: z.string().optional(),
       partner: z.string().optional(), // ortak yürütülen işlerde ortak firma, örn: "Elyapı"
       scope: z.array(z.string()).default([]),
       images: z.array(image()).default([]),
@@ -41,6 +43,8 @@ const blog = defineCollection({
       category: z.enum(["yapi", "gayrimenkul", "teknoloji", "notlar"]),
       cover: image().optional(),
       draft: z.boolean().default(false),
+      // true: blogda ve ana sayfada en üstte, "Öne çıkan" etiketiyle durur
+      pinned: z.boolean().default(false),
       // İlgili referansların dosya adları (ör. ["kosuyolu-sirket-binasi"]). İki yönlü link kurulur.
       projects: z.array(z.string()).default([]),
     }),

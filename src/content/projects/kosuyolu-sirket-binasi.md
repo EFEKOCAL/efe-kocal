@@ -1,10 +1,13 @@
 ---
 title: "Koşuyolu Şirket Binası"
+seoTitle: "Selman Tan Koşuyolu Şirket Binası — Araç Asansörlü Otopark, Anahtar Teslim"
 categories: [taahhut, cephe, ince]
 era: aile
-summary: "1.300 m² inşaat alanlı şirket binası; araç asansörlü iki katlı yeraltı otoparkıyla temelden anahtar teslim."
+summary: "Yazar Selman Tan için 1.300 m² inşaat alanlı şirket binası; araç asansörlü iki katlı yeraltı otoparkıyla temelden anahtar teslim."
 location: "Koşuyolu, Kadıköy, İstanbul"
 year: "2023–2024"
+client: "Selman Tan"
+clientLink: "/blog/selman-tan-kimdir/"
 scope:
   - "1.300 m² inşaat alanı"
   - "Temelden anahtar teslim"

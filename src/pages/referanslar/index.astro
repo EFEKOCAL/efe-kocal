@@ -1,0 +1,68 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import PageHeader from "../../components/PageHeader.astro";
+import ProjectCard from "../../components/ProjectCard.astro";
+import CtaBand from "../../components/CtaBand.astro";
+import { CATEGORIES } from "../../config";
+
+const projects = (await getCollection("projects")).sort((a, b) => a.data.order - b.data.order);
+// Bu kategoriler, henüz işi olmasa bile filtrede her zaman görünür
+const ALWAYS_SHOW = ["taahhut", "cephe", "dekorasyon"];
+const filters: [string, string][] = [
+  ["all", "Tümü"],
+  // Ortak firmalar: bir işe partner yazıldığında filtre kendiliğinden çıkar
+  ...[...new Set(projects.map((p) => p.data.partner).filter(Boolean) as string[])].map(
+    (name) => [`partner:${name}`, `${name} ortaklığı`] as [string, string],
+  ),
+  ...Object.entries(CATEGORIES)
+    .filter(([k]) => ALWAYS_SHOW.includes(k) || projects.some((p) => p.data.categories.includes(k as never)))
+    .map(([k, v]) => [`cat:${k}`, v] as [string, string]),
+];
+---
+
+<Base title="Referanslar" description="Taahhüt, dış cephe, ince işler ve dekorasyon alanında yapılan işler: Carrefour ve Champion mağazaları, El Garden ve Richmond otelleri, Suadiye ve Hendek kentsel dönüşüm projeleri, Koşuyolu şirket binası, Silivri villaları, Erbil Majidi Mall, Şirinyalı yalıları, Seymen Koleji ve daha fazlası.">
+  <PageHeader
+    eyebrow="Referanslar"
+    title="Yapılan işler"
+    lead="Babam Mehmet Koçal döneminde yürütülen işler ve benim dahil olduğum yeni projeler. Arşiv, fotoğraf ve detaylarla büyümeye devam ediyor."
+  />
+
+  <section class="section">
+    <div class="wrap">
+      <div class="filters" role="group" aria-label="İşleri filtrele">
+        {filters.map(([k, v], i) => <button type="button" data-f={k} aria-pressed={i === 0 ? "true" : "false"}>{v}</button>)}
+      </div>
+      <div class="projects" id="projects">
+        {projects.map((p) => <ProjectCard project={p} />)}
+        <div class="empty" id="empty" hidden>
+          Bu alandaki işler fotoğraf ve detaylarıyla yakında eklenecek.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>(".filters button");
+  const cards = document.querySelectorAll<HTMLElement>("#projects .project");
+  const empty = document.getElementById("empty")!;
+  buttons.forEach((b) =>
+    b.addEventListener("click", () => {
+      buttons.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      const [kind, val] = (b.dataset.f || "all").split(":");
+      const keys: Record<string, string> = { era: "era", cat: "cat", partner: "partner" };
+      let shown = 0;
+      cards.forEach((c) => {
+        // data-cat birden fazla kategori içerebilir ("cephe taahhut")
+        const v = c.dataset[keys[kind]] || "";
+        const ok = kind === "all" || (kind === "cat" ? v.split(" ").includes(val) : v === val);
+        c.hidden = !ok;
+        if (ok) { shown++; c.classList.add("in"); }
+      });
+      empty.hidden = shown > 0;
+    }),
+  );
+</script>

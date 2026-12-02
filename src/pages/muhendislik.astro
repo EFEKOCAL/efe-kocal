@@ -1,0 +1,87 @@
+---
+import { isPublished } from "../lib/posts";
+import { getCollection } from "astro:content";
+import Base from "../layouts/Base.astro";
+import PageHeader from "../components/PageHeader.astro";
+import PostCard from "../components/PostCard.astro";
+import { SITE } from "../config";
+import { url } from "../lib/url";
+
+const posts = (await getCollection("blog", (p) => isPublished(p) && p.data.category === "teknoloji"))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 3);
+
+/* Kendi projelerin oldukça bu listeye ekle. link boşsa kart tıklanamaz. */
+const work: { title: string; text: string; tags: string[]; link?: string }[] = [
+  // { title: "Şantiye ilerleme takip uygulaması", text: "...", tags: ["Web", "Mobil"], link: "https://github.com/..." },
+];
+
+const focus = [
+  { t: "Yazılım geliştirme", d: "Web ve mobil uygulamalar, veriyle çalışan araçlar." },
+  { t: "Yapay zekâ", d: "Görüntü işleme, dil modelleri ve bunların sahada gerçek işe dönüşmesi." },
+  { t: "İnşaat teknolojileri", d: "Teklif, maliyet, iş programı ve ilerleme takibini dijitalleştirmek." },
+];
+---
+
+<Base title="Mühendislik & Teknoloji" description="Efe Koçal'ın bilgisayar mühendisliği tarafı: yazılım, yapay zekâ ve inşaat teknolojileri üzerine çalışmalar.">
+  <PageHeader
+    eyebrow="Mühendislik & Teknoloji"
+    title="Bilgisayar mühendisliği bakışıyla yapı sektörü."
+    lead={`Bilgisayar mühendisliği eğitimim${SITE.university ? ` (${SITE.university})` : ""} sürüyor. İlgi alanım; yazılım ve yapay zekânın, inşaat gibi sahaya dayalı sektörlerde gerçek bir fark yaratması.`}
+  />
+
+  <section class="section">
+    <div class="wrap">
+      <p class="eyebrow">Odak</p>
+      <h2 data-reveal>İlgi alanlarım</h2>
+      <div class="cards" style="grid-template-columns:repeat(3,1fr)">
+        {focus.map((f, i) => (
+          <div class="card" data-reveal>
+            <span class="card-num">0{i + 1}</span>
+            <h3>{f.t}</h3>
+            <p>{f.d}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="wrap">
+      <p class="eyebrow">Projeler</p>
+      <h2 data-reveal>Çalışmalar</h2>
+      <div class="cards cards-2">
+        {work.length ? work.map((w) => {
+          const Tag = w.link ? "a" : "div";
+          return (
+            <Tag href={w.link} class="card" data-reveal target={w.link ? "_blank" : undefined} rel={w.link ? "noopener" : undefined}>
+              <div class="tags">{w.tags.map((t) => <span class="tag">{t}</span>)}</div>
+              <h3>{w.title}</h3>
+              <p>{w.text}</p>
+              {w.link && <span class="more">Görüntüle →</span>}
+            </Tag>
+          );
+        }) : <div class="empty">Yazılım projelerim yakında burada.</div>}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Blog</p>
+          <h2>Teknoloji yazıları</h2>
+        </div>
+        <a href={url("/blog/")} class="link-arrow">Tüm yazılar →</a>
+      </div>
+      {posts.length ? <div class="posts">{posts.map((p) => <PostCard post={p} />)}</div> : <div class="empty">Teknoloji ve yapay zekâ yazıları yakında.</div>}
+    </div>
+  </section>
+</Base>
+
+<style>
+  @media (max-width: 1000px) {
+    .cards { grid-template-columns: 1fr !important; }
+  }
+</style>

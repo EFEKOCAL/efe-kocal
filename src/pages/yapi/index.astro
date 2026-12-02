@@ -1,0 +1,114 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import PageHeader from "../../components/PageHeader.astro";
+import ProjectCard from "../../components/ProjectCard.astro";
+import CtaBand from "../../components/CtaBand.astro";
+import { SERVICES } from "../../data/services";
+import { SITE } from "../../config";
+import { url } from "../../lib/url";
+
+const all = (await getCollection("projects")).sort((a, b) => a.data.order - b.data.order);
+const projects = all.slice(0, 3);
+
+const steps = [
+  { t: "Keşif", d: "Yerinde inceleme" },
+  { t: "Teklif", d: "Kalem kalem yazılı teklif" },
+  { t: "Planlama", d: "İş programı, malzeme ve ekip takvimi" },
+  { t: "Uygulama", d: "Saha uygulaması" },
+  { t: "Teslim", d: "Kontrol ve teslim" },
+];
+
+/* Referanslardan derlenen rakamlar. Yeni referans geldikçe güncelle. */
+const figures = [
+  { v: "2005–2024", d: "Referans yılları" },
+  { v: String(all.length), d: "Referans iş" },
+  { v: "9", d: "Carrefour ve Champion mağazası" },
+  { v: "60.000 m²", d: "Tek projede kapalı otopark (Carrefour Maltepe)" },
+  { v: "68", d: "Daire kentsel dönüşüm (Suadiye, Hendek)" },
+  { v: "19", d: "Havuzlu yap-sat villa (Silivri)" },
+  { v: "52", d: "Odalı otel, mobilya dahil anahtar teslim" },
+  { v: "35 gün", d: "Anahtar teslim mağaza (Erbil)" },
+  { v: "96", d: "Dairede ince işler (Anemon Sitesi)" },
+];
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "GeneralContractor",
+  name: SITE.name,
+  url: new URL(url("/yapi/"), Astro.site).href,
+  areaServed: SITE.city,
+  address: { "@type": "PostalAddress", addressLocality: SITE.district, addressRegion: SITE.city, addressCountry: "TR" },
+  knowsAbout: SERVICES.map((s) => s.title),
+};
+---
+
+<Base title="Yapı & Gayrimenkul" description="Taahhüt & inşaat, dış cephe, ince işler & boya, dekorasyon & iç mimari ve gayrimenkul geliştirme. 2005–2024 arası referanslar." jsonLd={jsonLd}>
+  <PageHeader
+    eyebrow="Yapı & Gayrimenkul"
+    title="Taahhüt, cephe, ince işler, dekorasyon ve gayrimenkul geliştirme."
+    lead={`2005–2024 arasında ${all.length} referans: AVM ve mağaza, otel, okul, hastane, villa, kentsel dönüşüm.`}
+  >
+    <div class="hero-cta" style="margin-bottom:0">
+      <a href={url("/iletisim/")} class="btn">Keşif talep et</a>
+      <a href={url("/referanslar/")} class="btn btn-ghost">Referanslar</a>
+    </div>
+  </PageHeader>
+
+  <section class="section">
+    <div class="wrap">
+      <p class="eyebrow">Hizmetler</p>
+      <h2 data-reveal>Hizmet alanları</h2>
+      <div class="cards cards-5">
+        {SERVICES.map((s, i) => (
+          <a href={url(`/yapi/${s.slug}/`)} class="card" data-reveal>
+            <span class="card-num">0{i + 1}</span>
+            <h3>{s.title}</h3>
+            <p>{s.short}</p>
+            <span class="more">Detaylar →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-dark">
+    <div class="wrap">
+      <p class="eyebrow">Rakamlarla</p>
+      <h2 data-reveal>Referanslardan</h2>
+      <dl class="figures">
+        {figures.map((f) => <div data-reveal><dt>{f.v}</dt><dd>{f.d}</dd></div>)}
+      </dl>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <p class="eyebrow">Süreç</p>
+      <h2 data-reveal>Çalışma adımları</h2>
+      <ol class="process process-light">
+        {steps.map((s) => (
+          <li data-reveal>
+            <h3>{s.t}</h3>
+            <p class="muted">{s.d}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Referanslar</p>
+          <h2>Öne çıkan işler</h2>
+        </div>
+        <a href={url("/referanslar/")} class="link-arrow">Tümü →</a>
+      </div>
+      <div class="projects">{projects.map((p) => <ProjectCard project={p} />)}</div>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>

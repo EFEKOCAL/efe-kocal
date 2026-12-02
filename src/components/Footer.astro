@@ -1,0 +1,39 @@
+---
+import { NAV, SITE } from "../config";
+import { contactLinks, url } from "../lib/url";
+import { SERVICES } from "../data/services";
+const links = contactLinks();
+---
+
+<footer class="footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <a href={url("/")} class="brand"><span class="mark">EK</span><span class="brand-text">{SITE.name}</span></a>
+      <p>{SITE.role}</p>
+      <p class="muted">{SITE.area}</p>
+    </div>
+    <div>
+      <h4>Site</h4>
+      <ul>
+        {NAV.map((n) => <li><a href={url(n.href)}>{n.label}</a></li>)}
+        <li><a href={url("/iletisim/")}>İletişim</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Hizmetler</h4>
+      <ul>
+        {SERVICES.map((s) => <li><a href={url(`/yapi/${s.slug}/`)}>{s.title}</a></li>)}
+      </ul>
+    </div>
+    <div>
+      <h4>Bağlantı</h4>
+      <ul>
+        {links.length ? links.map((l) => <li><a href={l.href} target="_blank" rel="noopener">{l.label}</a></li>) : <li class="muted">Yakında</li>}
+      </ul>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>© {new Date().getFullYear()} {SITE.name}</span>
+    <a href="#main">Yukarı ↑</a>
+  </div>
+</footer>

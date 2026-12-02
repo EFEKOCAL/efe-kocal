@@ -1,0 +1,96 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import PageHeader from "../../components/PageHeader.astro";
+import ProjectCard from "../../components/ProjectCard.astro";
+import CtaBand from "../../components/CtaBand.astro";
+import { SERVICES, type Service } from "../../data/services";
+import { url } from "../../lib/url";
+
+export function getStaticPaths() {
+  return SERVICES.map((s) => ({ params: { slug: s.slug }, props: { service: s } }));
+}
+
+const { service: s } = Astro.props as { service: Service };
+const related = (await getCollection("projects", (p) => p.data.categories.includes(s.category))).sort((a, b) => a.data.order - b.data.order);
+const others = SERVICES.filter((o) => o.slug !== s.slug);
+
+const graph: Record<string, unknown>[] = [
+  { "@type": "Service", name: s.title, description: s.short, areaServed: "Türkiye", serviceType: s.title },
+];
+if (s.faq.length) {
+  graph.push({
+    "@type": "FAQPage",
+    mainEntity: s.faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+  });
+}
+const jsonLd = { "@context": "https://schema.org", "@graph": graph };
+---
+
+<Base title={s.title} description={s.short} jsonLd={jsonLd}>
+  <PageHeader eyebrow="Yapı & Gayrimenkul · Hizmet" title={s.title} lead={s.short}>
+    <div class="hero-cta" style="margin-bottom:0">
+      <a href={url("/iletisim/")} class="btn">Keşif talep et</a>
+      <a href={url("/yapi/")} class="btn btn-ghost">Tüm hizmetler</a>
+    </div>
+  </PageHeader>
+
+  <section class="section">
+    <div class="wrap two-col">
+      <div class="sticky-side">
+        <p class="eyebrow">Kapsam</p>
+        <h2>İş kalemleri</h2>
+        <h4 style="margin-top:2em">Kimler için</h4>
+        <ul class="pill-list">{s.forWho.map((w) => <li>{w}</li>)}</ul>
+        {related.length > 0 && <p class="muted" style="margin-top:2em">{related.length} referans</p>}
+      </div>
+      <ul class="check-list">{s.scope.map((i) => <li data-reveal>{i}</li>)}</ul>
+    </div>
+  </section>
+
+  {related.length > 0 && (
+    <section class="section section-alt">
+      <div class="wrap">
+        <p class="eyebrow">Referanslar</p>
+        <h2>Bu alandaki işler</h2>
+        <div class="projects">{related.map((p) => <ProjectCard project={p} />)}</div>
+      </div>
+    </section>
+  )}
+
+  {s.faq.length > 0 && (
+    <section class="section">
+      <div class="wrap two-col">
+        <div>
+          <p class="eyebrow">Sık sorulanlar</p>
+          <h2>Sorular</h2>
+        </div>
+        <div class="faq">
+          {s.faq.map((f) => (
+            <details>
+              <summary>{f.q}</summary>
+              <p>{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="section-tight section-alt">
+    <div class="wrap">
+      <h4>Diğer hizmetler</h4>
+      <div class="cards">
+        {others.map((o) => (
+          <a href={url(`/yapi/${o.slug}/`)} class="card">
+            <h3>{o.title}</h3>
+            <p>{o.short}</p>
+            <span class="more">Detaylar →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand title={`${s.title} için keşif`} />
+</Base>

@@ -1,0 +1,14 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { BLOG_CATEGORIES } from "../config";
+import { formatDate, url } from "../lib/url";
+const { post } = Astro.props as { post: CollectionEntry<"blog"> };
+const d = post.data;
+---
+
+<a href={url(`/blog/${post.id}/`)} class="post" data-reveal data-cat={d.category}>
+  <div class="post-meta"><span class="tag">{BLOG_CATEGORIES[d.category]}</span><time datetime={d.date.toISOString()}>{formatDate(d.date)}</time></div>
+  <h3>{d.title}</h3>
+  <p>{d.description}</p>
+  <span class="more">Oku →</span>
+</a>

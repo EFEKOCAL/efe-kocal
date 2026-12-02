@@ -1,0 +1,49 @@
+import { defineCollection } from "astro:content";
+import { glob } from "astro/loaders";
+import { z } from "astro/zod";
+
+/*
+ * Referans işler: src/content/projects/ içinde her iş bir .md dosyası.
+ * Fotoğrafları aynı klasörde bir alt klasöre koyup göreli yolla ver:
+ *   images: ["./silivri-villa/1.jpg", "./silivri-villa/2.jpg"]
+ */
+const projects = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/projects" }),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string(),
+      // Google'da görünecek başlık. Boşsa "başlık — konum" kullanılır.
+      seoTitle: z.string().optional(),
+      // Birden fazla olabilir: [taahhut, cephe]
+      categories: z.array(z.enum(["taahhut", "cephe", "ince", "dekorasyon", "gayrimenkul"])).min(1),
+      era: z.enum(["aile", "efe"]), // aile = Mehmet Koçal dönemi, efe = kendi işlerin
+      summary: z.string(),
+      location: z.string().optional(),
+      year: z.string().optional(),
+      client: z.string().optional(),
+      partner: z.string().optional(), // ortak yürütülen işlerde ortak firma, örn: "Elyapı"
+      scope: z.array(z.string()).default([]),
+      images: z.array(image()).default([]),
+      // Bize ait olmayan fotoğrafların kaynağı ve lisansı (sitede görsellerin altında gösterilir)
+      credits: z.array(z.string()).default([]),
+      featured: z.boolean().default(false),
+      order: z.number().default(100), // küçük sayı = önce
+    }),
+});
+
+const blog = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/blog" }),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string(),
+      description: z.string(),
+      date: z.coerce.date(),
+      category: z.enum(["yapi", "gayrimenkul", "teknoloji", "notlar"]),
+      cover: image().optional(),
+      draft: z.boolean().default(false),
+      // İlgili referansların dosya adları (ör. ["kosuyolu-sirket-binasi"]). İki yönlü link kurulur.
+      projects: z.array(z.string()).default([]),
+    }),
+});
+
+export const collections = { projects, blog };

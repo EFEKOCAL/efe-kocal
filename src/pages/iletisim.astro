@@ -1,0 +1,101 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHeader from "../components/PageHeader.astro";
+import { CONTACT, SITE } from "../config";
+import { SERVICES } from "../data/services";
+import { contactLinks, waLink } from "../lib/url";
+const links = contactLinks();
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ContactPage",
+  name: "İletişim",
+  mainEntity: {
+    "@type": "Person",
+    name: SITE.name,
+    email: CONTACT.email || undefined,
+    telephone: CONTACT.whatsapp ? `+${CONTACT.whatsapp}` : undefined,
+    address: { "@type": "PostalAddress", addressLocality: SITE.district, addressRegion: SITE.city, addressCountry: "TR" },
+  },
+};
+---
+
+<Base title="İletişim" description="Tadilat, cephe, yeni yapı, kentsel dönüşüm ya da arsa değerlendirmesi için keşif talebi. WhatsApp, telefon veya form ile ulaşın." jsonLd={jsonLd}>
+  <PageHeader eyebrow="İletişim" title="Bir projeniz mi var?" lead="Keşif ve ilk görüşme için WhatsApp'tan tek tıkla yazın ya da formu doldurun.">
+    {CONTACT.whatsapp && (
+      <div class="hero-cta" style="margin-bottom:0">
+        <a href={waLink()} class="btn btn-wa" target="_blank" rel="noopener">WhatsApp ile yazın</a>
+      </div>
+    )}
+  </PageHeader>
+
+  <section class="section">
+    <div class="wrap two-col">
+      <div>
+        <h2>Ulaşın</h2>
+        <ul class="contact-list">
+          {links.map((l) => (
+            <li><a href={l.href} target="_blank" rel="noopener"><small>{l.label}</small><strong>{l.value} →</strong></a></li>
+          ))}
+          <li><div class="item"><small>Bölge</small><strong>{SITE.area}</strong></div></li>
+        </ul>
+      </div>
+
+      <div>
+        <h2>Keşif formu</h2>
+        <form id="quote" class="quote-form" novalidate>
+          <label>Ad soyad<input name="ad" required autocomplete="name" /></label>
+          <label>Telefon<input name="tel" type="tel" required autocomplete="tel" inputmode="tel" /></label>
+          <label>Hizmet
+            <select name="hizmet">
+              {SERVICES.map((s) => <option>{s.title}</option>)}
+              <option>Diğer</option>
+            </select>
+          </label>
+          <div class="row">
+            <label>Konum (ilçe / şehir)<input name="konum" /></label>
+            <label>Yaklaşık m²<input name="m2" inputmode="numeric" /></label>
+          </div>
+          <label>Kısaca iş<textarea name="mesaj" rows="4"></textarea></label>
+          <p class="form-error" id="form-error" hidden>Ad soyad ve telefon gerekli.</p>
+          <div class="form-actions">
+            {CONTACT.whatsapp && <button type="submit" class="btn btn-wa" data-via="wa">WhatsApp ile gönder</button>}
+            {CONTACT.email && <button type="submit" class="btn btn-ghost" data-via="mail">E-posta ile gönder</button>}
+          </div>
+          <p class="small muted">
+            Form bilgileri sitede saklanmaz. Gönder'e bastığınızda mesaj WhatsApp'ınızda ya da e-posta uygulamanızda
+            hazır açılır; gönderimi siz yaparsınız.
+          </p>
+        </form>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script define:vars={{ wa: CONTACT.whatsapp, email: CONTACT.email }}>
+  const form = document.getElementById("quote");
+  const err = document.getElementById("form-error");
+  let via = "wa";
+  form.querySelectorAll("button[data-via]").forEach((b) => b.addEventListener("click", () => (via = b.dataset.via)));
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const f = new FormData(form);
+    const v = (k) => String(f.get(k) || "").trim();
+    if (!v("ad") || !v("tel")) { err.hidden = false; return; }
+    err.hidden = true;
+    const lines = [
+      "Merhaba, sizi web sitenizden gördüm. Keşif talebim:",
+      `Ad soyad: ${v("ad")}`,
+      `Telefon: ${v("tel")}`,
+      `Hizmet: ${v("hizmet")}`,
+      v("konum") && `Konum: ${v("konum")}`,
+      v("m2") && `Yaklaşık m²: ${v("m2")}`,
+      v("mesaj") && `İş: ${v("mesaj")}`,
+    ].filter(Boolean);
+    const text = lines.join("\n");
+    if (via === "mail") {
+      location.href = `mailto:${email}?subject=${encodeURIComponent("Keşif talebi: " + v("hizmet"))}&body=${encodeURIComponent(text)}`;
+    } else {
+      window.open(`https://wa.me/${wa}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+    }
+  });
+</script>

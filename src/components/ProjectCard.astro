@@ -1,0 +1,33 @@
+---
+import { Image } from "astro:assets";
+import type { CollectionEntry } from "astro:content";
+import { CATEGORIES } from "../config";
+import { url } from "../lib/url";
+import Placeholder from "./Placeholder.astro";
+
+const { project } = Astro.props as { project: CollectionEntry<"projects"> };
+const p = project.data;
+const meta = [p.location, p.year].filter(Boolean).join(" · ");
+---
+
+<a href={url(`/referanslar/${project.id}/`)} class="project" data-reveal data-era={p.era} data-cat={p.categories.join(" ")} data-partner={p.partner}>
+  <div class="project-media">
+    {p.images[0] ? (
+      <Image src={p.images[0]} alt={p.title} widths={[480, 800]} sizes="(max-width: 720px) 100vw, 400px" />
+    ) : (
+      <Placeholder label={p.title} />
+    )}
+    {p.images.length > 1 && <span class="badge">{p.images.length} fotoğraf</span>}
+  </div>
+  <div class="project-body">
+    <div class="tags">
+      {p.categories.map((c) => <span class="tag">{CATEGORIES[c]}</span>)}
+      {p.era === "efe" && <span class="tag tag-accent">Efe Koçal</span>}
+      {p.partner && <span class="tag tag-partner">{p.partner} ortaklığı</span>}
+    </div>
+    <h3>{p.title}</h3>
+    {meta && <div class="meta">{meta}</div>}
+    <p>{p.summary}</p>
+    <span class="more">İncele →</span>
+  </div>
+</a>

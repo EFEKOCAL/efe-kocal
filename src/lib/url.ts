@@ -1,0 +1,34 @@
+import { CONTACT } from "../config";
+
+/** Site içi linkleri base yoluna göre düzeltir (GitHub Pages alt klasörü için). */
+export function url(path = "/") {
+  const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+  return base + (path.startsWith("/") ? path : "/" + path);
+}
+
+/** WhatsApp sohbetini hazır mesajla açan link. */
+export function waLink(text = CONTACT.whatsappMessage) {
+  return `https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(text)}`;
+}
+
+/** tel: linki uluslararası biçimde (+90...). */
+export function telLink() {
+  const digits = CONTACT.phone.replace(/\D/g, "").replace(/^0/, "");
+  return `tel:+90${digits}`;
+}
+
+export function contactLinks() {
+  const c = CONTACT;
+  const out: { label: string; value: string; href: string }[] = [];
+  if (c.whatsapp) out.push({ label: "WhatsApp", value: "Mesaj gönder", href: waLink() });
+  if (c.phone) out.push({ label: c.phoneLabel ? `Telefon · ${c.phoneLabel}` : "Telefon", value: c.phone, href: telLink() });
+  if (c.email) out.push({ label: "E-posta", value: c.email, href: "mailto:" + c.email });
+  if (c.instagram) out.push({ label: "Instagram", value: "@" + c.instagram, href: "https://instagram.com/" + c.instagram });
+  if (c.linkedin) out.push({ label: "LinkedIn", value: "Profil", href: c.linkedin });
+  if (c.github) out.push({ label: "GitHub", value: "Profil", href: c.github });
+  return out;
+}
+
+export function formatDate(d: Date) {
+  return d.toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric" });
+}

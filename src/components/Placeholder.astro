@@ -1,0 +1,8 @@
+---
+const { label = "", note = "Fotoğraf eklenecek" } = Astro.props as { label?: string; note?: string };
+const initials = label.split(/[\s—-]+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join("").toLocaleUpperCase("tr");
+---
+
+<div class="placeholder" aria-hidden="true">
+  <div><span>{initials}</span>{note}</div>
+</div>

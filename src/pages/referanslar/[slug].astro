@@ -1,0 +1,162 @@
+---
+import { isPublished } from "../../lib/posts";
+import { getCollection, render, type CollectionEntry } from "astro:content";
+import { Image, getImage } from "astro:assets";
+import Base from "../../layouts/Base.astro";
+import ProjectCard from "../../components/ProjectCard.astro";
+import Placeholder from "../../components/Placeholder.astro";
+import PostCard from "../../components/PostCard.astro";
+import CtaBand from "../../components/CtaBand.astro";
+import { CATEGORIES } from "../../config";
+import { SERVICES } from "../../data/services";
+import { url } from "../../lib/url";
+
+export async function getStaticPaths() {
+  const all = await getCollection("projects");
+  return all.map((p) => ({ params: { slug: p.id }, props: { project: p, all } }));
+}
+
+const { project, all } = Astro.props as { project: CollectionEntry<"projects">; all: CollectionEntry<"projects">[] };
+const p = project.data;
+const { Content } = await render(project);
+const services = SERVICES.filter((s) => p.categories.includes(s.category));
+const related = all.filter((o) => o.id !== project.id).sort((a, b) => a.data.order - b.data.order).slice(0, 3);
+const full = await Promise.all(p.images.map((img) => getImage({ src: img, width: 1800 })));
+const og = p.images[0] ? (await getImage({ src: p.images[0], width: 1200 })).src : undefined;
+
+const posts = (await getCollection("blog", (b) => isPublished(b) && b.data.projects.includes(project.id)))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+
+const seoTitle = p.seoTitle || (p.location ? `${p.title} — ${p.location}` : p.title);
+const pageUrl = new URL(url(`/referanslar/${project.id}/`), Astro.site).href;
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CreativeWork",
+      name: p.title,
+      description: p.summary,
+      url: pageUrl,
+      inLanguage: "tr-TR",
+      ...(p.year ? { temporalCoverage: p.year.replace("–", "/") } : {}),
+      ...(p.location ? { locationCreated: { "@type": "Place", name: p.location } } : {}),
+      creator: { "@type": "Person", name: p.era === "efe" ? "Efe Koçal" : "Mehmet Koçal" },
+      ...(p.partner ? { contributor: { "@type": "Organization", name: p.partner } } : {}),
+      ...(p.client ? { sourceOrganization: { "@type": "Organization", name: p.client } } : {}),
+      keywords: [...p.scope, ...p.categories.map((c) => CATEGORIES[c])].join(", "),
+      ...(og ? { image: new URL(og, Astro.site).href } : {}),
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Ana sayfa", item: new URL(url("/"), Astro.site).href },
+        { "@type": "ListItem", position: 2, name: "Referanslar", item: new URL(url("/referanslar/"), Astro.site).href },
+        { "@type": "ListItem", position: 3, name: p.title, item: pageUrl },
+      ],
+    },
+  ],
+};
+
+const facts = [
+  ["Kategori", p.categories.map((c) => CATEGORIES[c]).join(", ")],
+  ["Yürüten", p.era === "efe" ? "Efe Koçal" : "Mehmet Koçal"],
+  ["İşveren", p.client],
+  ["Ortaklık", p.partner && `${p.partner} ile ortak yürütüldü`],
+  ["Konum", p.location],
+  ["Yıl", p.year],
+].filter(([, v]) => v) as [string, string][];
+---
+
+<Base title={seoTitle} description={p.summary} image={og} jsonLd={jsonLd}>
+  <article>
+    <header class="article-head">
+      <div class="wrap">
+        <a href={url("/referanslar/")} class="back">← Referanslar</a>
+        <div class="tags">
+          {p.categories.map((c) => <span class="tag">{CATEGORIES[c]}</span>)}
+          {p.era === "efe" && <span class="tag tag-accent">Efe Koçal</span>}
+          {p.partner && <span class="tag tag-partner">{p.partner} ortaklığı</span>}
+        </div>
+        <h1>{p.title}</h1>
+        <p class="lead">{p.summary}</p>
+      </div>
+    </header>
+
+    <div class="wrap">
+      <div class="detail-hero">
+        {p.images[0] ? <Image src={p.images[0]} alt={p.location ? `${p.title}, ${p.location}` : p.title} widths={[800, 1400, 2000]} sizes="(max-width: 1200px) 100vw, 1160px" loading="eager" /> : <Placeholder label={p.title} note="Proje fotoğrafları eklenecek" />}
+      </div>
+      {p.credits.length > 0 && (
+        <ul class="credits" aria-label="Görsel kaynakları">
+          {p.credits.map((c) => <li>Görsel: {c}</li>)}
+        </ul>
+      )}
+
+      <div class="two-col">
+        <div class="prose"><Content /></div>
+        <aside>
+          <dl class="facts">{facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+          {p.scope.length > 0 && (
+            <>
+              <h4 style="margin-top:2em">Kapsam</h4>
+              <ul class="pill-list">{p.scope.map((s) => <li>{s}</li>)}</ul>
+            </>
+          )}
+          {services.map((sv, i) => <p style={i === 0 ? "margin-top:2em" : "margin-top:.4em"}><a href={url(`/yapi/${sv.slug}/`)} class="link-arrow">{sv.title} hizmeti →</a></p>)}
+        </aside>
+      </div>
+
+      {p.images.length > 1 && (
+        <div class="gallery">
+          {p.images.map((img, i) => (
+            <button type="button" data-full={full[i].src} aria-label={`Fotoğraf ${i + 1}`}>
+              <Image src={img} alt={`${p.title} — fotoğraf ${i + 1}`} widths={[400, 700]} sizes="(max-width: 820px) 50vw, 380px" />
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  </article>
+
+  {posts.length > 0 && (
+    <section class="section section-alt">
+      <div class="wrap">
+        <p class="eyebrow">Blog</p>
+        <h2>Bu işle ilgili yazılar</h2>
+        <div class="posts">{posts.map((b) => <PostCard post={b} />)}</div>
+      </div>
+    </section>
+  )}
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Diğer işler</h2>
+        <a href={url("/referanslar/")} class="link-arrow">Tümü →</a>
+      </div>
+      <div class="projects">{related.map((r) => <ProjectCard project={r} />)}</div>
+    </div>
+  </section>
+
+  <CtaBand />
+
+  <dialog class="lightbox" id="lightbox">
+    <button class="lb-close" aria-label="Kapat">×</button>
+    <img alt="" />
+  </dialog>
+</Base>
+
+<script>
+  const lb = document.getElementById("lightbox") as HTMLDialogElement;
+  const img = lb.querySelector("img")!;
+  document.querySelectorAll<HTMLButtonElement>("[data-full]").forEach((b) =>
+    b.addEventListener("click", () => {
+      img.src = b.dataset.full!;
+      img.alt = b.querySelector("img")?.alt || "";
+      lb.showModal();
+    }),
+  );
+  lb.addEventListener("click", (e) => {
+    if (e.target === lb || (e.target as HTMLElement).classList.contains("lb-close")) lb.close();
+  });
+</script>

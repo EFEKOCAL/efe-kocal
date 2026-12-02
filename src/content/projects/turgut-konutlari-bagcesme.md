@@ -4,7 +4,7 @@ categories: [taahhut]
 era: aile
 summary: "İzmit Bağçeşme'de 16 daireli konut sitesi: 8 dubleks, 8 adet 3+1. Toplam 4.000 m² inşaat alanı."
 location: "Bağçeşme, İzmit, Kocaeli"
-year: ""
+year: "2012"
 scope:
   - "16 daire"
   - "8 dubleks"

@@ -35,7 +35,23 @@ const jsonLd = {
   author: { "@type": "Person", name: SITE.name, url: Astro.site?.href },
   inLanguage: "tr-TR",
   mainEntityOfPage: new URL(url(`/blog/${post.id}/`), Astro.site).href,
-  ...(projects.length ? { about: projects.map((p) => ({ "@type": "CreativeWork", name: p.data.title, url: new URL(url(`/referanslar/${p.id}/`), Astro.site).href })) } : {}),
+  ...(d.person || projects.length
+    ? {
+        about: [
+          ...(d.person
+            ? [{
+                "@type": "Person",
+                name: d.person.name,
+                ...(d.person.alternateName.length ? { alternateName: d.person.alternateName } : {}),
+                ...(d.person.jobTitle ? { jobTitle: d.person.jobTitle } : {}),
+                ...(d.person.sameAs.length ? { sameAs: d.person.sameAs } : {}),
+                ...(d.person.works.length ? { workExample: d.person.works.map((w) => ({ "@type": "Book", name: w })) } : {}),
+              }]
+            : []),
+          ...projects.map((p) => ({ "@type": "CreativeWork", name: p.data.title, url: new URL(url(`/referanslar/${p.id}/`), Astro.site).href })),
+        ],
+      }
+    : {}),
 };
 void headings;
 ---

@@ -1,7 +1,10 @@
-# Efe Koçal — Kişisel Site
+# Efe Koçal — Yapı, Gayrimenkul ve Mühendislik
 
-Yapı & gayrimenkul işleri, referanslar, mühendislik tarafı ve blog. [Astro](https://astro.build) ile
-yapılmış statik site; GitHub Pages'ta ücretsiz yayınlanır.
+**🌐 Canlı site: [efekocal.github.io/efe-kocal](https://efekocal.github.io/efe-kocal/)**
+
+Taahhüt, dış cephe, ince işler, dekorasyon ve gayrimenkul geliştirme; 2005'ten bu yana yapılan işlerin
+referansları ve bu işlerden derlenen blog yazıları. [Astro](https://astro.build) ile yapılmış statik
+site, GitHub Pages'ta yayınlanır.
 
 ## Çalıştırma
 
@@ -15,8 +18,8 @@ npm run build      # çıktı: dist/
 
 | Ne | Dosya |
 |---|---|
-| İletişim bilgileri, üniversite, menü | `src/config.ts` |
-| Hizmetler (kapsam, SSS) | `src/data/services.ts` |
+| İletişim bilgileri, konum, menü | `src/config.ts` |
+| Hizmetler | `src/data/services.ts` |
 | Referans işler | `src/content/projects/*.md` |
 | Blog yazıları | `src/content/blog/*.md` |
 | Mühendislik projeleri | `src/pages/muhendislik.astro` → `work` listesi |
@@ -25,39 +28,38 @@ npm run build      # çıktı: dist/
 ### Yeni referans iş
 
 1. `src/content/projects/` içine `is-adi.md` oluştur (var olanlardan birini kopyala).
-2. Fotoğrafları `src/content/projects/is-adi/` klasörüne koy.
-3. Dosyanın başına ekle: `images: ["./is-adi/1.jpg", "./is-adi/2.jpg"]`
-   Fotoğraflar otomatik küçültülüp optimize edilir.
-4. `era: efe` kendi işlerin, `era: aile` babanın dönemindeki işler. `featured: true` ana sayfada gösterir.
-5. Başka bir firmayla ortak yürütülen işlerde `partner: "Elyapı"` ekle. Kartta "Elyapı ortaklığı" etiketi,
-   detay sayfasında "Ortaklık" satırı çıkar ve Referanslar sayfasına o firmanın filtresi kendiliğinden eklenir.
+2. Fotoğrafları `src/content/projects/is-adi/` klasörüne koy ve dosyanın başına ekle:
+   `images: ["./is-adi/1.jpg", "./is-adi/2.jpg"]`. Fotoğraflar otomatik küçültülür.
+3. `categories`: `taahhut`, `cephe`, `ince`, `dekorasyon`, `gayrimenkul` (birden fazla olabilir).
+4. Başka bir firmayla ortak işlerde `partner: "Elyapı"`; kartta etiket ve Referanslar'da filtre çıkar.
+5. `featured: true` ana sayfada öne çıkarır, `order` sırayı belirler (küçük sayı önce).
+6. Bize ait olmayan fotoğraflarda `credits` ile kaynak ve lisans yazılır.
 
 ### Yeni blog yazısı
 
-`src/content/blog/yazi-adi.md` oluştur:
+`src/content/blog/yazi-adi.md`:
 
 ```md
 ---
 title: "Başlık"
-description: "Google'da görünecek 1-2 cümlelik özet"
+description: "Google'da görünecek 1–2 cümlelik özet"
 date: 2027-01-15
-category: yapi        # yapi | gayrimenkul | teknoloji | notlar
-draft: false          # true yaparsan yayınlanmaz
-projects: ["kosuyolu-sirket-binasi"]   # ilgili referans(lar): yazı ile referans birbirine linklenir
+category: yapi                          # yapi | gayrimenkul | teknoloji | notlar
+draft: true                             # true: yayınlanmaz (kalite kontrolü bekliyor)
+projects: ["kosuyolu-sirket-binasi"]    # ilgili referanslar; yazı ile referans birbirine linklenir
 ---
-
-Yazı metni...
 ```
 
-## Yayına alma (GitHub Pages)
+**Zamanlı yayın:** `draft: false` olan bir yazı `date` tarihi geldiğinde yayına girer. GitHub Actions
+siteyi her sabah 07:00'de (TSİ) yeniden derler.
 
-1. GitHub'da `efe-kocal` adında bir repo aç ve bu klasörü push et.
-2. Repo → **Settings → Pages → Source: GitHub Actions**.
-3. Her `main` push'unda `.github/workflows/deploy.yml` siteyi derleyip yayınlar:
-   `https://<kullanıcı-adın>.github.io/efe-kocal/`
+## Yayın
 
-### Domain alınca (efekocal.com)
+`main` dalına her gönderimde `.github/workflows/deploy.yml` siteyi derleyip GitHub Pages'a yayınlar.
 
-1. `public/CNAME` dosyası oluştur, içine `efekocal.com` yaz.
-2. `deploy.yml` içinde `SITE_URL: https://efekocal.com` yap, `BASE_PATH` satırını sil.
-3. Domain sağlayıcında DNS'i GitHub Pages'e yönlendir, Settings → Pages → Custom domain.
+### efekocal.com'a geçiş
+
+1. `public/CNAME` dosyasına `efekocal.com` yaz.
+2. `deploy.yml` içinde `SITE_URL: https://efekocal.com` ve `BASE_PATH: /` yap.
+3. Domainin DNS'ini GitHub Pages'e yönlendir; Settings → Pages → Custom domain.
+4. Bu README'deki canlı site linkini güncelle.

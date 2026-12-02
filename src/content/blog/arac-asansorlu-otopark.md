@@ -28,6 +28,7 @@ kapasitesini doğrudan düşürür.
 
 ## Örnek: Koşuyolu Şirket Binası
 
+- İşveren: [Selman Tan](/blog/selman-tan-kimdir/)
 - Konum: Koşuyolu, Kadıköy, İstanbul
 - Yıl: 2023–2024
 - İnşaat alanı: 1.300 m²

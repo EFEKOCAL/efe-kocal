@@ -60,11 +60,11 @@ const jsonLd = {
 const facts = [
   ["Kategori", p.categories.map((c) => CATEGORIES[c]).join(", ")],
   ["Yürüten", p.era === "efe" ? "Efe Koçal" : "Mehmet Koçal"],
-  ["İşveren", p.client],
+  ["İşveren", p.client, p.clientLink],
   ["Ortaklık", p.partner && `${p.partner} ile ortak yürütüldü`],
   ["Konum", p.location],
   ["Yıl", p.year],
-].filter(([, v]) => v) as [string, string][];
+].filter(([, v]) => v) as [string, string, string?][];
 ---
 
 <Base title={seoTitle} description={p.summary} image={og} jsonLd={jsonLd}>
@@ -95,7 +95,7 @@ const facts = [
       <div class="two-col">
         <div class="prose"><Content /></div>
         <aside>
-          <dl class="facts">{facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+          <dl class="facts">{facts.map(([k, v, href]) => <div><dt>{k}</dt><dd>{href ? <a href={url(href)} class="fact-link">{v}</a> : v}</dd></div>)}</dl>
           {p.scope.length > 0 && (
             <>
               <h4 style="margin-top:2em">Kapsam</h4>

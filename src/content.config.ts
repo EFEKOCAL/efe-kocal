@@ -45,6 +45,16 @@ const blog = defineCollection({
       draft: z.boolean().default(false),
       // true: blogda ve ana sayfada en üstte, "Öne çıkan" etiketiyle durur
       pinned: z.boolean().default(false),
+      // Yazı bir kişiyi anlatıyorsa: Google'a "bu sayfa bu kişi hakkında" bilgisi (yapılandırılmış veri)
+      person: z
+        .object({
+          name: z.string(),
+          alternateName: z.array(z.string()).default([]),
+          jobTitle: z.string().optional(),
+          sameAs: z.array(z.string().url()).default([]),
+          works: z.array(z.string()).default([]),
+        })
+        .optional(),
       // İlgili referansların dosya adları (ör. ["kosuyolu-sirket-binasi"]). İki yönlü link kurulur.
       projects: z.array(z.string()).default([]),
     }),

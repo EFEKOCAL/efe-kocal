@@ -1,9 +1,9 @@
 ---
-title: "NormCity — Bağçeşme"
+title: "Bağçeşme NormCity 24 Daire"
 categories: [taahhut, gayrimenkul]
 era: aile
-summary: "Bağçeşme'de 24 daireli yap-sat konut projesi. Toplam 5.000 m² inşaat alanı."
-location: "Bağçeşme"
+summary: "İzmit Bağçeşme'de 24 daireli yap-sat konut projesi. Toplam 5.000 m² inşaat alanı."
+location: "Bağçeşme, İzmit, Kocaeli"
 year: "2012"
 scope:
   - "24 daire"
@@ -15,7 +15,6 @@ order: 4.5
 images: []
 ---
 
-- Proje: NormCity
 - 24 daire
 - Toplam inşaat alanı: 5.000 m²
 - Model: yap-sat

@@ -6,5 +6,11 @@ import sitemap from "@astrojs/sitemap";
 export default defineConfig({
   site: process.env.SITE_URL || "https://efekocal.com",
   base: process.env.BASE_PATH || "/",
-  integrations: [sitemap()],
+  integrations: [
+    sitemap({
+      // İçeriği henüz boş olan sayfalar site haritasına girmez.
+      // Mühendislik sayfasına proje ya da yazı eklenince bu satırdan çıkar.
+      filter: (page) => !page.includes("/muhendislik/"),
+    }),
+  ],
 });

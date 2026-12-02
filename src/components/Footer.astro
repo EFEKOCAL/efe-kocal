@@ -28,7 +28,7 @@ const links = contactLinks();
     <div>
       <h4>Bağlantı</h4>
       <ul>
-        {links.length ? links.map((l) => <li><a href={l.href} target="_blank" rel="noopener">{l.label}</a></li>) : <li class="muted">Yakında</li>}
+        {links.length ? links.map((l) => <li><a href={l.href} target={l.eml ? undefined : "_blank"} rel="noopener" data-u={l.eml?.[0]} data-d={l.eml?.[1]}>{l.label}</a></li>) : <li class="muted">Yakında</li>}
       </ul>
     </div>
   </div>

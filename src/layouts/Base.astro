@@ -65,6 +65,15 @@ const ogImage = new URL(image || url("/og.png"), Astro.site).href;
     <ContactFab />
 
     <script>
+      // E-posta adreslerini tarayıcıda birleştir (sayfa kodunda düz adres yok)
+      document.querySelectorAll<HTMLAnchorElement>("a[data-u][data-d]").forEach((a) => {
+        const e = `${a.dataset.u}@${a.dataset.d}`;
+        a.href = `mailto:${e}`;
+        const t = a.querySelector("[data-eml-text]");
+        if (t) t.textContent = `${e} →`;
+      });
+    </script>
+    <script>
       // Kaydırınca görünür olma animasyonu
       const els = document.querySelectorAll<HTMLElement>("[data-reveal]");
       if ("IntersectionObserver" in window) {

@@ -1,6 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import PageHeader from "../components/PageHeader.astro";
+import Icon from "../components/Icon.astro";
 import { CONTACT, SITE } from "../config";
 import { SERVICES } from "../data/services";
 import { contactLinks, waLink } from "../lib/url";
@@ -33,9 +34,9 @@ const jsonLd = {
         <h2>Ulaşın</h2>
         <ul class="contact-list">
           {links.map((l) => (
-            <li><a href={l.href} target={l.eml ? undefined : "_blank"} rel="noopener" data-u={l.eml?.[0]} data-d={l.eml?.[1]}><small>{l.label}</small><strong data-eml-text>{l.value} →</strong></a></li>
+            <li><a href={l.href} target={l.eml ? undefined : "_blank"} rel="noopener" data-u={l.eml?.[0]} data-d={l.eml?.[1]}><span class="cl-head"><Icon name={l.icon} /><small>{l.label}</small></span><strong data-eml-text>{l.value} →</strong></a></li>
           ))}
-          <li><div class="item"><small>Bölge</small><strong>{SITE.area}</strong></div></li>
+          <li><div class="item"><span class="cl-head"><Icon name="pin" /><small>Bölge</small></span><strong>{SITE.area}</strong></div></li>
         </ul>
       </div>
 

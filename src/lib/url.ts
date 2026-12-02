@@ -1,4 +1,5 @@
 import { CONTACT } from "../config";
+import type { IconName } from "./icons";
 
 /** Site içi linkleri base yoluna göre düzeltir (GitHub Pages alt klasörü için). */
 export function url(path = "/") {
@@ -19,17 +20,17 @@ export function telLink() {
 
 export function contactLinks() {
   const c = CONTACT;
-  const out: { label: string; value: string; href: string; eml?: [string, string] }[] = [];
-  if (c.whatsapp) out.push({ label: "WhatsApp", value: "Mesaj gönder", href: waLink() });
-  if (c.phone) out.push({ label: c.phoneLabel ? `Telefon · ${c.phoneLabel}` : "Telefon", value: c.phone, href: telLink() });
+  const out: { label: string; value: string; href: string; icon: IconName; eml?: [string, string] }[] = [];
+  if (c.whatsapp) out.push({ label: "WhatsApp", value: "Mesaj gönder", href: waLink(), icon: "whatsapp" });
+  if (c.phone) out.push({ label: c.phoneLabel ? `Telefon · ${c.phoneLabel}` : "Telefon", value: c.phone, href: telLink(), icon: "phone" });
   if (c.email) {
     // Adres sayfa kodunda düz yazılmaz; tarayıcıda Base.astro'daki script birleştirir (spam botlarına karşı).
     const [u, d] = c.email.split("@");
-    out.push({ label: "E-posta", value: `${u} [at] ${d}`, href: "#", eml: [u, d] });
+    out.push({ label: "E-posta", value: `${u} [at] ${d}`, href: "#", icon: "email", eml: [u, d] });
   }
-  if (c.instagram) out.push({ label: "Instagram", value: "@" + c.instagram, href: "https://instagram.com/" + c.instagram });
-  if (c.linkedin) out.push({ label: "LinkedIn", value: "Profil", href: c.linkedin });
-  if (c.github) out.push({ label: "GitHub", value: "Profil", href: c.github });
+  if (c.instagram) out.push({ label: "Instagram", value: "@" + c.instagram, href: "https://instagram.com/" + c.instagram, icon: "instagram" });
+  if (c.linkedin) out.push({ label: "LinkedIn", value: "Profil", href: c.linkedin, icon: "linkedin" });
+  if (c.github) out.push({ label: "GitHub", value: "Profil", href: c.github, icon: "github" });
   return out;
 }
 

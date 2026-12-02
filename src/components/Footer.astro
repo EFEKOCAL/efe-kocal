@@ -2,6 +2,7 @@
 import { NAV, SITE } from "../config";
 import { contactLinks, url } from "../lib/url";
 import { SERVICES } from "../data/services";
+import Icon from "./Icon.astro";
 const links = contactLinks();
 ---
 
@@ -28,7 +29,7 @@ const links = contactLinks();
     <div>
       <h4>Bağlantı</h4>
       <ul>
-        {links.length ? links.map((l) => <li><a href={l.href} target={l.eml ? undefined : "_blank"} rel="noopener" data-u={l.eml?.[0]} data-d={l.eml?.[1]}>{l.label}</a></li>) : <li class="muted">Yakında</li>}
+        {links.length ? links.map((l) => <li><a href={l.href} target={l.eml ? undefined : "_blank"} rel="noopener" data-u={l.eml?.[0]} data-d={l.eml?.[1]} class="fl-link"><Icon name={l.icon} />{l.label}</a></li>) : <li class="muted">Yakında</li>}
       </ul>
     </div>
   </div>

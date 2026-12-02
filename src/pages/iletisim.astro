@@ -12,7 +12,6 @@ const jsonLd = {
   mainEntity: {
     "@type": "Person",
     name: SITE.name,
-    email: CONTACT.email || undefined,
     telephone: CONTACT.whatsapp ? `+${CONTACT.whatsapp}` : undefined,
     address: { "@type": "PostalAddress", addressLocality: SITE.district, addressRegion: SITE.city, addressCountry: "TR" },
   },
@@ -34,7 +33,7 @@ const jsonLd = {
         <h2>Ulaşın</h2>
         <ul class="contact-list">
           {links.map((l) => (
-            <li><a href={l.href} target="_blank" rel="noopener"><small>{l.label}</small><strong>{l.value} →</strong></a></li>
+            <li><a href={l.href} target={l.eml ? undefined : "_blank"} rel="noopener" data-u={l.eml?.[0]} data-d={l.eml?.[1]}><small>{l.label}</small><strong data-eml-text>{l.value} →</strong></a></li>
           ))}
           <li><div class="item"><small>Bölge</small><strong>{SITE.area}</strong></div></li>
         </ul>
@@ -71,7 +70,7 @@ const jsonLd = {
   </section>
 </Base>
 
-<script define:vars={{ wa: CONTACT.whatsapp, email: CONTACT.email }}>
+<script define:vars={{ wa: CONTACT.whatsapp, emlU: CONTACT.email.split("@")[0], emlD: CONTACT.email.split("@")[1] }}>
   const form = document.getElementById("quote");
   const err = document.getElementById("form-error");
   let via = "wa";
@@ -93,7 +92,7 @@ const jsonLd = {
     ].filter(Boolean);
     const text = lines.join("\n");
     if (via === "mail") {
-      location.href = `mailto:${email}?subject=${encodeURIComponent("Keşif talebi: " + v("hizmet"))}&body=${encodeURIComponent(text)}`;
+      location.href = `mailto:${emlU}@${emlD}?subject=${encodeURIComponent("Keşif talebi: " + v("hizmet"))}&body=${encodeURIComponent(text)}`;
     } else {
       window.open(`https://wa.me/${wa}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
     }

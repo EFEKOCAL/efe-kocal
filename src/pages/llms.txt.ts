@@ -16,7 +16,7 @@ export const GET: APIRoute = async ({ site }) => {
     "",
     `> ${SITE.description}`,
     "",
-    `Bölge: ${SITE.area}. Telefon/WhatsApp: ${CONTACT.phone} (${CONTACT.phoneLabel}). E-posta: ${CONTACT.email}.`,
+    `Bölge: ${SITE.area}. Telefon/WhatsApp: ${CONTACT.phone} (${CONTACT.phoneLabel}). E-posta ve keşif formu: iletişim sayfasında.`,
     "",
     "## Hizmetler",
     ...SERVICES.map((s) => `- [${s.title}](${abs(`/yapi/${s.slug}/`)}): ${s.short}`),

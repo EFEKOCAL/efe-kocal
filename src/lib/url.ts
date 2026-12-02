@@ -19,10 +19,14 @@ export function telLink() {
 
 export function contactLinks() {
   const c = CONTACT;
-  const out: { label: string; value: string; href: string }[] = [];
+  const out: { label: string; value: string; href: string; eml?: [string, string] }[] = [];
   if (c.whatsapp) out.push({ label: "WhatsApp", value: "Mesaj gönder", href: waLink() });
   if (c.phone) out.push({ label: c.phoneLabel ? `Telefon · ${c.phoneLabel}` : "Telefon", value: c.phone, href: telLink() });
-  if (c.email) out.push({ label: "E-posta", value: c.email, href: "mailto:" + c.email });
+  if (c.email) {
+    // Adres sayfa kodunda düz yazılmaz; tarayıcıda Base.astro'daki script birleştirir (spam botlarına karşı).
+    const [u, d] = c.email.split("@");
+    out.push({ label: "E-posta", value: `${u} [at] ${d}`, href: "#", eml: [u, d] });
+  }
   if (c.instagram) out.push({ label: "Instagram", value: "@" + c.instagram, href: "https://instagram.com/" + c.instagram });
   if (c.linkedin) out.push({ label: "LinkedIn", value: "Profil", href: c.linkedin });
   if (c.github) out.push({ label: "GitHub", value: "Profil", href: c.github });

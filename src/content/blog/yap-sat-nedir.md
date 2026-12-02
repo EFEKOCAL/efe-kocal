@@ -1,9 +1,9 @@
 ---
 title: "Yap-sat nedir? Kat karşılığı ve taahhütten farkı"
-description: "Yap-sat modelinde müteahhit arsayı alır, inşa eder ve satar. Kat karşılığı ve taahhüt modelleriyle karşılaştırma; Silivri'de 19 havuzlu villa örneği."
+description: "Yap-sat modelinde müteahhit arsayı alır, inşa eder ve satar. Kat karşılığı ve taahhüt modelleriyle karşılaştırma; Silivri'de 19 villa ve Bağçeşme'de 24 daire örnekleri."
 date: 2026-12-02
 category: gayrimenkul
-projects: ["silivri-villa"]
+projects: ["silivri-villa", "normcity-bagcesme"]
 ---
 
 ## Tanım
@@ -23,7 +23,7 @@ kendisi satar. Arsa sahibiyle paylaşım yoktur; yatırım, risk ve kâr müteah
 ## Karar noktaları
 
 - Arsanın imar durumu ve bölgedeki satış fiyatları
-- Ürün tipi: villa büyüklüğü, havuz, bahçe
+- Ürün tipi: daire ya da villa, büyüklük, havuz, bahçe
 - Toplam maliyet ve nakit akışı
 - Satış zamanı: inşaat sırasında ya da teslimde
 
@@ -37,3 +37,9 @@ kendisi satar. Arsa sahibiyle paylaşım yoktur; yatırım, risk ve kâr müteah
 
 - Toplam: 19 havuzlu villa
 - Model: yap-sat, sıfırdan inşaat
+
+## Örnek: NormCity, Bağçeşme (2012)
+
+- 24 daire
+- Toplam inşaat alanı: 5.000 m²
+- Model: yap-sat konut projesi

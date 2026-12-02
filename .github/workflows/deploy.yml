@@ -21,10 +21,8 @@ jobs:
   build:
     runs-on: ubuntu-latest
     env:
-      # Domain alınınca: SITE_URL https://efekocal.com olacak, BASE_PATH "/" olacak
-      # ve public/CNAME dosyasına efekocal.com yazılacak.
-      SITE_URL: https://efekocal.github.io
-      BASE_PATH: /efe-kocal
+      SITE_URL: https://efekocal.com
+      BASE_PATH: /
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

@@ -1,6 +1,6 @@
 # Efe Koçal — Yapı, Gayrimenkul ve Mühendislik
 
-**🌐 Canlı site: [efekocal.github.io/efe-kocal](https://efekocal.github.io/efe-kocal/)**
+**🌐 Canlı site: [efekocal.com](https://efekocal.com/)**
 
 Taahhüt, dış cephe, ince işler, dekorasyon ve gayrimenkul geliştirme; 2005'ten bu yana yapılan işlerin
 referansları ve bu işlerden derlenen blog yazıları. [Astro](https://astro.build) ile yapılmış statik
@@ -57,9 +57,5 @@ siteyi her sabah 07:00'de (TSİ) yeniden derler.
 
 `main` dalına her gönderimde `.github/workflows/deploy.yml` siteyi derleyip GitHub Pages'a yayınlar.
 
-### efekocal.com'a geçiş
-
-1. `public/CNAME` dosyasına `efekocal.com` yaz.
-2. `deploy.yml` içinde `SITE_URL: https://efekocal.com` ve `BASE_PATH: /` yap.
-3. Domainin DNS'ini GitHub Pages'e yönlendir; Settings → Pages → Custom domain.
-4. Bu README'deki canlı site linkini güncelle.
+Site `efekocal.com` adresinde yayında (`public/CNAME`). Eski `efekocal.github.io/efe-kocal` adresi
+otomatik olarak yeni domaine yönlenir.

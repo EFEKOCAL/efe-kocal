@@ -3,7 +3,7 @@ title: "Merhaba: bu site neden var?"
 description: "Babamın yıllara dayanan taahhüt tecrübesinin yanında, mühendislik ve inşaatı nasıl bir araya getirmek istediğimi anlatıyorum."
 date: 2026-12-02
 category: notlar
-draft: false
+draft: true
 ---
 
 Ben Efe. Bilgisayar mühendisliği okuyorum ve aynı zamanda ailemin yıllardır içinde olduğu

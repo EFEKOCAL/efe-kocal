@@ -16,6 +16,9 @@ const work: { title: string; text: string; tags: string[]; link?: string }[] = [
   // { title: "Şantiye ilerleme takip uygulaması", text: "...", tags: ["Web", "Mobil"], link: "https://github.com/..." },
 ];
 
+// Proje ya da teknoloji yazısı yokken sayfa Google'a kapalı kalır (ince içerik sayılmasın diye).
+const isEmpty = work.length === 0 && posts.length === 0;
+
 const focus = [
   { t: "Yazılım geliştirme", d: "Web ve mobil uygulamalar, veriyle çalışan araçlar." },
   { t: "Yapay zekâ", d: "Görüntü işleme, dil modelleri ve bunların sahada gerçek işe dönüşmesi." },
@@ -23,7 +26,7 @@ const focus = [
 ];
 ---
 
-<Base title="Mühendislik & Teknoloji" description="Efe Koçal'ın bilgisayar mühendisliği tarafı: yazılım, yapay zekâ ve inşaat teknolojileri üzerine çalışmalar.">
+<Base noindex={isEmpty} title="Mühendislik & Teknoloji" description="Efe Koçal'ın bilgisayar mühendisliği tarafı: yazılım, yapay zekâ ve inşaat teknolojileri üzerine çalışmalar.">
   <PageHeader
     eyebrow="Mühendislik & Teknoloji"
     title="Bilgisayar mühendisliği bakışıyla yapı sektörü."

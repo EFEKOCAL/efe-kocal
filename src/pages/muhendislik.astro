@@ -4,87 +4,80 @@ import { getCollection } from "astro:content";
 import Base from "../layouts/Base.astro";
 import PageHeader from "../components/PageHeader.astro";
 import PostCard from "../components/PostCard.astro";
-import { SITE } from "../config";
+import { SITE, CONTACT } from "../config";
 import { url } from "../lib/url";
 
 const posts = (await getCollection("blog", (p) => isPublished(p) && p.data.category === "teknoloji"))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
   .slice(0, 3);
 
-/* Kendi projelerin oldukça bu listeye ekle. link boşsa kart tıklanamaz. */
+/* Kendi projelerin oldukça bu listeye ekle. link boşsa kart tıklanamaz. Liste boşken bölüm hiç görünmez. */
 const work: { title: string; text: string; tags: string[]; link?: string }[] = [
-  // { title: "Şantiye ilerleme takip uygulaması", text: "...", tags: ["Web", "Mobil"], link: "https://github.com/..." },
+  // { title: "Proje adı", text: "Ne yaptığı, tek cümle.", tags: ["Web"], link: "https://github.com/EFEKOCAL/..." },
 ];
 
 // Proje ya da teknoloji yazısı yokken sayfa Google'a kapalı kalır (ince içerik sayılmasın diye).
 const isEmpty = work.length === 0 && posts.length === 0;
 
-const focus = [
-  { t: "Yazılım geliştirme", d: "Web ve mobil uygulamalar, veriyle çalışan araçlar." },
-  { t: "Yapay zekâ", d: "Görüntü işleme, dil modelleri ve bunların sahada gerçek işe dönüşmesi." },
-  { t: "İnşaat teknolojileri", d: "Teklif, maliyet, iş programı ve ilerleme takibini dijitalleştirmek." },
-];
+const profiles = [
+  { label: "LinkedIn", href: CONTACT.linkedin },
+  { label: "GitHub", href: CONTACT.github },
+].filter((p) => p.href);
 ---
 
-<Base noindex={isEmpty} title="Mühendislik & Teknoloji" description="Efe Koçal'ın bilgisayar mühendisliği tarafı: yazılım, yapay zekâ ve inşaat teknolojileri üzerine çalışmalar.">
+<Base noindex={isEmpty} title="Mühendislik" description={`Efe Koçal: ${SITE.university} öğrencisi. Projeler ve profiller.`}>
   <PageHeader
-    eyebrow="Mühendislik & Teknoloji"
-    title="Bilgisayar mühendisliği bakışıyla yapı sektörü."
-    lead={`Bilgisayar mühendisliği eğitimim${SITE.university ? ` (${SITE.university})` : ""} sürüyor. İlgi alanım; yazılım ve yapay zekânın, inşaat gibi sahaya dayalı sektörlerde gerçek bir fark yaratması.`}
-  />
-
-  <section class="section">
-    <div class="wrap">
-      <p class="eyebrow">Odak</p>
-      <h2 data-reveal>İlgi alanlarım</h2>
-      <div class="cards" style="grid-template-columns:repeat(3,1fr)">
-        {focus.map((f, i) => (
-          <div class="card" data-reveal>
-            <span class="card-num">0{i + 1}</span>
-            <h3>{f.t}</h3>
-            <p>{f.d}</p>
-          </div>
+    eyebrow="Mühendislik"
+    title="Bilgisayar mühendisliği öğrencisiyim."
+    lead={`${SITE.university} bölümünde okuyorum. Yaptığım projeleri zamanla bu sayfaya ekleyeceğim.`}
+  >
+    {profiles.length > 0 && (
+      <div class="profiles">
+        {profiles.map((p) => (
+          <a href={p.href} class="btn btn-ghost" target="_blank" rel="noopener">{p.label} →</a>
         ))}
       </div>
-    </div>
-  </section>
+    )}
+  </PageHeader>
 
-  <section class="section section-alt">
-    <div class="wrap">
-      <p class="eyebrow">Projeler</p>
-      <h2 data-reveal>Çalışmalar</h2>
-      <div class="cards cards-2">
-        {work.length ? work.map((w) => {
-          const Tag = w.link ? "a" : "div";
-          return (
-            <Tag href={w.link} class="card" data-reveal target={w.link ? "_blank" : undefined} rel={w.link ? "noopener" : undefined}>
-              <div class="tags">{w.tags.map((t) => <span class="tag">{t}</span>)}</div>
-              <h3>{w.title}</h3>
-              <p>{w.text}</p>
-              {w.link && <span class="more">Görüntüle →</span>}
-            </Tag>
-          );
-        }) : <div class="empty">Yazılım projelerim yakında burada.</div>}
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="wrap">
-      <div class="section-head">
-        <div>
-          <p class="eyebrow">Blog</p>
-          <h2>Teknoloji yazıları</h2>
+  {work.length > 0 && (
+    <section class="section section-alt">
+      <div class="wrap">
+        <p class="eyebrow">Projeler</p>
+        <h2 data-reveal>Çalışmalar</h2>
+        <div class="cards cards-2">
+          {work.map((w) => {
+            const Tag = w.link ? "a" : "div";
+            return (
+              <Tag href={w.link} class="card" data-reveal target={w.link ? "_blank" : undefined} rel={w.link ? "noopener" : undefined}>
+                <div class="tags">{w.tags.map((t) => <span class="tag">{t}</span>)}</div>
+                <h3>{w.title}</h3>
+                <p>{w.text}</p>
+                {w.link && <span class="more">Görüntüle →</span>}
+              </Tag>
+            );
+          })}
         </div>
-        <a href={url("/blog/")} class="link-arrow">Tüm yazılar →</a>
       </div>
-      {posts.length ? <div class="posts">{posts.map((p) => <PostCard post={p} />)}</div> : <div class="empty">Teknoloji ve yapay zekâ yazıları yakında.</div>}
-    </div>
-  </section>
+    </section>
+  )}
+
+  {posts.length > 0 && (
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Blog</p>
+            <h2>Teknoloji yazıları</h2>
+          </div>
+          <a href={url("/blog/")} class="link-arrow">Tüm yazılar →</a>
+        </div>
+        <div class="posts">{posts.map((p) => <PostCard post={p} />)}</div>
+      </div>
+    </section>
+  )}
 </Base>
 
 <style>
-  @media (max-width: 1000px) {
-    .cards { grid-template-columns: 1fr !important; }
-  }
+  .profiles { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
 </style>

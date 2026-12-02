@@ -1,0 +1,92 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHeader from "../components/PageHeader.astro";
+import Placeholder from "../components/Placeholder.astro";
+import CtaBand from "../components/CtaBand.astro";
+import { SITE } from "../config";
+import { url } from "../lib/url";
+---
+
+<Base title="Hakkımda" description="Efe Koçal: bilgisayar mühendisi; babası Mehmet Koçal'ın yanında taahhüt, dekorasyon ve gayrimenkul işlerini yürütüyor.">
+  <PageHeader
+    eyebrow="Hakkımda"
+    title="Yapı ailemin işi, mühendislik benim yolum. İkisini birleştiriyorum."
+  />
+
+  <section class="section">
+    <div class="wrap two-col">
+      <div class="portrait" data-reveal>
+        <!-- Kendi fotoğrafını src/assets/efe.jpg olarak ekleyip burada <Image> ile göster -->
+        <Placeholder label={SITE.name} note="Portre fotoğrafı eklenecek" />
+      </div>
+      <div class="prose" data-reveal>
+        <p>
+          Ben Efe Koçal. Bilgisayar mühendisliği okuyorum ve aynı zamanda ailemin yıllardır içinde olduğu inşaat,
+          dekorasyon ve gayrimenkul işlerini babamın yanında öğreniyorum.
+        </p>
+        <p>
+          İnşaatın etrafında büyüdüm: şantiyeler, ustalar, malzeme konuşmaları, teslim telaşı. Ama işin içine
+          gerçekten girmem son zamanlarda oldu. Babamla daha çok vakit geçirdikçe, ailemizin yıllar içinde
+          biriktirdiği tecrübenin ve ilişkilerin ne kadar değerli olduğunu daha iyi görüyorum.
+        </p>
+        <p>
+          Hedefim bu birikimi korumak ve büyütmek: sahadan gelen bilgiyi planlama, şeffaf raporlama ve
+          dijital araçlarla birleştirerek iş hacmini artırmak.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="wrap">
+      <p class="eyebrow">Babadan oğula</p>
+      <h2 data-reveal>Bir aile mesleği</h2>
+      <ol class="timeline timeline-2">
+        <li data-reveal>
+          <span class="tl-label">Babam</span>
+          <h3>Mehmet Koçal</h3>
+          <p>
+            Yıllar boyunca müteahhitlik ve taahhüt işleri yürüttü. Dokuz Carrefour ve Champion mağazası,
+            Maşukiye'de 52 odalı bir otel, Suadiye ve Hendek'te kentsel dönüşüm, Silivri'de 19 villalık yap-sat
+            projeleri ve Kuzey Irak'ta mağaza ve villa işleri bunlardan bazıları. Bugün hâlâ sahada ve bu
+            tecrübe benim en büyük okulum.
+          </p>
+        </li>
+        <li class="now" data-reveal>
+          <span class="tl-label">Bugün</span>
+          <h3>Efe Koçal</h3>
+          <p>
+            Bilgisayar mühendisliği eğitimimi sürdürürken işi babamın yanında öğreniyorum. Kendi işlerimi
+            yürütmeye başladıkça burada paylaşacağım.
+          </p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section-dark">
+    <div class="wrap">
+      <blockquote class="quote" data-reveal>
+        İnşaat çok eski bir sektör. Ama işin yönetiminde teknolojinin yapabileceği daha çok şey var.
+      </blockquote>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <p class="eyebrow">Değerler</p>
+      <h2 data-reveal>Nasıl çalışırım</h2>
+      <div class="split">
+        <div data-reveal><h3>Söz = teslim</h3><p class="muted">Verilen tarih ve kapsam, iş bittiğinde de aynı olmalı.</p></div>
+        <div data-reveal><h3>Şeffaflık</h3><p class="muted">Ne yapıldığı, ne kadar tuttuğu, neyin kaldığı. Her zaman açık.</p></div>
+        <div data-reveal><h3>Öğrenmeye açıklık</h3><p class="muted">Sahadaki ustadan da, yeni teknolojiden de öğrenecek çok şey var.</p></div>
+      </div>
+      <div class="hero-cta" style="margin:3em 0 0">
+        <a href={url("/yapi/")} class="btn">Yapı hizmetleri</a>
+        <a href={url("/muhendislik/")} class="btn btn-ghost">Mühendislik tarafı</a>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand title="Tanışalım" text="Bir proje, iş birliği ya da sadece bir soru. Yazmaktan çekinmeyin." />
+</Base>

@@ -1,0 +1,84 @@
+---
+import { isPublished } from "../../lib/posts";
+import { getCollection, render, type CollectionEntry } from "astro:content";
+import { Image, getImage } from "astro:assets";
+import Base from "../../layouts/Base.astro";
+import PostCard from "../../components/PostCard.astro";
+import ProjectCard from "../../components/ProjectCard.astro";
+import { BLOG_CATEGORIES, SITE } from "../../config";
+import { formatDate, url } from "../../lib/url";
+
+export async function getStaticPaths() {
+  const posts = await getCollection("blog", isPublished);
+  return posts.map((p) => ({ params: { slug: p.id }, props: { post: p, all: posts } }));
+}
+
+const { post, all } = Astro.props as { post: CollectionEntry<"blog">; all: CollectionEntry<"blog">[] };
+const d = post.data;
+const { Content, headings } = await render(post);
+const words = (post.body || "").split(/\s+/).length;
+const minutes = Math.max(1, Math.round(words / 200));
+const og = d.cover ? (await getImage({ src: d.cover, width: 1200 })).src : undefined;
+const more = all
+  .filter((p) => p.id !== post.id)
+  .sort((a, b) => Number(b.data.category === d.category) - Number(a.data.category === d.category) || b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 3);
+
+const projects = (await getCollection("projects", (p) => d.projects.includes(p.id))).sort((a, b) => a.data.order - b.data.order);
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  headline: d.title,
+  description: d.description,
+  datePublished: d.date.toISOString(),
+  author: { "@type": "Person", name: SITE.name, url: Astro.site?.href },
+  inLanguage: "tr-TR",
+  mainEntityOfPage: new URL(url(`/blog/${post.id}/`), Astro.site).href,
+  ...(projects.length ? { about: projects.map((p) => ({ "@type": "CreativeWork", name: p.data.title, url: new URL(url(`/referanslar/${p.id}/`), Astro.site).href })) } : {}),
+};
+void headings;
+---
+
+<Base title={d.title} description={d.description} type="article" image={og} jsonLd={jsonLd}>
+  <article>
+    <header class="article-head">
+      <div class="narrow">
+        <a href={url("/blog/")} class="back">← Blog</a>
+        <h1>{d.title}</h1>
+        <div class="article-meta">
+          <span class="tag">{BLOG_CATEGORIES[d.category]}</span>
+          <time datetime={d.date.toISOString()}>{formatDate(d.date)}</time>
+          <span>·</span>
+          <span>{minutes} dk okuma</span>
+        </div>
+      </div>
+    </header>
+    {d.cover && (
+      <div class="wrap" style="margin-bottom:48px">
+        <Image src={d.cover} alt="" widths={[800, 1400]} sizes="(max-width: 1200px) 100vw, 1160px" class="detail-hero" loading="eager" />
+      </div>
+    )}
+    <div class="narrow prose"><Content /></div>
+  </article>
+
+  {projects.length > 0 && (
+    <section class="section section-alt" style="margin-top:72px">
+      <div class="wrap">
+        <p class="eyebrow">Referans</p>
+        <h2>Yazıdaki iş</h2>
+        <div class="projects">{projects.map((p) => <ProjectCard project={p} />)}</div>
+      </div>
+    </section>
+  )}
+
+  {more.length > 0 && (
+    <section class="section">
+      <div class="wrap">
+        <h2>Diğer yazılar</h2>
+        <div class="posts">{more.map((p) => <PostCard post={p} />)}</div>
+      </div>
+    </section>
+  )}
+  {more.length === 0 && <div style="height:80px"></div>}
+</Base>

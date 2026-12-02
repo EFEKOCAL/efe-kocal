@@ -1,0 +1,21 @@
+---
+import { CONTACT } from "../config";
+import { url, waLink } from "../lib/url";
+const {
+  title = "Bir projeniz mi var?",
+  text = "Tadilat, cephe, yeni yapı ya da bir arsa kararı. Keşif için WhatsApp'tan yazın ya da formu doldurun.",
+} = Astro.props as { title?: string; text?: string };
+---
+
+<section class="cta-band">
+  <div class="wrap cta-inner" data-reveal>
+    <div>
+      <h2>{title}</h2>
+      <p>{text}</p>
+    </div>
+    <div class="form-actions">
+      {CONTACT.whatsapp && <a href={waLink()} class="btn btn-wa" target="_blank" rel="noopener">WhatsApp ile yazın</a>}
+      <a href={url("/iletisim/")} class="btn">Keşif formu</a>
+    </div>
+  </div>
+</section>

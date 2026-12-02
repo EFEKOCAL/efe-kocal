@@ -1,0 +1,153 @@
+---
+import { isPublished } from "../lib/posts";
+import { getCollection } from "astro:content";
+import Base from "../layouts/Base.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+import PostCard from "../components/PostCard.astro";
+import CtaBand from "../components/CtaBand.astro";
+import { SITE, CONTACT } from "../config";
+import { SERVICES } from "../data/services";
+import { url } from "../lib/url";
+
+const projects = (await getCollection("projects")).sort((a, b) => a.data.order - b.data.order);
+const featured = projects.filter((p) => p.data.featured).slice(0, 3);
+const posts = (await getCollection("blog", isPublished))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 3);
+
+const sameAs = [CONTACT.linkedin, CONTACT.github, CONTACT.instagram && `https://instagram.com/${CONTACT.instagram}`].filter(Boolean);
+const home = new URL(url("/"), Astro.site).href;
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      name: SITE.name,
+      url: home,
+      inLanguage: "tr-TR",
+    },
+    {
+      "@type": "Person",
+      name: SITE.name,
+      url: home,
+      jobTitle: SITE.role,
+      email: CONTACT.email || undefined,
+      address: { "@type": "PostalAddress", addressLocality: SITE.district, addressRegion: SITE.city, addressCountry: "TR" },
+      ...(sameAs.length ? { sameAs } : {}),
+    },
+    {
+      "@type": "GeneralContractor",
+      name: `${SITE.name} — Yapı & Gayrimenkul`,
+      url: new URL(url("/yapi/"), Astro.site).href,
+      telephone: CONTACT.whatsapp ? `+${CONTACT.whatsapp}` : undefined,
+      email: CONTACT.email || undefined,
+      areaServed: ["İstanbul", "Kocaeli", "Sakarya"],
+      address: { "@type": "PostalAddress", addressLocality: SITE.district, addressRegion: SITE.city, addressCountry: "TR" },
+      founder: { "@type": "Person", name: "Mehmet Koçal" },
+      knowsAbout: SERVICES.map((s) => s.title),
+    },
+  ],
+};
+---
+
+<Base jsonLd={jsonLd} darkHeader>
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <p class="eyebrow">Taahhüt · Dekorasyon · Gayrimenkul</p>
+      <h1>Saha tecrübesi,<br /><em>mühendis</em> disiplini.</h1>
+      <p class="lead">
+        Ben Efe Koçal. Babam Mehmet Koçal'ın yıllara dayanan taahhüt tecrübesiyle birlikte tadilat, dış cephe
+        ve gayrimenkul projeleri yürütüyoruz. Bilgisayar mühendisliği altyapımı işin planlama ve takip tarafına taşıyorum.
+      </p>
+      <div class="hero-cta">
+        <a href={url("/yapi/")} class="btn">Yapı hizmetleri</a>
+        <a href={url("/referanslar/")} class="btn btn-ghost">Referanslar</a>
+      </div>
+      <div class="ref-strip">
+        <span class="ref-label">Referanslar arasında</span>
+        <ul>
+          {featured.map((p) => <li><a href={url(`/referanslar/${p.id}/`)}>{p.data.title}</a></li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <p class="eyebrow">İki alan, tek bakış</p>
+      <h2 data-reveal>Ne yapıyorum</h2>
+      <div class="pillars">
+        <a href={url("/yapi/")} class="pillar pillar-build" data-reveal>
+          <span class="num">01</span>
+          <h3>Yapı &amp; Gayrimenkul</h3>
+          <p>Taahhüt, dış cephe, dekorasyon ve gayrimenkul geliştirme. Ailemizin onlarca yıllık saha tecrübesi, net teklif ve şeffaf takiple.</p>
+          <ul>{SERVICES.map((s) => <li>{s.title}</li>)}</ul>
+          <span class="more">Hizmetleri gör →</span>
+        </a>
+        <a href={url("/muhendislik/")} class="pillar pillar-tech" data-reveal>
+          <span class="num">02</span>
+          <h3>Mühendislik &amp; Teknoloji</h3>
+          <p>Bilgisayar mühendisliği, yazılım ve yapay zekâ. İnşaat gibi geleneksel bir sektöre veriye dayalı yönetim ve dijital araçlar getirmek.</p>
+          <ul><li>Yazılım</li><li>Yapay zekâ</li><li>İnşaat teknolojileri</li></ul>
+          <span class="more">Mühendislik tarafı →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Referanslar</p>
+          <h2>Öne çıkan işler</h2>
+        </div>
+        <a href={url("/referanslar/")} class="link-arrow">Tüm referanslar →</a>
+      </div>
+      <div class="projects">
+        {featured.map((p) => <ProjectCard project={p} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Hikâye</p>
+          <h2>Babadan oğula, yeni bir sayfa</h2>
+        </div>
+        <a href={url("/hakkimda/")} class="link-arrow">Hikâyenin tamamı →</a>
+      </div>
+      <ol class="timeline timeline-2">
+        <li data-reveal>
+          <span class="tl-label">Babam</span>
+          <h3>Mehmet Koçal</h3>
+          <p>Carrefour mağazaları, oteller, kentsel dönüşüm, yap-sat villa projeleri ve Kuzey Irak'ta mağaza ve villa işleri. Yılların taahhüt ve müteahhitlik birikimi, sahada kazanılmış bir iş ahlakı.</p>
+        </li>
+        <li class="now" data-reveal>
+          <span class="tl-label">Bugün</span>
+          <h3>Efe Koçal</h3>
+          <p>Aileden gelen güveni planlama, şeffaf raporlama ve dijital araçlarla birleştirip işi büyütmek.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  {posts.length > 0 && (
+    <section class="section section-alt">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Blog</p>
+            <h2>Son yazılar</h2>
+          </div>
+          <a href={url("/blog/")} class="link-arrow">Tüm yazılar →</a>
+        </div>
+        <div class="posts">{posts.map((p) => <PostCard post={p} />)}</div>
+      </div>
+    </section>
+  )}
+
+  <CtaBand />
+</Base>

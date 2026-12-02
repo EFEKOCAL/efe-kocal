@@ -1,0 +1,39 @@
+---
+title: "Yap-sat nedir? Kat karşılığı ve taahhütten farkı"
+description: "Yap-sat modelinde müteahhit arsayı alır, inşa eder ve satar. Kat karşılığı ve taahhüt modelleriyle karşılaştırma; Silivri'de 19 havuzlu villa örneği."
+date: 2026-12-02
+category: gayrimenkul
+projects: ["silivri-villa"]
+---
+
+## Tanım
+
+Yap-sat modelinde müteahhit arsayı satın alır, projeyi geliştirir, inşa eder ve bağımsız bölümleri
+kendisi satar. Arsa sahibiyle paylaşım yoktur; yatırım, risk ve kâr müteahhide aittir.
+
+## Üç modelin karşılaştırması
+
+| | Yap-sat | Kat karşılığı | Taahhüt |
+|---|---|---|---|
+| Arsa | Müteahhit satın alır | Arsa sahibinde kalır | İş sahibinde |
+| Müteahhidin kazancı | Satış geliri | Payına düşen bağımsız bölümler | Sözleşme bedeli |
+| Satış riski | Müteahhitte | Her taraf kendi payında | Yok |
+| Finansman | Müteahhit | Müteahhit (inşaat) | İş sahibi |
+
+## Karar noktaları
+
+- Arsanın imar durumu ve bölgedeki satış fiyatları
+- Ürün tipi: villa büyüklüğü, havuz, bahçe
+- Toplam maliyet ve nakit akışı
+- Satış zamanı: inşaat sırasında ya da teslimde
+
+## Örnek: Silivri Villa Projeleri (2021–2023)
+
+| | Selimpaşa | Ortaköy |
+|---|---|---|
+| Villa sayısı | 13 | 6 |
+| Villa büyüklüğü | 375 m² | 270 m² |
+| Havuz | 25 m² | 45 m² |
+
+- Toplam: 19 havuzlu villa
+- Model: yap-sat, sıfırdan inşaat

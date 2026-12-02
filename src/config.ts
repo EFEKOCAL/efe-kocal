@@ -1,0 +1,55 @@
+/*
+ * Sitenin genel ayarları. İletişim alanlarını doldurdukça sitede otomatik görünür;
+ * boş bırakılanlar gizlenir.
+ */
+export const SITE = {
+  name: "Efe Koçal",
+  title: "Efe Koçal — Yapı, Gayrimenkul ve Mühendislik",
+  description:
+    "Mehmet Koçal'ın yılların taahhüt tecrübesi, Efe Koçal'ın mühendislik bakışı. Taahhüt, dış cephe, dekorasyon ve gayrimenkul geliştirme.",
+  locale: "tr_TR",
+  role: "Bilgisayar Mühendisi · Yapı & Gayrimenkul",
+  city: "İstanbul",
+  district: "Üsküdar",
+  area: "Sultantepe, Üsküdar, İstanbul", // sitede görünen konum (ofis adresi değil, bölge)
+  university: "", // örn: "… Üniversitesi, Bilgisayar Mühendisliği"
+  // Google Search Console "HTML etiketi" doğrulama kodu (content="..." içindeki değer). DNS ile doğrulanırsa gerek yok.
+  googleVerification: "",
+};
+
+export const CONTACT = {
+  phone: "0532 7 800 800", // sitede bu haliyle görünür
+  phoneLabel: "Mehmet Koçal",
+  whatsapp: "905327800800", // başında + olmadan, ülke koduyla
+  whatsappMessage: "Merhaba, sizi web sitenizden gördüm.",
+  email: "efekocal00@gmail.com", // domain alınınca iletisim@efekocal.com yapılacak
+  instagram: "", // "efekocal"
+  linkedin: "", //  "https://www.linkedin.com/in/..."
+  github: "https://github.com/EFEKOCAL",
+};
+
+export const NAV = [
+  { href: "/yapi/", label: "Yapı" },
+  { href: "/referanslar/", label: "Referanslar" },
+  { href: "/muhendislik/", label: "Mühendislik" },
+  { href: "/blog/", label: "Blog" },
+  { href: "/hakkimda/", label: "Hakkımda" },
+];
+
+export const CATEGORIES = {
+  taahhut: "Taahhüt & İnşaat",
+  cephe: "Dış Cephe",
+  ince: "İnce İşler & Boya",
+  dekorasyon: "Dekorasyon & İç Mimari",
+  gayrimenkul: "Gayrimenkul",
+} as const;
+
+export const BLOG_CATEGORIES = {
+  yapi: "Yapı",
+  gayrimenkul: "Gayrimenkul",
+  teknoloji: "Teknoloji & Yapay Zekâ",
+  notlar: "Notlar",
+} as const;
+
+export type Category = keyof typeof CATEGORIES;
+export type BlogCategory = keyof typeof BLOG_CATEGORIES;

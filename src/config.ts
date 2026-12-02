@@ -21,7 +21,7 @@ export const CONTACT = {
   phone: "0532 7 800 800", // sitede bu haliyle görünür
   phoneLabel: "Mehmet Koçal",
   whatsapp: "905327800800", // başında + olmadan, ülke koduyla
-  whatsappMessage: "Merhaba, sizi web sitenizden gördüm.",
+  whatsappMessage: "Merhaba, sizi efekocal.com siteniz üzerinden gördüm.",
   email: "efekocal00@gmail.com", // domain alınınca iletisim@efekocal.com yapılacak
   instagram: "", // "efekocal"
   linkedin: "", //  "https://www.linkedin.com/in/..."

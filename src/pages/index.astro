@@ -8,6 +8,8 @@ import CtaBand from "../components/CtaBand.astro";
 import { SITE, CONTACT } from "../config";
 import { SERVICES } from "../data/services";
 import { url } from "../lib/url";
+import DinarMap from "../components/DinarMap.astro";
+import { DINAR } from "../data/dinar";
 
 const projects = (await getCollection("projects")).sort((a, b) => a.data.order - b.data.order);
 const featured = projects.filter((p) => p.data.featured).slice(0, 3);
@@ -51,15 +53,41 @@ const jsonLd = {
 <Base jsonLd={jsonLd}>
   <section class="hero">
     <div class="wrap hero-inner">
-      <p class="eyebrow">Taahhüt · Dekorasyon · Gayrimenkul</p>
-      <h1>Saha tecrübesi,<br /><em>mühendis</em> disiplini.</h1>
-      <p class="lead">
-        Ben Efe Koçal. Babam Mehmet Koçal'ın yıllara dayanan taahhüt tecrübesiyle birlikte tadilat, dış cephe
-        ve gayrimenkul projeleri yürütüyoruz. Bilgisayar mühendisliği altyapımı işin planlama ve takip tarafına taşıyorum.
-      </p>
-      <div class="hero-cta">
-        <a href={url("/yapi/")} class="btn">Yapı hizmetleri</a>
-        <a href={url("/referanslar/")} class="btn btn-ghost">Referanslar</a>
+      <div class:list={["hero-grid", { "has-land": DINAR.ACTIVE }]}>
+        <div class="hero-text">
+          {DINAR.ACTIVE && (
+            <a href={url(DINAR.path)} class="announce">
+              <span class="announce-dot">Yeni</span>
+              Dinar'da 10.554 m² arsa · kat karşılığı müteahhit arıyoruz →
+            </a>
+          )}
+          <p class="eyebrow">İnşaat · Taahhüt · Gayrimenkul</p>
+          <h1>Saha tecrübesi,<br /><em>mühendis</em> disiplini.</h1>
+          <p class="lead">
+            Ben Efe Koçal. Babam Mehmet Koçal'ın yıllara dayanan inşaat ve ticari tecrübesiyle birlikte
+            inşaat, taahhüt ve gayrimenkul projeleri yürütüyoruz. Bilgisayar mühendisliği altyapımı işin planlama ve takip tarafına taşıyorum.
+          </p>
+          <div class="hero-cta">
+            <a href={url("/yapi/")} class="btn">Yapı hizmetleri</a>
+            <a href={url("/referanslar/")} class="btn btn-ghost">Referanslar</a>
+          </div>
+        </div>
+        {DINAR.ACTIVE && (
+          <a href={url(DINAR.path)} class="land-card hero-land">
+            <div class="land-media">
+              <DinarMap compact eager />
+              <span class="land-live">Aktif · Müteahhit aranıyor</span>
+            </div>
+            <div class="land-body">
+              <p class="eyebrow">Kat karşılığı · Afyonkarahisar / Dinar</p>
+              <h2>{DINAR.title}</h2>
+              <dl class="land-figs">
+                {DINAR.figures.map((f) => <div><dt>{f.value}</dt><dd>{f.label}</dd></div>)}
+              </dl>
+              <span class="more">Arsanın detayları →</span>
+            </div>
+          </a>
+        )}
       </div>
       <div class="ref-strip">
         <span class="ref-label">Referanslar arasında</span>
@@ -78,8 +106,8 @@ const jsonLd = {
         <a href={url("/yapi/")} class="pillar pillar-build" data-reveal>
           <span class="num">01</span>
           <h3>Yapı &amp; Gayrimenkul</h3>
-          <p>Taahhüt, dış cephe, dekorasyon ve gayrimenkul geliştirme. Ailemizin onlarca yıllık saha tecrübesi, net teklif ve şeffaf takiple.</p>
-          <ul>{SERVICES.map((s) => <li>{s.title}</li>)}</ul>
+          <p>İnşaat taahhüdü, ticari yapılar ve gayrimenkul geliştirme. Ailemizin onlarca yıllık inşaat ve ticari tecrübesi, net teklif ve şeffaf takiple.</p>
+          <ul>{SERVICES.filter((s) => s.category === "taahhut" || s.category === "gayrimenkul").map((s) => <li>{s.title}</li>)}<li>Ticari yapılar</li></ul>
           <span class="more">Hizmetleri gör →</span>
         </a>
         <a href={url("/muhendislik/")} class="pillar pillar-tech" data-reveal>

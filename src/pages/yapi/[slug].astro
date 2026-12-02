@@ -42,7 +42,6 @@ const jsonLd = { "@context": "https://schema.org", "@graph": graph };
         <h2>İş kalemleri</h2>
         <h4 style="margin-top:2em">Kimler için</h4>
         <ul class="pill-list">{s.forWho.map((w) => <li>{w}</li>)}</ul>
-        {related.length > 0 && <p class="muted" style="margin-top:2em">{related.length} referans</p>}
       </div>
       <ul class="check-list">{s.scope.map((i) => <li data-reveal>{i}</li>)}</ul>
     </div>

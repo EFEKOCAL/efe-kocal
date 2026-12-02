@@ -1,0 +1,63 @@
+---
+/*
+ * Dinar ve çevre iller: gerçek koordinatlardan çizilmiş şematik yol haritası (kuzey yukarıda).
+ * Turuncu hatlar: en hızlı rotası arsanın önündeki D320'den geçen güzergâhlar (OSRM ile kontrol edildi).
+ * Kesikli: bağlantı (Afyon'dan gelen yol arsanın önünden geçmez).
+ */
+const LON0 = 28.75, LAT0 = 39.0, K = 2;
+const COS = Math.cos((38 * Math.PI) / 180);
+const P = (lon: number, lat: number) => [(lon - LON0) * 111.32 * COS * K, (LAT0 - lat) * 111.32 * K];
+
+const C = {
+  dinar: P(30.1447, 38.0552),
+  denizli: P(29.0875, 37.7765),
+  cardak: P(29.701, 37.7856),
+  keciborlu: P(30.3022, 37.9425),
+  isparta: P(30.5537, 37.7648),
+  konya: P(32.4846, 37.8746),
+  usak: P(29.4058, 38.6823),
+  civril: P(29.7386, 38.3014),
+  burdur: P(30.29, 37.7203),
+  antalya: P(30.7133, 36.8969),
+  afyon: P(30.5404, 38.7569),
+};
+const line = (...pts: number[][]) => pts.map((p) => p.map((v) => v.toFixed(1)).join(",")).join(" ");
+
+const labels = [
+  { at: C.denizli, name: "Denizli", km: "111 km", dx: 0, dy: 26, anchor: "middle" },
+  { at: C.cardak, name: "Çardak Hvl.", km: "60 km", dx: -2, dy: -12, anchor: "end", minor: true },
+  { at: C.isparta, name: "Isparta", km: "60 km", dx: 12, dy: -10, anchor: "start" },
+  { at: C.konya, name: "Konya", km: "286 km", dx: -10, dy: -14, anchor: "end" },
+  { at: C.usak, name: "Uşak", km: "113 km", dx: -12, dy: 4, anchor: "end" },
+  { at: C.civril, name: "Çivril", km: "56 km", dx: -12, dy: 4, anchor: "end", minor: true },
+  { at: C.burdur, name: "Burdur", km: "58 km", dx: 12, dy: 24, anchor: "start" },
+  { at: C.antalya, name: "Antalya", km: "183 km", dx: 12, dy: 6, anchor: "start" },
+  { at: C.afyon, name: "Afyonkarahisar", km: "110 km", dx: 12, dy: 4, anchor: "start" },
+];
+---
+
+<figure class="rmap">
+  <svg viewBox="0 0 700 500" role="img" aria-label="Dinar'dan geçen şehirlerarası güzergâhlar: Denizli–Isparta–Konya, Denizli–Burdur ve Uşak–Antalya. Afyonkarahisar 110 km kuzeyde.">
+    <polyline class="rm-link" points={line(C.dinar, C.afyon)} />
+    <polyline class="rm-route rm-dash" points={line(C.isparta, C.konya)} />
+    <polyline class="rm-route" points={line(C.denizli, C.cardak, C.dinar, C.keciborlu, C.isparta)} />
+    <polyline class="rm-route rm-route-2" points={line(C.usak, C.civril, C.dinar, C.keciborlu, C.burdur, C.antalya)} />
+    {labels.map((l) => (
+      <g>
+        <circle class:list={["rm-city", { "rm-minor": l.minor }]} cx={l.at[0]} cy={l.at[1]} r={l.minor ? 4 : 6} />
+        <text x={l.at[0] + l.dx} y={l.at[1] + l.dy} text-anchor={l.anchor} class:list={["rm-name", { "rm-minor": l.minor }]}>{l.name}
+          <tspan class="rm-km" dx="6">{l.km}</tspan>
+        </text>
+      </g>
+    ))}
+    <circle class="rm-pulse" cx={C.dinar[0]} cy={C.dinar[1]} r="18" />
+    <circle class="rm-dinar" cx={C.dinar[0]} cy={C.dinar[1]} r="10" />
+    <text x={C.dinar[0] + 16} y={C.dinar[1] - 16} class="rm-here">Dinar · Arsa</text>
+    <text x="684" y="30" text-anchor="end" class="rm-n">K ↑</text>
+  </svg>
+  <figcaption>
+    <span><i class="rm-key rm-key-1"></i>Denizli – Isparta / Konya</span>
+    <span><i class="rm-key rm-key-2"></i>Uşak – Burdur – Antalya</span>
+    <span><i class="rm-key rm-key-3"></i>Afyonkarahisar bağlantısı</span>
+  </figcaption>
+</figure>

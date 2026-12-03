@@ -23,6 +23,15 @@ const services = SERVICES.filter((s) => p.categories.includes(s.category));
 const related = all.filter((o) => o.id !== project.id).sort((a, b) => a.data.order - b.data.order).slice(0, 3);
 const full = await Promise.all(p.images.map((img) => getImage({ src: img, width: 1800 })));
 const og = p.images[0] ? (await getImage({ src: p.images[0], width: 1200 })).src : undefined;
+const heroAlt = p.location ? `${p.title}, ${p.location}` : p.title;
+const altFor = (i: number) => p.imageAlts[i] || (i === 0 ? heroAlt : `${p.title} — fotoğraf ${i + 1}`);
+const ldImages = await Promise.all(
+  p.images.map(async (img, i) => ({
+    "@type": "ImageObject",
+    contentUrl: new URL((await getImage({ src: img, width: 1200 })).src, Astro.site).href,
+    caption: altFor(i),
+  })),
+);
 
 const posts = (await getCollection("blog", (b) => isPublished(b) && b.data.projects.includes(project.id)))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
@@ -44,7 +53,7 @@ const jsonLd = {
       ...(p.partner ? { contributor: { "@type": "Organization", name: p.partner } } : {}),
       ...(p.client ? { sourceOrganization: { "@type": "Organization", name: p.client } } : {}),
       keywords: [...p.scope, ...p.categories.map((c) => CATEGORIES[c])].join(", "),
-      ...(og ? { image: new URL(og, Astro.site).href } : {}),
+      ...(ldImages.length ? { image: ldImages } : {}),
     },
     {
       "@type": "BreadcrumbList",
@@ -84,7 +93,7 @@ const facts = [
 
     <div class="wrap">
       <div class="detail-hero">
-        {p.images[0] ? <Image src={p.images[0]} alt={p.location ? `${p.title}, ${p.location}` : p.title} widths={[800, 1400, 2000]} sizes="(max-width: 1200px) 100vw, 1160px" loading="eager" /> : <Placeholder label={p.title} note="Proje fotoğrafları eklenecek" />}
+        {p.images[0] ? <Image src={p.images[0]} alt={altFor(0)} widths={[800, 1400, 2000]} sizes="(max-width: 1200px) 100vw, 1160px" loading="eager" /> : <Placeholder label={p.title} note="Proje fotoğrafları eklenecek" />}
       </div>
       {p.credits.length > 0 && (
         <ul class="credits" aria-label="Görsel kaynakları">
@@ -110,7 +119,7 @@ const facts = [
         <div class="gallery">
           {p.images.map((img, i) => (
             <button type="button" data-full={full[i].src} aria-label={`Fotoğraf ${i + 1}`}>
-              <Image src={img} alt={`${p.title} — fotoğraf ${i + 1}`} widths={[400, 700]} sizes="(max-width: 820px) 50vw, 380px" />
+              <Image src={img} alt={altFor(i)} widths={[400, 700]} sizes="(max-width: 820px) 50vw, 380px" />
             </button>
           ))}
         </div>

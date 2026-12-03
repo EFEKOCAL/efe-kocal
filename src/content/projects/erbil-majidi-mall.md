@@ -18,7 +18,28 @@ scope:
   - "Yurt dışı"
 featured: false
 order: 8
-images: []
+images:
+  - "./erbil-majidi-mall/01-collezione-vitrin.jpg"
+  - "./erbil-majidi-mall/02-collezione-cephe.jpg"
+  - "./erbil-majidi-mall/03-collezione-ic.jpg"
+  - "./erbil-majidi-mall/04-kanyon-optik.jpg"
+  - "./erbil-majidi-mall/05-kanyon-optik-ic.jpg"
+  - "./erbil-majidi-mall/06-oncesi-bos-dukkan.jpg"
+  - "./erbil-majidi-mall/07-oncesi-ic.jpg"
+  - "./erbil-majidi-mall/08-imalat.jpg"
+  - "./erbil-majidi-mall/09-collezione-montaj.jpg"
+  - "./erbil-majidi-mall/10-kanyon-optik-montaj.jpg"
+imageAlts:
+  - "Collezione mağazası vitrini, Majidi Mall, Erbil"
+  - "Collezione mağaza cephesi, Majidi Mall AVM koridoru, Erbil"
+  - "Collezione mağaza içi, raf ve askı sistemleri"
+  - "Kanyon Optik mağaza cephesi, Majidi Mall, Erbil"
+  - "Kanyon Optik mağaza içi, ışıklı gözlük teşhir dolapları"
+  - "Majidi Mall'da işe başlamadan önce boş dükkân"
+  - "Mağaza alanı, imalat öncesi boş hâli"
+  - "Mağaza imalatı sürerken alçıpan ve tavan işleri"
+  - "Collezione tabelası ve vitrin montajı"
+  - "Kanyon Optik teşhir dolaplarının montajı"
 ---
 
 ## Collezione

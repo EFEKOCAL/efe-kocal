@@ -26,6 +26,8 @@ const projects = defineCollection({
       partner: z.string().optional(), // ortak yürütülen işlerde ortak firma, örn: "Elyapı"
       scope: z.array(z.string()).default([]),
       images: z.array(image()).default([]),
+      // Fotoğrafların açıklaması, images ile aynı sırada. Alt metin ve Google'a giden görsel açıklaması olarak kullanılır.
+      imageAlts: z.array(z.string()).default([]),
       // Bize ait olmayan fotoğrafların kaynağı ve lisansı (sitede görsellerin altında gösterilir)
       credits: z.array(z.string()).default([]),
       featured: z.boolean().default(false),

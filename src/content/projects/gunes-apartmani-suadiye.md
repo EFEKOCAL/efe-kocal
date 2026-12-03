@@ -12,7 +12,10 @@ scope:
   - "Anahtar teslim"
 featured: false
 order: 5
-images: []
+images:
+  - "./gunes-apartmani-suadiye/01-santiye-baretli.jpg"
+imageAlts:
+  - "Mehmet Koçal kentsel dönüşüm şantiyesinde, temel ve perde donatısı, Kadıköy"
 ---
 
 - 40 daire

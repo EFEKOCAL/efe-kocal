@@ -17,7 +17,7 @@ export const GET: APIRoute = async ({ site }) => {
     "",
     `> ${SITE.description}`,
     "",
-    `Bölge: ${SITE.area}. Telefon/WhatsApp: ${CONTACT.phone} (${CONTACT.phoneLabel}). E-posta ve keşif formu: iletişim sayfasında.`,
+    `Bölge: ${SITE.area}. WhatsApp: ${CONTACT.whatsappDisplay} (${CONTACT.whatsappLabel}). Telefon: ${CONTACT.phone} (${CONTACT.phoneLabel}). E-posta ve keşif formu: iletişim sayfasında.`,
     "",
     ...(DINAR.ACTIVE ? ["## Aktif iş", `- [${DINAR.title}](${abs(DINAR.path)}): ${DINAR.short}`, ""] : []),
     "## Hizmetler",

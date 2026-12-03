@@ -1,7 +1,8 @@
 ---
 import Base from "../layouts/Base.astro";
 import PageHeader from "../components/PageHeader.astro";
-import Placeholder from "../components/Placeholder.astro";
+import { Image } from "astro:assets";
+import efePhoto from "../assets/efe.jpg";
 import CtaBand from "../components/CtaBand.astro";
 import { SITE } from "../config";
 import { url } from "../lib/url";
@@ -10,28 +11,28 @@ import { url } from "../lib/url";
 <Base title="Hakkımda" description="Efe Koçal: bilgisayar mühendisliği öğrencisi; babası Mehmet Koçal'ın yanında taahhüt, dekorasyon ve gayrimenkul işlerini yürütüyor.">
   <PageHeader
     eyebrow="Hakkımda"
-    title="Yapı ailemin işi, mühendislik benim yolum. İkisini birleştiriyorum."
+    title="Müteahhitlik ailemin mesleği. Ben onu yeni teknolojiyle yeniden kuruyorum."
+    lead="Yıllardır elle, tecrübeyle yürüyen bir işi dijital araçlarla daha ölçülebilir ve şeffaf hale getirmenin yollarını deniyorum. Keşfettiklerimi burada paylaşıyorum."
   />
 
   <section class="section">
     <div class="wrap two-col">
-      <div class="portrait" data-reveal>
-        <!-- Kendi fotoğrafını src/assets/efe.jpg olarak ekleyip burada <Image> ile göster -->
-        <Placeholder label={SITE.name} note="Portre fotoğrafı eklenecek" />
+      <div class="portrait portrait-photo" data-reveal>
+        <Image src={efePhoto} alt={SITE.name} width={200} height={200} loading="eager" />
       </div>
       <div class="prose" data-reveal>
         <p>
           Ben Efe Koçal. Bilgisayar mühendisliği okuyorum ve aynı zamanda ailemin yıllardır içinde olduğu inşaat,
-          dekorasyon ve gayrimenkul işlerini babamın yanında öğreniyorum.
+          dekorasyon ve gayrimenkul işlerini yürütüyorum.
         </p>
         <p>
-          İnşaatın etrafında büyüdüm: şantiyeler, ustalar, malzeme konuşmaları, teslim telaşı. Ama işin içine
-          gerçekten girmem son zamanlarda oldu. Babamla daha çok vakit geçirdikçe, ailemizin yıllar içinde
-          biriktirdiği tecrübenin ve ilişkilerin ne kadar değerli olduğunu daha iyi görüyorum.
+          İnşaatın içinde büyüdüm: şantiye ortamı, ustalar, inişler, çıkışlar, hatta çıkamayışlar... Ama işin içine gerçekten girmem son
+          zamanlarda oldu. Babamla daha çok vakit geçirdikçe, sıfırdan bir kariyer planı kurmak yerine
+          mühendisliği bu işle birbirine entegre edebileceğimi gördüm.
         </p>
         <p>
-          Hedefim bu birikimi korumak ve büyütmek: sahadan gelen bilgiyi planlama, şeffaf raporlama ve
-          dijital araçlarla birleştirerek iş hacmini artırmak.
+          Hedefim bu birikimi korumak; sahadan gelen tecrübeyi sistematik çalışma ve dijital araçlarla
+          birleştirerek geleneği büyütmek.
         </p>
       </div>
     </div>
@@ -56,8 +57,8 @@ import { url } from "../lib/url";
           <span class="tl-label">Bugün</span>
           <h3>Efe Koçal</h3>
           <p>
-            Bilgisayar mühendisliği eğitimimi sürdürürken işi babamın yanında öğreniyorum. Kendi işlerimi
-            yürütmeye başladıkça burada paylaşacağım.
+            Bilgisayar mühendisliği eğitimimi sürdürürken ailemizin taahhüt ve gayrimenkul işlerini
+            yürütüyorum. Yeni projeleri burada paylaşıyorum.
           </p>
         </li>
       </ol>

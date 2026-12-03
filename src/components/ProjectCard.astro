@@ -13,7 +13,7 @@ const meta = [p.location, p.year].filter(Boolean).join(" · ");
 <a href={url(`/referanslar/${project.id}/`)} class="project" data-reveal data-era={p.era} data-cat={p.categories.join(" ")} data-partner={p.partner}>
   <div class="project-media">
     {p.images[0] ? (
-      <Image src={p.images[0]} alt={p.title} widths={[480, 800]} sizes="(max-width: 720px) 100vw, 400px" />
+      <Image src={p.images[0]} alt={p.imageAlts[0] || p.title} widths={[480, 800]} sizes="(max-width: 720px) 100vw, 400px" />
     ) : (
       <Placeholder label={p.title} />
     )}

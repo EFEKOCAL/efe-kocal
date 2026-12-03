@@ -11,6 +11,9 @@ export const DINAR = {
   path: "/arsa/dinar/",
   title: "Dinar'da otogarın karşısında 10.554 m² arsa",
   short: "Afyonkarahisar Dinar, D320 karayoluna 170 m cepheli 10.554 m² arsa. Altta AVM, üstte konut ve kapalı otopark için kat karşılığı müteahhit arıyoruz.",
+  // Google sonucunda görünen başlık ve açıklama (sonuna " | Efe Koçal" eklenir). Müteahhidin arayacağı kelimeler önde.
+  seoTitle: "Kat karşılığı arsa: Dinar otogar karşısı, 10.554 m²",
+  seoDescription: "Kat karşılığı müteahhit arıyoruz: Afyon Dinar'da otogarın karşısında, D320'ye 170 m cepheli 10.554 m² arsa. Emsal 3,00, ~31.660 m² inşaat alanı.",
   image: uydu,
   imageAlt: "Dinar 1289 ada 1 parsel, uydu görüntüsü üzerinde parsel sınırı. Kuzeyde D320 karayolu ve Dinar Otogarı.",
   credit: "Uydu görüntüsü ve parsel sınırı: TKGM Parsel Sorgu, Google altlık",

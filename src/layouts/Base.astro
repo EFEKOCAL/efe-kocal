@@ -54,6 +54,14 @@ const ogImage = new URL(image || url("/og.png"), Astro.site).href;
     <meta name="twitter:card" content="summary_large_image" />
 
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+    {SITE.cfAnalyticsToken && (
+      <script
+        is:inline
+        type="module"
+        src="https://static.cloudflareinsights.com/beacon.min.js"
+        data-cf-beacon={JSON.stringify({ token: SITE.cfAnalyticsToken })}
+      ></script>
+    )}
   </head>
   <body>
     <a class="skip" href="#main">İçeriğe geç</a>

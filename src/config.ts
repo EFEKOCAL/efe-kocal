@@ -15,6 +15,9 @@ export const SITE = {
   university: "Marmara Üniversitesi Bilgisayar Mühendisliği",
   // Google Search Console "HTML etiketi" doğrulama kodu (content="..." içindeki değer). DNS ile doğrulanırsa gerek yok.
   googleVerification: "",
+  // Cloudflare Web Analytics site token'ı (Cloudflare → Web Analytics → efekocal.com → JS snippet'teki "token" değeri).
+  // Boşken ölçüm kodu sayfaya eklenmez. Çerez kullanmaz.
+  cfAnalyticsToken: "22462462191449c499f85c8450d14785",
 };
 
 export const CONTACT = {

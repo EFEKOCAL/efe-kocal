@@ -21,7 +21,7 @@ export function telLink() {
 export function contactLinks() {
   const c = CONTACT;
   const out: { label: string; value: string; href: string; icon: IconName; eml?: [string, string] }[] = [];
-  if (c.whatsapp) out.push({ label: "WhatsApp", value: "Mesaj gönder", href: waLink(), icon: "whatsapp" });
+  if (c.whatsapp) out.push({ label: c.whatsappLabel ? `WhatsApp · ${c.whatsappLabel}` : "WhatsApp", value: c.whatsappDisplay || "Mesaj gönder", href: waLink(), icon: "whatsapp" });
   if (c.phone) out.push({ label: c.phoneLabel ? `Telefon · ${c.phoneLabel}` : "Telefon", value: c.phone, href: telLink(), icon: "phone" });
   if (c.email) {
     // Adres sayfa kodunda düz yazılmaz; tarayıcıda Base.astro'daki script birleştirir (spam botlarına karşı).

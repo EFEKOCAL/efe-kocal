@@ -28,6 +28,8 @@ const projects = defineCollection({
       images: z.array(image()).default([]),
       // Fotoğrafların açıklaması, images ile aynı sırada. Alt metin ve Google'a giden görsel açıklaması olarak kullanılır.
       imageAlts: z.array(z.string()).default([]),
+      // true: proje sayfasının kapağında tek geniş fotoğraf yerine solda dikey kapak + sağda sonraki 4 fotoğraf gösterilir (dikey kapaklar için).
+      heroMosaic: z.boolean().default(false),
       // Bize ait olmayan fotoğrafların kaynağı ve lisansı (sitede görsellerin altında gösterilir)
       credits: z.array(z.string()).default([]),
       featured: z.boolean().default(false),

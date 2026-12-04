@@ -26,8 +26,24 @@ const jsonLd = {
         "@type": "Place",
         name: "Dinar 1289 ada 1 parsel",
         geo: { "@type": "GeoCoordinates", latitude: D.lat, longitude: D.lng },
-        address: { "@type": "PostalAddress", addressLocality: "Dinar", addressRegion: "Afyonkarahisar", addressCountry: "TR" },
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: "Otogar Mahallesi, Miskinler Mevkii, D320 karayolu",
+          addressLocality: "Dinar",
+          addressRegion: "Afyonkarahisar",
+          addressCountry: "TR",
+        },
+        containedInPlace: { "@type": "City", name: "Dinar, Afyonkarahisar" },
+        hasMap: D.mapsLink,
       },
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: D.faq.map((f) => ({
+        "@type": "Question",
+        name: f.q,
+        acceptedAnswer: { "@type": "Answer", text: f.a },
+      })),
     },
     {
       "@type": "BreadcrumbList",
@@ -51,7 +67,6 @@ const jsonLd = {
         </div>
         <h1>{D.title}</h1>
         <p class="lead">
-          Dinar'daki 1289 ada 1 parsel kat karşılığı satılık.
           Düşündüğümüz proje: altta AVM, üstte konut, kapalı otopark.
         </p>
         <div class="hero-cta" style="margin:1.8em 0 0">
@@ -80,7 +95,7 @@ const jsonLd = {
       <div>
         <p class="eyebrow">Proje fikri</p>
         <h2>Altta AVM, üstte konut</h2>
-        <p class="muted">İmar: emsal {D.imar.emsal}, Hmax {D.imar.hmax}. Bu, yaklaşık <strong>{D.imar.alan}</strong> emsal inşaat alanı demek. Kat ve daire sayısı, paylaşım oranı müteahhitle birlikte netleşir.</p>
+        <p class="muted">Emsal {D.imar.emsal} · Hmax {D.imar.hmax} · Emsal inşaat alanı <strong>{D.imar.alan}</strong></p>
         <div class="stack" aria-label="Proje kurgusu: üstte konut, zeminde AVM, bodrumda kapalı otopark">
           <div class="stack-row stack-home">
             <strong>Konut katları</strong>
@@ -143,6 +158,21 @@ const jsonLd = {
   </section>
 
   <section class="section section-alt">
+    <div class="wrap">
+      <p class="eyebrow">Sık sorulanlar</p>
+      <h2>Dinar'da satılık arsa hakkında</h2>
+      <div class="faq">
+        {D.faq.map((f, i) => (
+          <details open={i === 0}>
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
     <div class="wrap">
       <p class="eyebrow">Süreç</p>
       <h2>Nasıl ilerliyoruz</h2>

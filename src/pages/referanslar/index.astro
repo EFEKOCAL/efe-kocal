@@ -5,6 +5,9 @@ import PageHeader from "../../components/PageHeader.astro";
 import ProjectCard from "../../components/ProjectCard.astro";
 import CtaBand from "../../components/CtaBand.astro";
 import { CATEGORIES } from "../../config";
+import DinarMap from "../../components/DinarMap.astro";
+import { DINAR } from "../../data/dinar";
+import { url } from "../../lib/url";
 
 const projects = (await getCollection("projects")).sort((a, b) => a.data.order - b.data.order);
 // Bu kategoriler, henüz işi olmasa bile filtrede her zaman görünür
@@ -22,14 +25,36 @@ const filters: [string, string][] = [
 ---
 
 <Base title="Projeler" description="Taahhüt, dış cephe, ince işler ve dekorasyon alanında yapılan işler: Carrefour mağazaları ve ChampionSA marketleri, El Garden ve Richmond otelleri, Suadiye ve Hendek kentsel dönüşüm projeleri, Koşuyolu şirket binası, Silivri villaları, Erbil Majidi Mall, Şirinyalı yalıları, Seymen Koleji ve daha fazlası.">
-  <PageHeader
-    eyebrow="Projeler"
-    title="Yapılan işler"
-    lead="Babam Mehmet Koçal döneminde yürütülen işler ve benim dahil olduğum yeni projeler."
-  />
+  <PageHeader title="Projeler" />
 
-  <section class="section">
+  <section class="section ongoing" id="devam-eden">
     <div class="wrap">
+      <p class="eyebrow">Devam eden projeler</p>
+      {!DINAR.ACTIVE && <p class="muted">Yeni projeler başladıkça burada yer alacak.</p>}
+      {DINAR.ACTIVE && (
+        <a href={url(DINAR.path)} class="land-card">
+          <div class="land-media">
+            <DinarMap compact />
+            <span class="land-live">Aktif · Kat karşılığı satılık</span>
+          </div>
+          <div class="land-body">
+            <p class="eyebrow">Arsa · Afyonkarahisar / Dinar</p>
+            <h2>{DINAR.title}</h2>
+            <p>{DINAR.short}</p>
+            <dl class="land-figs">
+              {DINAR.figures.map((f) => <div><dt>{f.value}</dt><dd>{f.label}</dd></div>)}
+            </dl>
+            <span class="more">Arsanın detayları →</span>
+          </div>
+        </a>
+      )}
+    </div>
+  </section>
+
+  <section class="section section-tight" id="tamamlanan">
+    <div class="wrap">
+      <p class="eyebrow">Tamamlanan projeler</p>
+      <h2 class="done-title">Tamamlanan işler</h2>
       <div class="filters" role="group" aria-label="İşleri filtrele">
         {filters.map(([k, v], i) => <button type="button" data-f={k} aria-pressed={i === 0 ? "true" : "false"}>{v}</button>)}
       </div>

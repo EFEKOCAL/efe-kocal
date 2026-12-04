@@ -15,7 +15,20 @@ scope:
   - "İnce işler"
 featured: true
 order: 3
-images: []
+images:
+  - "./silivri-selimpasa/01-villa-cephe.jpg"
+  - "./silivri-selimpasa/02-villa-sirasi.jpg"
+  - "./silivri-selimpasa/03-site-ici-yol.jpg"
+  - "./silivri-selimpasa/04-cephe-yalitim.jpg"
+  - "./silivri-selimpasa/05-kaba-insaat-iskele.jpg"
+  - "./silivri-selimpasa/06-kaba-insaat-tugla.jpg"
+imageAlts:
+  - "Silivri Selimpaşa'da villa, klasik söveli krem renkli dış cephe, son kat cephe işleri"
+  - "Selimpaşa villaları, sıra hâlinde krem cepheli iki katlı villalar"
+  - "Villalar arasında site içi yol, cephe ve kaba inşaat aşamasındaki villalar"
+  - "Villa dış cephesinde ısı yalıtımı ve iskele, Selimpaşa"
+  - "Villa kaba inşaatı, tuğla duvar örümü ve iskele"
+  - "Kaba inşaat aşamasında tuğla duvarlı villalar, Selimpaşa"
 ---
 
 - 13 villa, her biri 375 m²

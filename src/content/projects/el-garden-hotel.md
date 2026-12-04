@@ -5,7 +5,7 @@ era: aile
 summary: "6.000 m² inşaat imalatı, 52 odalı otel. Mobilyasına kadar anahtar teslim; havuzuyla birlikte."
 location: "Maşukiye, Kartepe, Kocaeli"
 year: "2013"
-client: "El Garden Hotel"
+client: "Yalçın Eldoğan – Elyapı"
 scope:
   - "6.000 m² inşaat imalatı"
   - "52 oda"

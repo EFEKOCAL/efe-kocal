@@ -79,6 +79,16 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 .nav-links a:not(.btn) { text-decoration: none; font-size: 0.94rem; color: var(--muted); position: relative; padding: 4px 0; transition: color 0.15s; }
 .nav-links a:not(.btn):hover, .nav-links a.active { color: var(--ink); }
 .nav-links a.active::after { content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 2px; background: var(--accent); border-radius: 2px; }
+/* Alt menü (Projeler) */
+.nav-item { position: relative; display: flex; align-items: center; }
+.has-sub > a::before { content: ""; position: absolute; right: -13px; top: 50%; width: 5px; height: 5px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-70%) rotate(45deg); opacity: 0.6; }
+.has-sub > a { margin-right: 12px; }
+.nav-sub { position: absolute; top: 100%; left: -18px; padding-top: 12px; min-width: 220px; opacity: 0; visibility: hidden; transform: translateY(-4px); transition: opacity 0.15s, transform 0.15s, visibility 0.15s; z-index: 70; }
+.nav-sub::before { content: ""; position: absolute; inset: 12px 0 0; background: var(--bg); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 14px 34px rgba(29, 28, 26, 0.12); }
+.has-sub:hover .nav-sub, .has-sub:focus-within .nav-sub { opacity: 1; visibility: visible; transform: none; }
+.nav-links .nav-sub a, .nav-dark .nav-links .nav-sub a { position: relative; display: block; padding: 12px 18px; font-size: 0.92rem; color: var(--ink-2); white-space: nowrap; }
+.nav-links .nav-sub a + a { border-top: 1px solid var(--line); }
+.nav-links .nav-sub a:hover { color: var(--accent); }
 .nav-toggle { display: none; width: 40px; height: 40px; border: 0; background: none; cursor: pointer; position: relative; }
 .nav-toggle span { position: absolute; left: 10px; right: 10px; height: 2px; background: currentColor; border-radius: 2px; transition: transform 0.25s, top 0.25s; }
 .nav-toggle span:first-child { top: 15px; }
@@ -538,9 +548,33 @@ a.card:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-co
   .nav-links a.active::after { display: none; }
   .nav-links .btn { margin-top: 20px; justify-content: center; }
   .nav.open { background: var(--bg); color: var(--ink); }
+  .nav-item { display: block; }
+  .has-sub > a { margin-right: 0; display: block; }
+  .has-sub > a::before { display: none; }
+  .nav-sub { position: static; opacity: 1; visibility: inherit; transform: none; padding: 0; min-width: 0; }
+  .nav-sub::before { display: none; }
+  .nav-links .nav-sub a, .nav-dark .nav-links .nav-sub a { padding: 12px 0 12px 18px; font-family: var(--sans, inherit); font-size: 1rem; color: var(--muted); border-bottom: 1px solid var(--line); }
+  .nav-links .nav-sub a + a { border-top: 0; }
   .cards, .projects, .posts, .cards-2 { grid-template-columns: 1fr; }
   .footer-grid { grid-template-columns: 1fr; }
   .process { grid-template-columns: 1fr; }
   .facts dd { text-align: left; }
   .facts div { flex-direction: column; gap: 2px; }
 }
+
+/* ============ PROJELER: DEVAM EDEN ============ */
+.ongoing { padding-bottom: 0; }
+.ongoing > .wrap > h2 { margin-bottom: 1.2em; }
+.section-tight { padding-top: clamp(48px, 6vw, 72px); }
+.done-title { margin-bottom: 1em; }
+
+/* ============ SSS (Dinar) ============ */
+.faq { display: grid; gap: 10px; max-width: 52em; margin-top: 1.6em; }
+.faq details { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 0 20px; }
+.faq summary { cursor: pointer; list-style: none; padding: 16px 28px 16px 0; font-weight: 600; position: relative; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; position: absolute; right: 0; top: 14px; font-size: 1.2rem; color: var(--accent); transition: transform 0.2s; }
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq details p { margin: 0 0 16px; color: var(--ink-2); }
+
+#devam-eden, #tamamlanan { scroll-margin-top: calc(var(--nav-h) + 8px); }

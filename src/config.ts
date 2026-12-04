@@ -35,7 +35,14 @@ export const CONTACT = {
 
 export const NAV = [
   { href: "/yapi/", label: "İnşaat" },
-  { href: "/referanslar/", label: "Projeler" },
+  {
+    href: "/referanslar/",
+    label: "Projeler",
+    children: [
+      { href: "/referanslar/#tamamlanan", label: "Tamamlanan Projeler" },
+      { href: "/referanslar/#devam-eden", label: "Devam Eden Projeler" },
+    ],
+  },
   { href: "/muhendislik/", label: "Mühendislik" },
   { href: "/blog/", label: "Blog" },
   { href: "/hakkimda/", label: "Hakkımda" },

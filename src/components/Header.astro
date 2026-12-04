@@ -17,11 +17,22 @@ const isActive = (href: string) => path.startsWith(url(href));
       <span></span><span></span>
     </button>
     <nav class="nav-links" id="nav-links">
-      {NAV.map((n) => (
-        <a href={url(n.href)} class:list={{ active: isActive(n.href) }} aria-current={isActive(n.href) ? "page" : undefined}>
-          {n.label}
-        </a>
-      ))}
+      {NAV.map((n) => {
+        const link = (
+          <a href={url(n.href)} class:list={{ active: isActive(n.href) }} aria-current={isActive(n.href) ? "page" : undefined}>
+            {n.label}
+          </a>
+        );
+        if (!("children" in n) || !n.children) return link;
+        return (
+          <div class="nav-item has-sub">
+            {link}
+            <div class="nav-sub">
+              {n.children.map((c) => <a href={url(c.href)}>{c.label}</a>)}
+            </div>
+          </div>
+        );
+      })}
       <a href={url("/iletisim/")} class="btn btn-small">İletişim</a>
     </nav>
   </div>
@@ -43,4 +54,12 @@ const isActive = (href: string) => path.startsWith(url(href));
     toggle.setAttribute("aria-expanded", String(open));
     document.body.classList.toggle("no-scroll", open);
   });
+  // Aynı sayfadaki bir bölüme (#devam-eden gibi) gidince mobil menü kapansın
+  nav.querySelectorAll<HTMLAnchorElement>(".nav-sub a").forEach((a) =>
+    a.addEventListener("click", () => {
+      nav.classList.remove("open");
+      toggle.setAttribute("aria-expanded", "false");
+      document.body.classList.remove("no-scroll");
+    }),
+  );
 </script>

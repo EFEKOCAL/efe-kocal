@@ -12,8 +12,9 @@ export const DINAR = {
   title: "Dinar'da otogarın karşısında 10.554 m² arsa",
   short: "Afyonkarahisar Dinar, D320 karayoluna 170 m cepheli 10.554 m² arsa. Altta AVM, üstte konut ve kapalı otoparka uygun, kat karşılığı satılık.",
   // Google sonucunda görünen başlık ve açıklama (sonuna " | Efe Koçal" eklenir). Müteahhidin arayacağı kelimeler önde.
-  seoTitle: "Kat karşılığı arsa: Dinar otogar karşısı, 10.554 m²",
-  seoDescription: "Kat karşılığı satılık arsa: Afyon Dinar'da otogarın karşısında, D320'ye 170 m cepheli 10.554 m² arsa. Emsal 3,00, ~31.660 m² inşaat alanı.",
+  // Yerel aramalar için: "Dinar satılık arsa", "Afyon kat karşılığı arsa", "Dinar otogar arsa" gibi.
+  seoTitle: "Dinar kat karşılığı satılık arsa, Afyonkarahisar · 10.554 m²",
+  seoDescription: "Afyonkarahisar Dinar'da kat karşılığı satılık arsa: Otogar Mahallesi'nde, otogarın karşısında, D320'ye 170 m cepheli 10.554 m². Emsal 3,00, ~31.660 m² inşaat alanı.",
   image: uydu,
   imageAlt: "Dinar 1289 ada 1 parsel, uydu görüntüsü üzerinde parsel sınırı. Kuzeyde D320 karayolu ve Dinar Otogarı.",
   credit: "Uydu görüntüsü ve parsel sınırı: TKGM Parsel Sorgu, Google altlık",
@@ -56,6 +57,33 @@ export const DINAR = {
     { from: "Denizli", to: "Burdur" },
     { from: "Denizli", to: "Konya" },
     { from: "Uşak", to: "Antalya" },
+  ],
+  // Sık sorulanlar: sayfada görünür ve FAQPage şemasına girer. Yalnızca yukarıdaki bilgilerden.
+  faq: [
+    {
+      q: "Dinar'daki arsa tam olarak nerede?",
+      a: "Afyonkarahisar'ın Dinar ilçesinde, Otogar Mahallesi Miskinler mevkiinde, 1289 ada 1 parsel. D320 karayolu üzerinde, Dinar Otogarı'nın karşısında.",
+    },
+    {
+      q: "Arsa satılık mı, kat karşılığı mı?",
+      a: "Arsa kat karşılığı satılık. Kat karşılığı çalışan müteahhitlerle görüşüyoruz; paylaşım oranı yüz yüze konuşulur.",
+    },
+    {
+      q: "Arsaya ne kadar inşaat yapılabilir?",
+      a: "Tapu alanı 10.554,75 m². İmar emsali 3,00, Hmax 18,50 m. Bu da yaklaşık 31.660 m² emsal inşaat alanı demek.",
+    },
+    {
+      q: "Nasıl bir proje düşünülüyor?",
+      a: "Altta D320 ve otogar cephesine bakan AVM ve ticari katlar, üstte konut katları, bodrumda kapalı otopark.",
+    },
+    {
+      q: "Çevresinde neler var?",
+      a: "Dinar Otogarı yaklaşık 200 m, Dinar Devlet Hastanesi yaklaşık 300 m, ilçe merkezi ve tren istasyonu yaklaşık 1,5 km. Çivril, Isparta, Burdur ve Afyonkarahisar yönlerine giden yollar arsanın önünden geçer.",
+    },
+    {
+      q: "Arsayı görmek için ne yapmalıyım?",
+      a: "WhatsApp'tan ya da telefonla yazın; Dinar'da arsayı birlikte gezelim, tapu ve imar belgelerini görüşmede paylaşalım.",
+    },
   ],
   // Arsadan karayolu mesafeleri (yaklaşık)
   distances: [

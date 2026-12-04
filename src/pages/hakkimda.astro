@@ -5,7 +5,6 @@ import { Image } from "astro:assets";
 import efePhoto from "../assets/efe.jpg";
 import CtaBand from "../components/CtaBand.astro";
 import { SITE } from "../config";
-import { url } from "../lib/url";
 ---
 
 <Base title="Hakkımda" description="Efe Koçal: bilgisayar mühendisliği öğrencisi; babası Mehmet Koçal'ın yanında taahhüt, dekorasyon ve gayrimenkul işlerini yürütüyor.">
@@ -49,8 +48,7 @@ import { url } from "../lib/url";
           <p>
             Yıllar boyunca müteahhitlik ve taahhüt işleri yürüttü; taahhüt işlerinin yoğun döneminde 80–100 sigortalı çalışanı vardı. Carrefour mağazaları ve ChampionSA marketlerinden dokuz nokta,
             Maşukiye'de 52 odalı bir otel, Suadiye ve Hendek'te kentsel dönüşüm, Silivri'de 19 villalık yap-sat
-            projeleri ve Kuzey Irak'ta mağaza ve villa işleri bunlardan bazıları. Bugün hâlâ sahada ve bu
-            tecrübe benim en büyük okulum.
+            projeleri ve Kuzey Irak'ta mağaza ve villa işleri bunlardan bazıları.
           </p>
         </li>
         <li class="now" data-reveal>
@@ -70,22 +68,6 @@ import { url } from "../lib/url";
       <blockquote class="quote" data-reveal>
         İnşaat çok eski bir sektör. Ama işin yönetiminde teknolojinin yapabileceği daha çok şey var.
       </blockquote>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="wrap">
-      <p class="eyebrow">Değerler</p>
-      <h2 data-reveal>Nasıl çalışırım</h2>
-      <div class="split">
-        <div data-reveal><h3>Söz = teslim</h3><p class="muted">Verilen tarih ve kapsam, iş bittiğinde de aynı olmalı.</p></div>
-        <div data-reveal><h3>Şeffaflık</h3><p class="muted">Ne yapıldığı, ne kadar tuttuğu, neyin kaldığı. Her zaman açık.</p></div>
-        <div data-reveal><h3>Öğrenmeye açıklık</h3><p class="muted">Sahadaki ustadan da, yeni teknolojiden de öğrenecek çok şey var.</p></div>
-      </div>
-      <div class="hero-cta" style="margin:3em 0 0">
-        <a href={url("/yapi/")} class="btn">İnşaat hizmetleri</a>
-        <a href={url("/muhendislik/")} class="btn btn-ghost">Mühendislik tarafı</a>
-      </div>
     </div>
   </section>
 

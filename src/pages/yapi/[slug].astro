@@ -28,7 +28,7 @@ const jsonLd = { "@context": "https://schema.org", "@graph": graph };
 ---
 
 <Base title={s.title} description={s.short} jsonLd={jsonLd}>
-  <PageHeader eyebrow="Yapı & Gayrimenkul · Hizmet" title={s.title} lead={s.short}>
+  <PageHeader eyebrow="İnşaat & Gayrimenkul · Hizmet" title={s.title} lead={s.short}>
     <div class="hero-cta" style="margin-bottom:0">
       <a href={url("/iletisim/")} class="btn">Keşif talep et</a>
       <a href={url("/yapi/")} class="btn btn-ghost">Tüm hizmetler</a>
@@ -50,7 +50,7 @@ const jsonLd = { "@context": "https://schema.org", "@graph": graph };
   {related.length > 0 && (
     <section class="section section-alt">
       <div class="wrap">
-        <p class="eyebrow">Referanslar</p>
+        <p class="eyebrow">Projeler</p>
         <h2>Bu alandaki işler</h2>
         <div class="projects">{related.map((p) => <ProjectCard project={p} />)}</div>
       </div>

@@ -23,7 +23,7 @@ export const GET: APIRoute = async ({ site }) => {
     "## Hizmetler",
     ...SERVICES.map((s) => `- [${s.title}](${abs(`/yapi/${s.slug}/`)}): ${s.short}`),
     "",
-    "## Referanslar",
+    "## Projeler",
     ...projects.map((p) => {
       const d = p.data;
       const meta = [d.location, d.year, d.categories.map((c) => CATEGORIES[c]).join(", ")].filter(Boolean).join(" · ");

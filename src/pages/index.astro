@@ -40,7 +40,7 @@ const jsonLd = {
     },
     {
       "@type": "GeneralContractor",
-      name: `${SITE.name} — Yapı & Gayrimenkul`,
+      name: `${SITE.name} — İnşaat & Gayrimenkul`,
       url: new URL(url("/yapi/"), Astro.site).href,
       telephone: CONTACT.whatsapp ? `+${CONTACT.whatsapp}` : undefined,
       areaServed: ["İstanbul", "Kocaeli", "Sakarya"],
@@ -71,8 +71,8 @@ const jsonLd = {
             inşaat, taahhüt ve gayrimenkul projeleri yürütüyoruz. Bilgisayar mühendisliği altyapımı işin planlama ve takip tarafına taşıyorum.
           </p>
           <div class="hero-cta">
-            <a href={url("/yapi/")} class="btn">Yapı hizmetleri</a>
-            <a href={url("/referanslar/")} class="btn btn-ghost">Referanslar</a>
+            <a href={url("/yapi/")} class="btn">İnşaat hizmetleri</a>
+            <a href={url("/referanslar/")} class="btn btn-ghost">Projeler</a>
           </div>
         </div>
         {DINAR.ACTIVE && (
@@ -93,7 +93,7 @@ const jsonLd = {
         )}
       </div>
       <div class="ref-strip">
-        <span class="ref-label">Referanslar arasında</span>
+        <span class="ref-label">Projeler arasında</span>
         <ul>
           {featured.map((p) => <li><a href={url(`/referanslar/${p.id}/`)}>{p.data.title}</a></li>)}
         </ul>
@@ -108,7 +108,7 @@ const jsonLd = {
       <div class="pillars">
         <a href={url("/yapi/")} class="pillar pillar-build" data-reveal>
           <span class="num">01</span>
-          <h3>Yapı &amp; Gayrimenkul</h3>
+          <h3>İnşaat &amp; Gayrimenkul</h3>
           <p>İnşaat taahhüdü, ticari yapılar ve gayrimenkul geliştirme. Ailemizin onlarca yıllık inşaat ve ticari tecrübesi, net teklif ve şeffaf takiple.</p>
           <ul>{SERVICES.filter((s) => s.category === "taahhut" || s.category === "gayrimenkul").map((s) => <li>{s.title}</li>)}<li>Ticari yapılar</li></ul>
           <span class="more">Hizmetleri gör →</span>
@@ -117,7 +117,7 @@ const jsonLd = {
           <span class="num">02</span>
           <h3>Mühendislik &amp; Teknoloji</h3>
           <p>Marmara Üniversitesi Bilgisayar Mühendisliği öğrencisiyim. Projelerim ve profillerim bu bölümde.</p>
-          <ul><li>Projeler</li><li>LinkedIn</li><li>GitHub</li></ul>
+          <ul><li>Yazılım projeleri</li><li>LinkedIn</li><li>GitHub</li></ul>
           <span class="more">Mühendislik tarafı →</span>
         </a>
       </div>
@@ -128,7 +128,7 @@ const jsonLd = {
     <div class="wrap">
       <div class="section-head">
         <div>
-          <p class="eyebrow">Referanslar</p>
+          <p class="eyebrow">Projeler</p>
           <h2>Öne çıkan işler</h2>
         </div>
         <a href={url("/referanslar/")} class="link-arrow">Tüm referanslar →</a>

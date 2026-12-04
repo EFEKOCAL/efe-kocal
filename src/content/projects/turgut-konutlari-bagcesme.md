@@ -14,7 +14,12 @@ scope:
   - "Konut"
 featured: false
 order: 4.6
-images: []
+images:
+  - "./turgut-konutlari-bagcesme/02-sokak-gorunusu.jpg"
+  - "./turgut-konutlari-bagcesme/01-dis-cephe.jpg"
+imageAlts:
+  - "Turgut Konutları, ahşap görünümlü kahverengi ve krem cephe, taş istinat duvarı, Bağçeşme, İzmit"
+  - "Turgut Konutları köşe cephesi, balkonlar ve taş istinat duvarı"
 ---
 
 - 16 daire

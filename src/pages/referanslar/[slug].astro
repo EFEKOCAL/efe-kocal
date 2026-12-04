@@ -23,7 +23,8 @@ const services = SERVICES.filter((s) => p.categories.includes(s.category));
 const related = all.filter((o) => o.id !== project.id).sort((a, b) => a.data.order - b.data.order).slice(0, 3);
 const full = await Promise.all(p.images.map((img) => getImage({ src: img, width: 1800 })));
 const og = p.images[0] ? (await getImage({ src: p.images[0], width: 1200 })).src : undefined;
-const heroAlt = p.location ? `${p.title}, ${p.location}` : p.title;
+const mosaic = p.heroMosaic && p.images.length >= 5;
+const heroAlt =p.location ? `${p.title}, ${p.location}` : p.title;
 const altFor = (i: number) => p.imageAlts[i] || (i === 0 ? heroAlt : `${p.title} — fotoğraf ${i + 1}`);
 const ldImages = await Promise.all(
   p.images.map(async (img, i) => ({
@@ -92,9 +93,18 @@ const facts = [
     </header>
 
     <div class="wrap">
-      <div class="detail-hero">
-        {p.images[0] ? <Image src={p.images[0]} alt={altFor(0)} widths={[800, 1400, 2000]} sizes="(max-width: 1200px) 100vw, 1160px" loading="eager" /> : <Placeholder label={p.title} note="Proje fotoğrafları eklenecek" />}
-      </div>
+      {mosaic ? (
+        <div class="hero-mosaic">
+          {p.images.slice(0, 5).map((img, i) => (
+            <button type="button" data-open={i} aria-label={`Fotoğraf ${i + 1}`} class={i === 0 ? "m-main" : undefined}>
+              <Image src={img} alt={altFor(i)} widths={i === 0 ? [500, 900] : [400, 700]} sizes={i === 0 ? "(max-width: 700px) 60vw, 440px" : "(max-width: 700px) 40vw, 360px"} loading="eager" />            </button>
+          ))}
+        </div>
+      ) : (
+        <div class="detail-hero">
+          {p.images[0] ? <Image src={p.images[0]} alt={altFor(0)} widths={[800, 1400, 2000]} sizes="(max-width: 1200px) 100vw, 1160px" loading="eager" /> : <Placeholder label={p.title} note="Proje fotoğrafları eklenecek" />}
+        </div>
+      )}
       {p.credits.length > 0 && (
         <ul class="credits" aria-label="Görsel kaynakları">
           {p.credits.map((c) => <li>Görsel: {c}</li>)}
@@ -175,6 +185,13 @@ const facts = [
   items.forEach((b, i) =>
     b.addEventListener("click", () => {
       show(i);
+      lb.showModal();
+    }),
+  );
+  // Kapak mozaiğindeki fotoğraflar galerideki aynı sıradaki fotoğrafı açar
+  document.querySelectorAll<HTMLButtonElement>("[data-open]").forEach((b) =>
+    b.addEventListener("click", () => {
+      show(Number(b.dataset.open));
       lb.showModal();
     }),
   );

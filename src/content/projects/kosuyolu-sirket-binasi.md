@@ -16,7 +16,7 @@ scope:
   - "Dış cephe"
   - "İnce işler"
 featured: true
-order: 2
+order: 1
 images: []
 ---
 

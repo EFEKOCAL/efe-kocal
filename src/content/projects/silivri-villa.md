@@ -12,8 +12,8 @@ scope:
   - "Havuzlar"
   - "Dış cephe"
   - "İnce işler"
-featured: false
-order: 4
+featured: true
+order: 3
 images: []
 ---
 

@@ -221,7 +221,6 @@ a.card:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-co
 .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
 .tag { display: inline-block; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; padding: 3px 9px; border-radius: 6px; background: var(--bg-alt); color: var(--muted); }
 .tag-accent { background: var(--accent-tint); color: var(--accent); }
-.tag-partner { background: var(--dark); color: var(--accent-soft); }
 
 /* ============ PROJECT DETAIL ============ */
 .detail-hero { aspect-ratio: 16 / 8; position: relative; border-radius: var(--radius); overflow: hidden; background: var(--bg-alt); margin-bottom: 48px; }

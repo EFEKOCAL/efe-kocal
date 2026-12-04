@@ -3,7 +3,7 @@ title: "Yap-sat nedir? Kat karşılığı ve taahhütten farkı"
 description: "Yap-sat modelinde müteahhit arsayı alır, inşa eder ve satar. Kat karşılığı ve taahhüt modelleriyle karşılaştırma; Silivri'de 19 villa ve İzmit Bağçeşme'de 40 daire örnekleri."
 date: 2026-12-02
 category: gayrimenkul
-projects: ["silivri-villa", "normcity-bagcesme", "turgut-konutlari-bagcesme"]
+projects: ["silivri-selimpasa", "silivri-ortakoy", "normcity-bagcesme", "turgut-konutlari-bagcesme"]
 ---
 
 ## Tanım

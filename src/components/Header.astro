@@ -1,6 +1,8 @@
 ---
 import { NAV, SITE } from "../config";
 import { url } from "../lib/url";
+import { Image } from "astro:assets";
+import efePhoto from "../assets/efe.jpg";
 
 const { dark = false } = Astro.props as { dark?: boolean };
 const path = Astro.url.pathname;
@@ -10,7 +12,7 @@ const isActive = (href: string) => path.startsWith(url(href));
 <header class:list={["nav", { "nav-dark": dark }]}>
   <div class="wrap nav-inner">
     <a href={url("/")} class="brand" aria-label={`${SITE.name} ana sayfa`}>
-      <span class="mark">EK</span>
+      <Image src={efePhoto} alt="" width={80} height={80} class="mark mark-photo" loading="eager" />
       <span class="brand-text">{SITE.name}</span>
     </a>
     <button class="nav-toggle" aria-label="Menü" aria-expanded="false" aria-controls="nav-links">

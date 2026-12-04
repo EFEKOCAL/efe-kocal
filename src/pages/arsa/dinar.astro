@@ -6,6 +6,8 @@ import RouteMap from "../../components/RouteMap.astro";
 import { CONTACT } from "../../config";
 import { DINAR as D } from "../../data/dinar";
 import { url, waLink } from "../../lib/url";
+import { Image } from "astro:assets";
+import projeImg from "../../assets/arsa/dinar-proje.jpg";
 
 // Paylaşım görseli: scripts/og-dinar.mjs ile üretilir (public/og-dinar.png)
 const og = url("/og-dinar.png");
@@ -77,6 +79,11 @@ const jsonLd = {
     </header>
 
     <div class="wrap">
+      <div class="dinar-proje">
+        <Image src={projeImg} alt="Dinar arsası örnek proje: altta AVM, üstte konut blokları" widths={[600, 900, 1200]} sizes="(max-width: 760px) 100vw, 50vw" loading="eager" />
+        <video src={url("/video/dinar-proje.mp4")} poster={url("/video/dinar-proje-poster.jpg")} autoplay muted loop playsinline preload="metadata" aria-label="Dinar arsası örnek proje videosu"></video>
+      </div>
+      <p class="credits" style="margin:10px 0 28px">Örnek proje · Temsili görsel</p>
       <DinarMap eager />
       <ul class="credits" style="margin-top:10px"><li>Görsel: {D.credit}. İşaretlemeler bize ait; şehir okları gerçek pusula yönünü gösterir.</li></ul>
     </div>

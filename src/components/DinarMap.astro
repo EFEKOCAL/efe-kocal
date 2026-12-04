@@ -3,12 +3,13 @@
  * Dinar arsası: uydu görüntüsü üzerine kendi işaretlemelerimiz.
  * Koordinatlar görselin piksel düzleminde (734 x 532). Kuzey yukarıda.
  * Ölçek: 170 m cephe ≈ 181 px → ~0,94 m/px.
- * compact: ana sayfa kartı için yalnızca parsel ve cephe.
+ * compact: ana sayfa kartı. route: Dinar sayfası; ikisinde de parsel, cephe ve D320 rotası gösterilir.
  */
 import { Image } from "astro:assets";
 import { DINAR as D } from "../data/dinar";
 
-const { compact = false, eager = false } = Astro.props as { compact?: boolean; eager?: boolean };
+const { compact = false, eager = false, route = false } = Astro.props as { compact?: boolean; eager?: boolean; route?: boolean };
+const simple = compact || route;
 
 const W = 734, H = 532;
 const parcel = [[263, 222], [436, 271], [355, 355], [260, 249]];
@@ -66,7 +67,7 @@ const edge = cities.map((c) => {
     </defs>
     <polygon class="dmap-parcel" points={parcel.map((p) => p.join(",")).join(" ")} />
     <line class="dmap-dim" x1={A2[0]} y1={A2[1]} x2={B2[0]} y2={B2[1]} marker-start={`url(#${compact ? "tk-c" : "tk"})`} marker-end={`url(#${compact ? "tk-c" : "tk"})`} />
-    {compact && (
+    {simple && (
       <g class="dmap-route">
         <path class="dmap-route-case" d={roadMain} />
         <path class="dmap-route-case" d={roadUsak} />
@@ -76,10 +77,10 @@ const edge = cities.map((c) => {
         <path class="dmap-route-flow" d={roadUsak} />
       </g>
     )}
-    {!compact && spots.slice(0, 2).map((s) => <line class="dmap-link" x1={B[0] - 6} y1={B[1] - 4} x2={s.x} y2={s.y + 12} />)}
+    {!simple && spots.slice(0, 2).map((s) => <line class="dmap-link" x1={B[0] - 6} y1={B[1] - 4} x2={s.x} y2={s.y + 12} />)}
   </svg>
   <span class="dmap-front" style={`${pct(mid[0], mid[1])};transform:translate(-50%,-50%) rotate(${angle.toFixed(1)}deg)`}>170 m cephe</span>
-  {compact && (
+  {simple && (
     <>
       <span class="dmap-rl dmap-rl-start" style={pct(10, 244)}>Denizli</span>
       <span class="dmap-rl dmap-rl-start" style={pct(244, 128)}>Uşak</span>
@@ -88,16 +89,16 @@ const edge = cities.map((c) => {
   )}
   <span class="dmap-parcel-label" style={pct(345, 288)}>
     <strong>10.554 m²</strong>
-    {!compact && <small>1289 ada 1 parsel</small>}
+    {!simple && <small>1289 ada 1 parsel</small>}
   </span>
-  {!compact && spots.map((s) => (
+  {!simple && spots.map((s) => (
     <span class="dmap-spot" style={pct(s.x, s.y)}><b>{s.label}</b><i>{s.dist}</i></span>
   ))}
-  {!compact && edge.map((c) => (
+  {!simple && edge.map((c) => (
     <span class:list={["dmap-city", `dmap-city-${c.side}`]} style={c.style}>
       <span class="dmap-arrow" style={`transform:rotate(${c.deg}deg)`} aria-hidden="true">↑</span>
       <span><b>{c.name}</b><i>{c.km}</i></span>
     </span>
   ))}
-  {!compact && <span class="dmap-north" aria-hidden="true">K ↑</span>}
+  {!simple && <span class="dmap-north" aria-hidden="true">K ↑</span>}
 </figure>

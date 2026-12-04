@@ -14,7 +14,7 @@ scope:
   - "Subay orduevi"
   - "Astsubay orduevi"
 featured: false
-order: 2.5
+order: 3.2
 images: []
 ---
 

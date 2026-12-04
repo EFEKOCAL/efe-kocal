@@ -18,7 +18,7 @@ scope:
   - "Bowling salonu yenileme"
   - "ChampionSA marketleri (2007'den itibaren CarrefourSA Express)"
 featured: true
-order: 1
+order: 3.5
 images: ["./carrefour/maltepe-1.jpg", "./carrefour/maltepe-2.jpg"]
 credits:
   - "Carrefour Maltepe Park, dış görünüm (2018): Neslihan Turan, Wikimedia Commons, CC0"

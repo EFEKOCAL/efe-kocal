@@ -10,6 +10,8 @@ import { SERVICES } from "../data/services";
 import { url } from "../lib/url";
 import DinarMap from "../components/DinarMap.astro";
 import { DINAR } from "../data/dinar";
+import { Image } from "astro:assets";
+import efePhoto from "../assets/efe.jpg";
 
 const projects = (await getCollection("projects")).sort((a, b) => a.data.order - b.data.order);
 const featured = projects.filter((p) => p.data.featured).slice(0, 3);
@@ -61,6 +63,7 @@ const jsonLd = {
               Dinar'da 10.554 m² kat karşılığı satılık arsa →
             </a>
           )}
+          <Image src={efePhoto} alt={SITE.name} width={240} height={240} class="hero-photo" loading="eager" />
           <p class="eyebrow">İnşaat · Taahhüt · Gayrimenkul</p>
           <h1>Saha tecrübesi,<br /><em>mühendis</em> disiplini.</h1>
           <p class="lead">

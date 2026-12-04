@@ -6,6 +6,10 @@ import sitemap from "@astrojs/sitemap";
 export default defineConfig({
   site: process.env.SITE_URL || "https://efekocal.com",
   base: process.env.BASE_PATH || "/",
+  // Taşınan sayfalar: eski adres Google'da kayıtlı, yeni adrese yönlendirilir.
+  redirects: {
+    "/referanslar/silivri-villa/": "/referanslar/silivri-selimpasa/",
+  },
   integrations: [
     sitemap({
       // İçeriği henüz boş olan sayfalar site haritasına girmez.

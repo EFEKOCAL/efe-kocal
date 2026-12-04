@@ -395,6 +395,8 @@ a.card:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-co
 .land-card.hero-land { grid-template-columns: 1fr; }
 .land-card.hero-land .land-media { min-height: 0; aspect-ratio: 734 / 532; }
 .land-media .dmap { position: absolute; inset: 0; }
+/* Uydu görüntüsü ve parsel çizimi aynı oranda kalsın (kayma olmasın) */
+.land-card .land-media { min-height: 0; aspect-ratio: 734 / 532; align-self: center; }
 .hero-land .land-body { padding: 22px 24px 24px; }
 .hero-land .land-body .eyebrow { margin-bottom: 0.6em; }
 .hero-land h2 { font-size: clamp(1.3rem, 2vw, 1.6rem); margin-bottom: 0.2em; }

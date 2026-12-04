@@ -22,6 +22,11 @@ const angle = (Math.atan2(B[1] - A[1], B[0] - A[0]) * 180) / Math.PI;
 const mid = [(A2[0] + B2[0]) / 2 + nx * 4, (A2[1] + B2[1]) / 2 + ny * 4];
 const center = [330, 280];
 
+// Kart haritası: arsanın önünden geçen şehirlerarası trafik (D.routes ile aynı güzergâhlar).
+// Noktalar görüntüdeki yol renginden ölçüldü: D320 çift şeridinin ortası. Kavşak merkezi ~(164,139), r ~53;
+// trafik kavşakta saat yönünün tersine döner. Uşak trafiği Çivril yolundan (x ~190) kavşağa girer.
+const roadMain = "M -10 211 L 0 207 L 25 197 L 50 188 L 75 186 L 100 180 L 117 165 A 53 53 0 0 0 208 170 L 222 177 L 250 186 L 275 193 L 300 202 L 325 211 L 350 215 L 375 222 L 400 231 L 425 240 L 450 249 L 475 261 L 500 271 L 525 281 L 550 291 L 575 301 L 600 313 L 625 324 L 650 335 L 675 346 L 700 358 L 725 368 L 744 377";
+const roadUsak = "M 190 -10 L 190 62 Q 190 80 186 89 A 53 53 0 1 0 208 170 L 222 177";
 const pct = (x: number, y: number) => `left:${((x / W) * 100).toFixed(2)}%;top:${((y / H) * 100).toFixed(2)}%`;
 
 // Yakındaki noktalar (görseldeki yerleri)
@@ -61,9 +66,26 @@ const edge = cities.map((c) => {
     </defs>
     <polygon class="dmap-parcel" points={parcel.map((p) => p.join(",")).join(" ")} />
     <line class="dmap-dim" x1={A2[0]} y1={A2[1]} x2={B2[0]} y2={B2[1]} marker-start={`url(#${compact ? "tk-c" : "tk"})`} marker-end={`url(#${compact ? "tk-c" : "tk"})`} />
+    {compact && (
+      <g class="dmap-route">
+        <path class="dmap-route-case" d={roadMain} />
+        <path class="dmap-route-case" d={roadUsak} />
+        <path class="dmap-route-line" d={roadMain} />
+        <path class="dmap-route-line" d={roadUsak} />
+        <path class="dmap-route-flow" d={roadMain} />
+        <path class="dmap-route-flow" d={roadUsak} />
+      </g>
+    )}
     {!compact && spots.slice(0, 2).map((s) => <line class="dmap-link" x1={B[0] - 6} y1={B[1] - 4} x2={s.x} y2={s.y + 12} />)}
   </svg>
   <span class="dmap-front" style={`${pct(mid[0], mid[1])};transform:translate(-50%,-50%) rotate(${angle.toFixed(1)}deg)`}>170 m cephe</span>
+  {compact && (
+    <>
+      <span class="dmap-rl dmap-rl-start" style={pct(10, 244)}>Denizli</span>
+      <span class="dmap-rl dmap-rl-start" style={pct(244, 128)}>Uşak</span>
+      <span class="dmap-rl dmap-rl-end" style={pct(724, 425)}>Isparta · Burdur<br />Antalya · Konya</span>
+    </>
+  )}
   <span class="dmap-parcel-label" style={pct(345, 288)}>
     <strong>10.554 m²</strong>
     {!compact && <small>1289 ada 1 parsel</small>}

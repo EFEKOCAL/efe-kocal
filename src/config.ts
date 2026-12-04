@@ -4,11 +4,11 @@
  */
 export const SITE = {
   name: "Efe Koçal",
-  title: "Efe Koçal — Yapı, Gayrimenkul ve Mühendislik",
+  title: "Efe Koçal — İnşaat, Gayrimenkul ve Mühendislik",
   description:
     "Mehmet Koçal'ın yıllara dayanan inşaat ve ticari tecrübesi, Efe Koçal'ın mühendislik bakışı. İnşaat, taahhüt ve gayrimenkul geliştirme.",
   locale: "tr_TR",
-  role: "Bilgisayar Mühendisliği Öğrencisi · Yapı & Gayrimenkul",
+  role: "Bilgisayar Mühendisliği Öğrencisi · İnşaat & Gayrimenkul",
   city: "İstanbul",
   district: "Üsküdar",
   area: "Sultantepe, Üsküdar, İstanbul", // sitede görünen konum (ofis adresi değil, bölge)
@@ -34,8 +34,8 @@ export const CONTACT = {
 };
 
 export const NAV = [
-  { href: "/yapi/", label: "Yapı" },
-  { href: "/referanslar/", label: "Referanslar" },
+  { href: "/yapi/", label: "İnşaat" },
+  { href: "/referanslar/", label: "Projeler" },
   { href: "/muhendislik/", label: "Mühendislik" },
   { href: "/blog/", label: "Blog" },
   { href: "/hakkimda/", label: "Hakkımda" },
@@ -50,7 +50,7 @@ export const CATEGORIES = {
 } as const;
 
 export const BLOG_CATEGORIES = {
-  yapi: "Yapı",
+  yapi: "İnşaat",
   gayrimenkul: "Gayrimenkul",
   teknoloji: "Teknoloji & Yapay Zekâ",
   notlar: "Notlar",

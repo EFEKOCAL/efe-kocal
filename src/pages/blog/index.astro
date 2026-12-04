@@ -10,8 +10,8 @@ const posts = (await getCollection("blog", isPublished)).sort(byPinnedThenDate);
 const cats = Object.entries(BLOG_CATEGORIES).filter(([k]) => posts.some((p) => p.data.category === k));
 ---
 
-<Base title="Blog" description="Yapı, gayrimenkul, teknoloji ve yapay zekâ üzerine yazılar. Sahadan ve mühendislikten notlar.">
-  <PageHeader eyebrow="Blog" title="Sahadan ve mühendislikten notlar" lead="Yapı, gayrimenkul, teknoloji ve yapay zekâ üzerine öğrendiklerim." />
+<Base title="Blog" description="İnşaat, gayrimenkul, teknoloji ve yapay zekâ üzerine yazılar. Sahadan ve mühendislikten notlar.">
+  <PageHeader eyebrow="Blog" title="Sahadan ve mühendislikten notlar" lead="İnşaat, gayrimenkul, teknoloji ve yapay zekâ üzerine öğrendiklerim." />
 
   <section class="section">
     <div class="wrap">

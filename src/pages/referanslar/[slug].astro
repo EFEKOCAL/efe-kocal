@@ -59,7 +59,7 @@ const jsonLd = {
       "@type": "BreadcrumbList",
       itemListElement: [
         { "@type": "ListItem", position: 1, name: "Ana sayfa", item: new URL(url("/"), Astro.site).href },
-        { "@type": "ListItem", position: 2, name: "Referanslar", item: new URL(url("/referanslar/"), Astro.site).href },
+        { "@type": "ListItem", position: 2, name: "Projeler", item: new URL(url("/referanslar/"), Astro.site).href },
         { "@type": "ListItem", position: 3, name: p.title, item: pageUrl },
       ],
     },
@@ -80,7 +80,7 @@ const facts = [
   <article>
     <header class="article-head">
       <div class="wrap">
-        <a href={url("/referanslar/")} class="back">← Referanslar</a>
+        <a href={url("/referanslar/")} class="back">← Projeler</a>
         <div class="tags">
           {p.categories.map((c) => <span class="tag">{CATEGORIES[c]}</span>)}
           {p.era === "efe" && <span class="tag tag-accent">Efe Koçal</span>}

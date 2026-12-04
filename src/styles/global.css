@@ -578,3 +578,8 @@ a.card:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-co
 .faq details p { margin: 0 0 16px; color: var(--ink-2); }
 
 #devam-eden, #tamamlanan { scroll-margin-top: calc(var(--nav-h) + 8px); }
+
+/* Dinar örnek proje görseli + video */
+.dinar-proje { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.dinar-proje img, .dinar-proje video { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: var(--radius); background: var(--dark-2); }
+@media (max-width: 760px) { .dinar-proje { grid-template-columns: 1fr; } }

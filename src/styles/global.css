@@ -470,6 +470,16 @@ a.card:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-co
 .dmap-arrow { display: grid; place-items: center; width: clamp(18px, 3.4cqi, 26px); height: clamp(18px, 3.4cqi, 26px); border-radius: 50%; background: #fff; color: var(--accent); font-weight: 700; font-size: clamp(0.65rem, 1.8cqi, 0.95rem); flex: none; }
 .dmap-north { right: 14px; bottom: 12px; font-size: 0.75rem; font-weight: 700; padding: 4px 8px; border-radius: 6px; background: rgba(29, 28, 26, 0.7); }
 .dmap-compact { border-radius: 0; height: 100%; aspect-ratio: auto; }
+/* Kart haritası: güzergâh çizgisi ve şehir adları */
+.dmap-route path { fill: none; vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-linejoin: round; }
+.dmap-route-case { stroke: rgba(0, 0, 0, 0.45); stroke-width: 9; }
+.dmap-route-line { stroke: #e8913a; stroke-width: 5; }
+.dmap-route-flow { stroke: #fff; stroke-width: 2; stroke-dasharray: 6 14; animation: dmap-flow 1.4s linear infinite; }
+@keyframes dmap-flow { to { stroke-dashoffset: -20; } }
+@media (prefers-reduced-motion: reduce) { .dmap-route-flow { animation: none; } }
+.dmap > .dmap-rl { padding: 5px 10px; border-radius: 6px; background: rgba(20, 19, 17, 0.88); border-left: 3px solid #e8913a; font-size: clamp(0.78rem, 2.9cqi, 1.05rem); font-weight: 700; line-height: 1.25; white-space: nowrap; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35); }
+.dmap-rl-start { transform: translate(0, -50%); }
+.dmap-rl-end { transform: translate(-100%, -50%); text-align: right; border-left: 0; border-right: 3px solid #e8913a; }
 @container (max-width: 560px) {
   /* dar ekranda şehir yönleri alttaki yol haritasında; burada sadece yakın çevre */
   .dmap-city, .dmap-north, .dmap-spot i { display: none; }

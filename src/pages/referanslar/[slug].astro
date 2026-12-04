@@ -151,21 +151,49 @@ const facts = [
 
   <dialog class="lightbox" id="lightbox">
     <button class="lb-close" aria-label="Kapat">×</button>
+    <button class="lb-nav lb-prev" aria-label="Önceki fotoğraf">&lsaquo;</button>
     <img alt="" />
+    <button class="lb-nav lb-next" aria-label="Sonraki fotoğraf">&rsaquo;</button>
+    <p class="lb-count" aria-live="polite"></p>
   </dialog>
 </Base>
 
 <script>
   const lb = document.getElementById("lightbox") as HTMLDialogElement;
   const img = lb.querySelector("img")!;
-  document.querySelectorAll<HTMLButtonElement>("[data-full]").forEach((b) =>
+  const count = lb.querySelector(".lb-count")!;
+  const items = [...document.querySelectorAll<HTMLButtonElement>("[data-full]")];
+  let cur = 0;
+  const show = (i: number) => {
+    cur = (i + items.length) % items.length;
+    const b = items[cur];
+    img.src = b.dataset.full!;
+    img.alt = b.querySelector("img")?.alt || "";
+    count.textContent = items.length > 1 ? `${cur + 1} / ${items.length}` : "";
+  };
+  lb.classList.toggle("lb-single", items.length < 2);
+  items.forEach((b, i) =>
     b.addEventListener("click", () => {
-      img.src = b.dataset.full!;
-      img.alt = b.querySelector("img")?.alt || "";
+      show(i);
       lb.showModal();
     }),
   );
+  lb.querySelector(".lb-prev")!.addEventListener("click", () => show(cur - 1));
+  lb.querySelector(".lb-next")!.addEventListener("click", () => show(cur + 1));
   lb.addEventListener("click", (e) => {
     if (e.target === lb || (e.target as HTMLElement).classList.contains("lb-close")) lb.close();
+  });
+  lb.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowLeft") show(cur - 1);
+    if (e.key === "ArrowRight") show(cur + 1);
+  });
+  // Telefonda parmakla sağa/sola kaydırma
+  let x0: number | null = null;
+  lb.addEventListener("touchstart", (e) => (x0 = e.touches[0].clientX), { passive: true });
+  lb.addEventListener("touchend", (e) => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0;
+    if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1));
+    x0 = null;
   });
 </script>

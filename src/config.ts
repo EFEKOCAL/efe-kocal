@@ -43,9 +43,9 @@ export const NAV = [
       { href: "/referanslar/#devam-eden", label: "Devam Eden Projeler" },
     ],
   },
-  { href: "/muhendislik/", label: "Mühendislik" },
-  { href: "/blog/", label: "Blog" },
   { href: "/hakkimda/", label: "Hakkımda" },
+  { href: "/blog/", label: "Blog" },
+  // Mühendislik sayfası içerik gelene kadar menüde yok (sayfa duruyor, noindex)
 ];
 
 export const CATEGORIES = {

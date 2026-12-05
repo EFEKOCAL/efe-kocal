@@ -1,6 +1,6 @@
 ---
 title: "Silivri Ortaköy Villaları"
-categories: [taahhut, gayrimenkul, cephe, ince]
+categories: [taahhut, gayrimenkul, cephe, ince, peyzaj]
 era: aile
 summary: "Silivri Ortaköy'de 6 havuzlu villa. Her biri 270 m², sıfırdan yap-sat proje."
 location: "Ortaköy, Silivri, İstanbul"

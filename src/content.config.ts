@@ -15,7 +15,7 @@ const projects = defineCollection({
       // Google'da görünecek başlık. Boşsa "başlık — konum" kullanılır.
       seoTitle: z.string().optional(),
       // Birden fazla olabilir: [taahhut, cephe]
-      categories: z.array(z.enum(["taahhut", "cephe", "ince", "dekorasyon", "gayrimenkul"])).min(1),
+      categories: z.array(z.enum(["taahhut", "cephe", "ince", "dekorasyon", "peyzaj", "gayrimenkul"])).min(1),
       era: z.enum(["aile", "efe"]), // aile = Mehmet Koçal dönemi, efe = kendi işlerin
       summary: z.string(),
       location: z.string().optional(),

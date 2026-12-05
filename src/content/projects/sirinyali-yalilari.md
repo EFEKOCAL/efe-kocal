@@ -1,6 +1,6 @@
 ---
 title: "Şirinyalı Yalıları"
-categories: [cephe, ince, taahhut]
+categories: [cephe, ince, taahhut, peyzaj]
 era: aile
 summary: "Kocaeli Körfez Şirinyalı'da iki yalıda iç ve dış cephe, ince işler, çatı, havuz ve peyzaj."
 location: "Şirinyalı, Körfez, Kocaeli"

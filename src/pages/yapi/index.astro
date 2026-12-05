@@ -1,7 +1,7 @@
 ---
 import { getCollection } from "astro:content";
+import { Image } from "astro:assets";
 import Base from "../../layouts/Base.astro";
-import PageHeader from "../../components/PageHeader.astro";
 import ProjectCard from "../../components/ProjectCard.astro";
 import CtaBand from "../../components/CtaBand.astro";
 import { SERVICES } from "../../data/services";
@@ -10,6 +10,13 @@ import { url } from "../../lib/url";
 
 const all = (await getCollection("projects")).sort((a, b) => a.data.order - b.data.order);
 const projects = all.slice(0, 3);
+
+// Her hizmet kartı için services.ts'deki proje fotoğrafı
+const cards = SERVICES.map((s) => {
+  const proj = s.photo && all.find((p) => p.id === s.photo!.project);
+  const i = proj ? proj.data.images.findIndex((img) => img.src.includes(s.photo!.file.replace(/\.jpg$/, ""))) : -1;
+  return { s, img: proj && i >= 0 ? proj.data.images[i] : undefined, alt: proj && i >= 0 ? proj.data.imageAlts[i] || proj.data.title : "", project: proj?.data.title };
+});
 
 const steps = [
   { t: "Keşif", d: "Yerinde inceleme" },
@@ -21,7 +28,6 @@ const steps = [
 
 /* Referanslardan derlenen rakamlar. Yeni referans geldikçe güncelle. */
 const figures = [
-  { v: "1999'dan beri", d: "Deprem sonrası güçlendirmeden bugüne, devam eden işlerle" },
   { v: "80–100", d: "Taahhüt işlerinde sigortalı çalışan" },
   { v: "9", d: "Carrefour mağazası ve ChampionSA marketi, toplam" },
   { v: "60.000 m²", d: "Tek projede kapalı otopark (Carrefour Maltepe)" },
@@ -43,29 +49,23 @@ const jsonLd = {
 };
 ---
 
-<Base title="İnşaat & Gayrimenkul" description="İnşaat, taahhüt ve gayrimenkul geliştirme; dış cephe, ince işler ve dekorasyon. 1999 depremi sonrası güçlendirmeden bugüne projeler." jsonLd={jsonLd}>
-  <PageHeader
-    eyebrow="İnşaat & Gayrimenkul"
-    title="İnşaat, taahhüt ve gayrimenkul geliştirme."
-    lead="1999 depremi sonrasından bugüne, devam eden işlerle: AVM ve mağaza, otel, orduevi, okul, hastane, villa, kentsel dönüşüm. Dış cephe, ince işler ve dekorasyon da hizmetlerimiz arasında."
-  >
-    <div class="hero-cta" style="margin-bottom:0">
-      <a href={url("/iletisim/")} class="btn">Keşif talep et</a>
-      <a href={url("/referanslar/")} class="btn btn-ghost">Projeler</a>
-    </div>
-  </PageHeader>
-
-  <section class="section">
+<Base title="Hizmetlerimiz — İnşaat, Taahhüt ve Gayrimenkul" description="İnşaat ve taahhüt, dış cephe, ince işler ve boya, dekorasyon ve iç mimari, peyzaj, havuz ve spor alanları, gayrimenkul geliştirme." jsonLd={jsonLd}>
+  <section class="section services-top">
     <div class="wrap">
-      <p class="eyebrow">Hizmetler</p>
-      <h2 data-reveal>Hizmet alanları</h2>
-      <div class="cards cards-5">
-        {SERVICES.map((s, i) => (
-          <a href={url(`/yapi/${s.slug}/`)} class="card" data-reveal>
-            <span class="card-num">0{i + 1}</span>
-            <h3>{s.title}</h3>
-            <p>{s.short}</p>
-            <span class="more">Detaylar →</span>
+      <p class="eyebrow">İnşaat · Taahhüt · Gayrimenkul</p>
+      <h1>Hizmetlerimiz</h1>
+      <div class="cards cards-3">
+        {cards.map(({ s, img, alt, project }, i) => (
+          <a href={url(`/yapi/${s.slug}/`)} class="card svc-card" data-reveal>
+            <div class="svc-media">
+              {img && <Image src={img} alt={alt} widths={[400, 700]} sizes="(max-width: 1000px) 50vw, 380px" loading={i < 3 ? "eager" : "lazy"} />}
+              {project && <span class="svc-cap">{project}</span>}
+            </div>
+            <div class="svc-body">
+              <h3>{s.title}</h3>
+              <p>{s.short}</p>
+              <span class="more">Detaylar →</span>
+            </div>
           </a>
         ))}
       </div>

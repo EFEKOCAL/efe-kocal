@@ -34,7 +34,7 @@ export const CONTACT = {
 };
 
 export const NAV = [
-  { href: "/yapi/", label: "İnşaat" },
+  { href: "/yapi/", label: "Hizmetler" },
   {
     href: "/referanslar/",
     label: "Projeler",
@@ -53,6 +53,7 @@ export const CATEGORIES = {
   cephe: "Dış Cephe",
   ince: "İnce İşler & Boya",
   dekorasyon: "Dekorasyon & İç Mimari",
+  peyzaj: "Peyzaj, Havuz & Spor Alanları",
   gayrimenkul: "Gayrimenkul",
 } as const;
 

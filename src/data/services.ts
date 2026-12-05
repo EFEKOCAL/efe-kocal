@@ -12,11 +12,14 @@ export type Service = {
   scope: string[];
   forWho: string[];
   faq: { q: string; a: string }[];
+  // Hizmetler sayfasındaki kartta gösterilecek proje fotoğrafı: proje dosya adı + fotoğraf dosya adı
+  photo?: { project: string; file: string };
 };
 
 export const SERVICES: Service[] = [
   {
     slug: "taahhut-insaat",
+    photo: { project: "el-garden-hotel", file: "01-dis-cephe.jpg" },
     category: "taahhut",
     title: "Taahhüt & İnşaat",
     short: "Konut, villa, otel, okul ve ticari yapılarda temelden anahtar teslim inşaat ve kolon güçlendirme.",
@@ -33,6 +36,7 @@ export const SERVICES: Service[] = [
       "Okul ek binası",
       "Şirket binası",
       "Araç asansörlü yeraltı otoparkı",
+      "Açık ve kapalı otopark tadilatı",
       "Kentsel dönüşüm",
       "Yap-sat projeler",
     ],
@@ -50,6 +54,7 @@ export const SERVICES: Service[] = [
   },
   {
     slug: "dis-cephe",
+    photo: { project: "kosuyolu-sirket-binasi", file: "12-dis-cephe.jpg" },
     category: "cephe",
     title: "Dış Cephe",
     short: "AVM, mağaza, otel, okul, villa ve yalı cepheleri; cephe restorasyonu, elastik macun ve mekanik ankrajlı mermer kaplama.",
@@ -73,6 +78,7 @@ export const SERVICES: Service[] = [
   },
   {
     slug: "ince-isler-boya",
+    photo: { project: "kosuyolu-sirket-binasi", file: "08-salon.jpg" },
     category: "ince",
     title: "İnce İşler & Boya",
     short: "Alçı, alçıpan, asma tavan, iç boya ve yağlı boya. Hastane, AVM, otel ve çok daireli siteler.",
@@ -92,6 +98,7 @@ export const SERVICES: Service[] = [
   },
   {
     slug: "dekorasyon-ic-mimari",
+    photo: { project: "erbil-majidi-mall", file: "01-collezione-vitrin.jpg" },
     category: "dekorasyon",
     title: "Dekorasyon & İç Mimari",
     short: "Anahtar teslim mağaza, AVM ve otel iç mekânları; okul ve konut tadilatları.",
@@ -117,7 +124,27 @@ export const SERVICES: Service[] = [
     ],
   },
   {
+    slug: "peyzaj-havuz-spor-alanlari",
+    photo: { project: "el-garden-hotel", file: "07-bahce-selale.jpg" },
+    category: "peyzaj",
+    title: "Peyzaj, Havuz & Spor Alanları",
+    short: "Site, villa ve otel dış alanları: spor sahası, çocuk oyun parkı, açık hava spor aletleri, yürüyüş yolları, havuz ve peyzaj.",
+    scope: [
+      "Spor sahası yapımı: tenis ve basketbol",
+      "Tel çit ve saha aydınlatması",
+      "Çocuk oyun parkı",
+      "Açık hava spor aletleri",
+      "Traverten kaplı site içi yürüyüş yolları",
+      "Villa havuzu (25–45 m²)",
+      "Otel havuzu",
+      "Peyzaj",
+    ],
+    forWho: ["Konut siteleri", "Villa sahipleri", "Oteller", "Müteahhitler"],
+    faq: [],
+  },
+  {
     slug: "gayrimenkul-gelistirme",
+    photo: { project: "silivri-selimpasa", file: "01-villa-cephe.jpg" },
     category: "gayrimenkul",
     title: "Gayrimenkul Geliştirme",
     short: "Kentsel dönüşüm, belediye ile hasılat paylaşımı, yap-sat ve kat karşılığı projeler.",

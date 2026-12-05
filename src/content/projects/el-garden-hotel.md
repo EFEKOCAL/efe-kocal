@@ -1,6 +1,6 @@
 ---
 title: "El Garden Otel Maşukiye"
-categories: [taahhut, dekorasyon, ince]
+categories: [taahhut, dekorasyon, ince, peyzaj]
 era: aile
 summary: "6.000 m² inşaat imalatı, 52 odalı otel. Mobilyasına kadar anahtar teslim; havuzuyla birlikte."
 location: "Maşukiye, Kartepe, Kocaeli"

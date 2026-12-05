@@ -1,6 +1,6 @@
 ---
 title: "Silivri Selimpaşa Villaları"
-categories: [taahhut, gayrimenkul, cephe, ince]
+categories: [taahhut, gayrimenkul, cephe, ince, peyzaj]
 era: aile
 summary: "Silivri Selimpaşa'da 13 havuzlu villa. Her biri 375 m², sıfırdan yap-sat proje."
 location: "Selimpaşa, Silivri, İstanbul"

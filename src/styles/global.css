@@ -144,6 +144,9 @@ a.svc-card:hover .svc-body h3 { color: var(--accent); }
 
 /* ============ PILLARS ============ */
 .pillars { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+.pillars-1 { grid-template-columns: 1fr; }
+.pillars-1 .pillar { min-height: 0; }
+.pillars-1 .pillar h3 { margin-top: 0; }
 .pillar { position: relative; display: flex; flex-direction: column; min-height: 340px; padding: clamp(28px, 3.5vw, 44px); border-radius: var(--radius); text-decoration: none; overflow: hidden; transition: transform 0.25s, box-shadow 0.25s; }
 .pillar:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
 .pillar-build { background: var(--dark); color: var(--on-dark); }

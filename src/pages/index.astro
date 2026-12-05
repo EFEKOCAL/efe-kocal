@@ -103,22 +103,13 @@ const jsonLd = {
 
   <section class="section">
     <div class="wrap">
-      <p class="eyebrow">İki alan, tek bakış</p>
       <h2 data-reveal>Ne yapıyorum</h2>
-      <div class="pillars">
+      <div class="pillars pillars-1">
         <a href={url("/yapi/")} class="pillar pillar-build" data-reveal>
-          <span class="num">01</span>
           <h3>İnşaat &amp; Gayrimenkul</h3>
           <p>İnşaat taahhüdü, ticari yapılar ve gayrimenkul geliştirme. Ailemizin onlarca yıllık inşaat ve ticari tecrübesi, net teklif ve şeffaf takiple.</p>
           <ul>{SERVICES.filter((s) => s.category === "taahhut" || s.category === "gayrimenkul").map((s) => <li>{s.title}</li>)}<li>Ticari yapılar</li></ul>
           <span class="more">Hizmetleri gör →</span>
-        </a>
-        <a href={url("/muhendislik/")} class="pillar pillar-tech" data-reveal>
-          <span class="num">02</span>
-          <h3>Mühendislik &amp; Teknoloji</h3>
-          <p>Marmara Üniversitesi Bilgisayar Mühendisliği öğrencisiyim. Projelerim ve profillerim bu bölümde.</p>
-          <ul><li>Yazılım projeleri</li><li>LinkedIn</li><li>GitHub</li></ul>
-          <span class="more">Mühendislik tarafı →</span>
         </a>
       </div>
     </div>

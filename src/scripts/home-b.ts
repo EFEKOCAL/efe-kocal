@@ -92,24 +92,6 @@ async function init() {
     }),
   );
 
-  // ---- Sayılar: görününce sayılır, metin zaten HTML'de
-  q("[data-count]").forEach((el) => {
-    const to = Number(el.dataset.count);
-    const o = { v: 0 };
-    ScrollTrigger.create({
-      trigger: el,
-      start: "top 90%",
-      once: true,
-      onEnter: () =>
-        gsap.to(o, {
-          v: to,
-          duration: 1.8,
-          ease: "power3.out",
-          onUpdate: () => (el.textContent = Math.round(o.v).toLocaleString("tr-TR")),
-          onComplete: () => (el.textContent = to.toLocaleString("tr-TR")),
-        }),
-    });
-  });
 
   // ---- Satırlar, zaman çizgisi, yazılar
   q(".hb-row").forEach((el) =>

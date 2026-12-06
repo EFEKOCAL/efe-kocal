@@ -101,14 +101,6 @@ body.home-b [data-reveal] { opacity: 1; transform: none; transition: none; }
 .hb-anim [data-hb], .hb-anim [data-hb-line] { visibility: hidden; }
 
 /* ============ RAKAMLAR ============ */
-.hb-stats { border-block: 1px solid var(--line); background: #0c0d0e; }
-.hb-stats-grid { margin-block: 0; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; }
-.hb-stats-grid > div { padding: clamp(28px, 4vw, 56px) clamp(16px, 2vw, 32px); border-left: 1px solid var(--line); }
-.hb-stats-grid > div:first-child { border-left: 0; padding-left: 0; }
-.hb-stats-grid dt { white-space: nowrap; font-size: clamp(2rem, 4.1vw, 4.4rem); font-stretch: 122%; font-weight: 600; letter-spacing: -0.04em; line-height: 1; color: #fff; font-variant-numeric: tabular-nums; }
-.hb-stats-grid dt small { font-size: 0.4em; margin-left: 0.2em; font-weight: 500; color: var(--accent); letter-spacing: 0; }
-.hb-stats-grid dd { margin: 14px 0 0; font-size: 0.95rem; color: var(--ink-2); display: grid; gap: 4px; }
-.hb-stats-grid dd span { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
 
 /* ============ PROJE GALERİSİ ============ */
 .hb-work { position: relative; background: #0c0d0e; }
@@ -168,9 +160,6 @@ body.home-b [data-reveal] { opacity: 1; transform: none; transition: none; }
 
 /* ============ RESPONSIVE ============ */
 @media (max-width: 1100px) {
-  .hb-stats-grid { grid-auto-flow: row; grid-template-columns: 1fr 1fr; }
-  .hb-stats-grid > div:nth-child(3) { border-left: 0; padding-left: 0; }
-  .hb-stats-grid > div:nth-child(n + 3) { border-top: 1px solid var(--line); }
   .home-b .post { grid-template-columns: 140px minmax(0, 1fr) auto; }
   .home-b .post p { grid-column: 2 / 4; grid-row: 2; }
 }
@@ -202,8 +191,6 @@ body.home-b [data-reveal] { opacity: 1; transform: none; transition: none; }
   .hb-h1 { font-stretch: 112%; }
 }
 @media (max-width: 560px) {
-  .hb-stats-grid > div { padding-inline: 0 12px; }
-  .hb-stats-grid > div:nth-child(even) { padding-left: 16px; }
   .hb-announce { font-size: 0.7rem; gap: 10px; }
 }
 @media (prefers-reduced-motion: reduce) {

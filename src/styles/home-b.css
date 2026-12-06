@@ -141,7 +141,7 @@ html.lenis, html.lenis body { height: auto; }
 
 /* ============ RAKAMLAR ============ */
 .hb-stats { border-block: 1px solid var(--line); background: #0c0d0e; }
-.hb-stats-grid { margin-block: 0; display: grid; grid-template-columns: repeat(4, 1fr); }
+.hb-stats-grid { margin-block: 0; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; }
 .hb-stats-grid > div { padding: clamp(28px, 4vw, 56px) clamp(16px, 2vw, 32px); border-left: 1px solid var(--line); }
 .hb-stats-grid > div:first-child { border-left: 0; padding-left: 0; }
 .hb-stats-grid dt { white-space: nowrap; font-size: clamp(2rem, 4.1vw, 4.4rem); font-stretch: 122%; font-weight: 600; letter-spacing: -0.04em; line-height: 1; color: #fff; font-variant-numeric: tabular-nums; }
@@ -229,7 +229,7 @@ html.lenis, html.lenis body { height: auto; }
 
 /* ============ RESPONSIVE ============ */
 @media (max-width: 1100px) {
-  .hb-stats-grid { grid-template-columns: 1fr 1fr; }
+  .hb-stats-grid { grid-auto-flow: row; grid-template-columns: 1fr 1fr; }
   .hb-stats-grid > div:nth-child(3) { border-left: 0; padding-left: 0; }
   .hb-stats-grid > div:nth-child(n + 3) { border-top: 1px solid var(--line); }
   .home-b .post { grid-template-columns: 140px minmax(0, 1fr) auto; }

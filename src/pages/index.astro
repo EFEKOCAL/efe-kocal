@@ -2,19 +2,26 @@
 import { isPublished, byPinnedThenDate } from "../lib/posts";
 import { getCollection } from "astro:content";
 import Base from "../layouts/Base.astro";
-import ProjectCard from "../components/ProjectCard.astro";
+import Placeholder from "../components/Placeholder.astro";
 import PostCard from "../components/PostCard.astro";
 import CtaBand from "../components/CtaBand.astro";
-import { SITE, CONTACT } from "../config";
+import { SITE, CONTACT, CATEGORIES } from "../config";
 import { SERVICES } from "../data/services";
 import { url } from "../lib/url";
 import DinarMap from "../components/DinarMap.astro";
 import { DINAR } from "../data/dinar";
 import { Image } from "astro:assets";
 import efePhoto from "../assets/efe.jpg";
+import "@fontsource-variable/archivo/wdth.css";
+import "@fontsource-variable/jetbrains-mono";
+import "../styles/home-b.css";
 
 const projects = (await getCollection("projects")).sort((a, b) => a.data.order - b.data.order);
-const featured = projects.filter((p) => p.data.featured).slice(0, 3);
+const featuredAll = projects.filter((p) => p.data.featured);
+const featured = featuredAll.slice(0, 3);
+const heroProject = projects.find((p) => p.id === "silivri-selimpasa")!;
+const heroImg = heroProject.data.images[0];
+const heroAlt = heroProject.data.imageAlts[0] || heroProject.data.title;
 const posts = (await getCollection("blog", isPublished))
   .sort(byPinnedThenDate)
   .slice(0, 3);
@@ -50,112 +57,259 @@ const jsonLd = {
     },
   ],
 };
+
+// Hero'daki mimari çizim (viewBox 1000x900): yalnızca dekoratif teknik çizim.
+const grid = [
+  ...Array.from({ length: 11 }, (_, i) => ({ x1: i * 100, y1: 0, x2: i * 100, y2: 900 })),
+  ...Array.from({ length: 10 }, (_, i) => ({ x1: 0, y1: i * 100, x2: 1000, y2: i * 100 })),
+];
+const draw: string[] = [
+  "M200 720 V500 H420 V280 H800 V720",
+  "M410 280 V268 H810 V280",
+  "M200 610 H800", "M420 500 H800", "M420 390 H800",
+  "M310 500 V720", "M610 280 V720",
+  "M60 720 H940",
+  "M760 120 H985", "M870 120 L880 82 L890 120", "M940 120 V210 M934 210 H946 V226 H934 Z",
+  "M870 720 V120 M890 720 V120",
+  "M140 720 V280",
+  "M90 82 L99 118 L90 111 L81 118 Z",
+];
+let zig = "M870 720";
+for (let y = 680, i = 0; y >= 120; y -= 40, i++) zig += ` L${i % 2 ? 870 : 890} ${y}`;
+draw.push(zig);
+const wins: string[] = [];
+for (const y of [280, 390, 500, 610]) for (const x of [450, 540, 650, 720]) wins.push(`M${x} ${y + 28} h56 v54 h-56 Z`);
+for (const y of [500, 610]) for (const x of [225, 335]) wins.push(`M${x} ${y + 28} h56 v54 h-56 Z`);
+const hatch = Array.from({ length: 22 }, (_, i) => `M${80 + i * 40} 720 l-14 18`);
+const levels = [["±0.00", 720], ["+3.00", 610], ["+6.00", 500], ["+9.00", 390], ["+12.00", 280]] as [string, number][];
+const axes = [["A", 200], ["B", 420], ["C", 610], ["D", 800]] as [string, number][];
 ---
 
-<Base jsonLd={jsonLd}>
-  <section class="hero">
-    <div class="wrap hero-inner">
-      <div class:list={["hero-grid", { "has-land": DINAR.ACTIVE }]}>
-        <div class="hero-text">
-          {DINAR.ACTIVE && (
-            <a href={url(DINAR.path)} class="announce">
-              <span class="announce-dot">Yeni</span>
-              Dinar'da 10.554 m² kat karşılığı satılık arsa →
-            </a>
-          )}
-          <Image src={efePhoto} alt={SITE.name} width={240} height={240} class="hero-photo" loading="eager" />
-          <p class="eyebrow">İnşaat · Taahhüt · Gayrimenkul</p>
-          <h1>Saha tecrübesi,<br /><em>mühendis</em> disiplini.</h1>
-          <p class="lead">
+<Base jsonLd={jsonLd} bodyClass="home-b">
+  <script is:inline slot="head">
+    // Animasyon durumu yalnızca JS çalışıyorsa ve hareket azaltılmamışsa devreye girer; aksi halde tüm içerik görünür kalır.
+    (function () {
+      var d = document.documentElement;
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      d.classList.add("hb-anim");
+      setTimeout(function () { if (!window.__hbReady) d.classList.remove("hb-anim"); }, 6000);
+    })();
+  </script>
+
+  <section class="hb-hero" id="hb-hero">
+    <div class="hb-hero-media" data-hb-media>
+      <Image
+        src={heroImg}
+        alt={heroAlt}
+        widths={[1024, 1600, 2000]}
+        sizes="100vw"
+        loading="eager"
+        fetchpriority="high"
+        class="hb-hero-img"
+      />
+    </div>
+    <div class="hb-shade" aria-hidden="true"></div>
+
+    <svg class="hb-bp" viewBox="0 0 1000 900" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" focusable="false">
+      <g class="hb-bp-grid">
+        {grid.map((l) => <line class="d" pathLength="1" {...l} />)}
+      </g>
+      <g class="hb-bp-draw">
+        {draw.map((d) => <path class="d" pathLength="1" d={d} />)}
+        {wins.map((d) => <path class="d w" pathLength="1" d={d} />)}
+        {hatch.map((d) => <path class="d h" pathLength="1" d={d} />)}
+      </g>
+      <g class="hb-bp-fade">
+        {levels.map(([t, y], i) => (
+          <>
+            <path class:list={["dim", { acc: i === 0 }]} d={`M126 ${y} h28 M158 ${y} H196`} />
+            <text class:list={["hb-bp-t", { acc: i === 0 }]} x="118" y={y + 4} text-anchor="end">{t}</text>
+          </>
+        ))}
+        {axes.map(([t, x]) => (
+          <>
+            <path class="dim" d={`M${x} 740 V812`} />
+            <circle class="dim" cx={x} cy="830" r="18" />
+            <text class="hb-bp-t" x={x} y="835" text-anchor="middle">{t}</text>
+          </>
+        ))}
+        <circle class="dim" cx="90" cy="100" r="28" />
+        <text class="hb-bp-t" x="90" y="146" text-anchor="middle">N</text>
+      </g>
+    </svg>
+
+    <div class="hb-hero-body">
+      <div class="hb-hero-top" data-hb>
+        {DINAR.ACTIVE && (
+          <a href={url(DINAR.path)} class="hb-announce">
+            <span class="hb-announce-tag">Yeni</span>
+            <span>Dinar'da 10.554 m² kat karşılığı satılık arsa</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        )}
+      </div>
+
+      <div class:list={["hb-hero-grid", { "has-land": DINAR.ACTIVE }]}>
+        <div class="hb-hero-text">
+          <div class="hb-kicker" data-hb>
+            <Image src={efePhoto} alt={SITE.name} width={240} height={240} class="hb-me" loading="eager" />
+            <p>İnşaat · Taahhüt · Gayrimenkul</p>
+          </div>
+          <h1 class="hb-h1">
+            <span class="hb-line"><span data-hb-line>Saha tecrübesi,</span></span>{" "}
+            <span class="hb-line"><span data-hb-line>mühendis disiplini.</span></span>
+          </h1>
+          <p class="hb-lead" data-hb>
             Ben Efe Koçal. Babam Mehmet Koçal'ın yıllara dayanan inşaat ve ticari tecrübesiyle birlikte
             inşaat, taahhüt ve gayrimenkul projeleri yürütüyoruz. Bilgisayar mühendisliği altyapımı işin planlama ve takip tarafına taşıyorum.
           </p>
-          <div class="hero-cta">
+          <div class="hb-cta" data-hb>
             <a href={url("/yapi/")} class="btn">İnşaat hizmetleri</a>
             <a href={url("/referanslar/")} class="btn btn-ghost">Projeler</a>
           </div>
         </div>
         {DINAR.ACTIVE && (
-          <a href={url(DINAR.path)} class="land-card hero-land">
-            <div class="land-media">
+          <a href={url(DINAR.path)} class="hb-land" data-hb>
+            <div class="hb-land-media">
               <DinarMap compact eager />
-              <span class="land-live">Aktif · Kat karşılığı satılık</span>
+              <span class="hb-land-live">Aktif · Kat karşılığı satılık</span>
             </div>
-            <div class="land-body">
-              <p class="eyebrow">Arsa · Afyonkarahisar / Dinar</p>
+            <div class="hb-land-body">
+              <p class="hb-mono">Arsa · Afyonkarahisar / Dinar</p>
               <h2>{DINAR.title}</h2>
-              <dl class="land-figs">
+              <dl class="hb-land-figs">
                 {DINAR.figures.map((f) => <div><dt>{f.value}</dt><dd>{f.label}</dd></div>)}
               </dl>
-              <span class="more">Arsanın detayları →</span>
+              <span class="hb-more">Arsanın detayları <i aria-hidden="true">→</i></span>
             </div>
           </a>
         )}
       </div>
-      <div class="ref-strip">
-        <span class="ref-label">Projeler arasında</span>
+
+      <div class="hb-refs" data-hb>
+        <span class="hb-mono">Projeler arasında</span>
         <ul>
           {featured.map((p) => <li><a href={url(`/referanslar/${p.id}/`)}>{p.data.title}</a></li>)}
         </ul>
+        <span class="hb-scroll hb-mono" aria-hidden="true">Kaydır <i></i></span>
       </div>
     </div>
   </section>
 
-  <section class="section">
-    <div class="wrap">
-      <p class="eyebrow">İki alan, tek bakış</p>
-      <h2 data-reveal>Ne yapıyorum</h2>
-      <div class="pillars">
-        <a href={url("/yapi/")} class="pillar pillar-build" data-reveal>
-          <span class="num">01</span>
-          <h3>İnşaat &amp; Gayrimenkul</h3>
-          <p>İnşaat taahhüdü, ticari yapılar ve gayrimenkul geliştirme. Ailemizin onlarca yıllık inşaat ve ticari tecrübesi, net teklif ve şeffaf takiple.</p>
-          <ul>{SERVICES.filter((s) => s.category === "taahhut" || s.category === "gayrimenkul").map((s) => <li>{s.title}</li>)}<li>Ticari yapılar</li></ul>
-          <span class="more">Hizmetleri gör →</span>
-        </a>
-        <a href={url("/muhendislik/")} class="pillar pillar-tech" data-reveal>
-          <span class="num">02</span>
-          <h3>Mühendislik &amp; Teknoloji</h3>
-          <p>Marmara Üniversitesi Bilgisayar Mühendisliği öğrencisiyim. Projelerim ve profillerim bu bölümde.</p>
-          <ul><li>Yazılım projeleri</li><li>LinkedIn</li><li>GitHub</li></ul>
-          <span class="more">Mühendislik tarafı →</span>
-        </a>
+  <section class="hb-stats" aria-label="Rakamlarla">
+    <dl class="hb-w hb-stats-grid">
+      <div>
+        <dt><span class="hb-num" data-count="80">80</span>–<span class="hb-num" data-count="100">100</span></dt>
+        <dd>sigortalı çalışan<span>Taahhüt dönemi</span></dd>
       </div>
-    </div>
-  </section>
-
-  <section class="section section-alt">
-    <div class="wrap">
-      <div class="section-head">
+      <div>
+        <dt><span class="hb-num" data-count="6000">6.000</span><small>m²</small></dt>
+        <dd>inşaat imalatı<span>El Garden Otel Maşukiye</span></dd>
+      </div>
+      <div>
+        <dt><span class="hb-num" data-count="13">13</span></dt>
+        <dd>villa, her biri 375 m²<span>Silivri Selimpaşa</span></dd>
+      </div>
+      {DINAR.ACTIVE && (
         <div>
-          <p class="eyebrow">Projeler</p>
-          <h2>Öne çıkan işler</h2>
+          <dt><span class="hb-num" data-count="10554">10.554</span><small>m²</small></dt>
+          <dd>{DINAR.figures[0].label}<span>Dinar arsası</span></dd>
         </div>
-        <a href={url("/referanslar/")} class="link-arrow">Tüm referanslar →</a>
+      )}
+    </dl>
+  </section>
+
+  <section class="hb-work" id="hb-work">
+    <div class="hb-work-pin">
+      <div class="hb-w hb-work-head">
+        <div>
+          <p class="hb-mono">Projeler</p>
+          <h2 class="hb-h2"><span class="hb-mask"><span>Öne çıkan işler</span></span></h2>
+        </div>
+        <a href={url("/referanslar/")} class="hb-link">Tüm referanslar <i aria-hidden="true">→</i></a>
       </div>
-      <div class="projects">
-        {featured.map((p) => <ProjectCard project={p} />)}
+      <div class="hb-track" tabindex="0" role="region" aria-label="Öne çıkan işler">
+        {featuredAll.map((p, i) => {
+          const d = p.data;
+          return (
+            <a href={url(`/referanslar/${p.id}/`)} class="hb-proj">
+              <div class="hb-proj-media">
+                {d.images[0] ? (
+                  <Image
+                    src={d.images[0]}
+                    alt={d.imageAlts[0] || d.title}
+                    widths={[640, 960, 1280]}
+                    sizes="(max-width: 899px) 100vw, 48vw"
+                    loading={i < 2 ? "eager" : "lazy"}
+                  />
+                ) : (
+                  <Placeholder label={d.title} />
+                )}
+                <span class="hb-proj-idx hb-mono">{String(i + 1).padStart(2, "0")} / {String(featuredAll.length).padStart(2, "0")}</span>
+              </div>
+              <div class="hb-proj-body">
+                <p class="hb-mono hb-proj-meta">{[d.location, d.year].filter(Boolean).join(" · ")}</p>
+                <h3>{d.title}</h3>
+                <p class="hb-proj-sum">{d.summary}</p>
+                <ul class="hb-proj-tags">
+                  {d.categories.map((c) => <li>{CATEGORIES[c]}</li>)}
+                  {d.era === "efe" && <li>Efe Koçal</li>}
+                  {d.partner && <li>{d.partner} ortaklığı</li>}
+                </ul>
+                <span class="hb-more">İncele <i aria-hidden="true">→</i></span>
+              </div>
+            </a>
+          );
+        })}
+      </div>
+      <div class="hb-prog" aria-hidden="true"><i></i></div>
+    </div>
+  </section>
+
+  <section class="hb-sec hb-what">
+    <div class="hb-w">
+      <p class="hb-mono">İki alan, tek bakış</p>
+      <h2 class="hb-h2"><span class="hb-mask"><span>Ne yapıyorum</span></span></h2>
+      <div class="hb-rows">
+        <a href={url("/yapi/")} class="hb-row">
+          <span class="hb-row-num hb-mono">01</span>
+          <div class="hb-row-main">
+            <h3>İnşaat &amp; Gayrimenkul</h3>
+            <p>İnşaat taahhüdü, ticari yapılar ve gayrimenkul geliştirme. Ailemizin onlarca yıllık inşaat ve ticari tecrübesi, net teklif ve şeffaf takiple.</p>
+            <ul>{SERVICES.filter((s) => s.category === "taahhut" || s.category === "gayrimenkul").map((s) => <li>{s.title}</li>)}<li>Ticari yapılar</li></ul>
+          </div>
+          <span class="hb-more">Hizmetleri gör <i aria-hidden="true">→</i></span>
+        </a>
+        <a href={url("/muhendislik/")} class="hb-row">
+          <span class="hb-row-num hb-mono">02</span>
+          <div class="hb-row-main">
+            <h3>Mühendislik &amp; Teknoloji</h3>
+            <p>Marmara Üniversitesi Bilgisayar Mühendisliği öğrencisiyim. Projelerim ve profillerim bu bölümde.</p>
+            <ul><li>Yazılım projeleri</li><li>LinkedIn</li><li>GitHub</li></ul>
+          </div>
+          <span class="hb-more">Mühendislik tarafı <i aria-hidden="true">→</i></span>
+        </a>
       </div>
     </div>
   </section>
 
-  <section class="section">
-    <div class="wrap">
-      <div class="section-head">
+  <section class="hb-sec hb-story">
+    <div class="hb-w">
+      <div class="hb-head">
         <div>
-          <p class="eyebrow">Hikâye</p>
-          <h2>Babadan oğula, yeni bir sayfa</h2>
+          <p class="hb-mono">Hikâye</p>
+          <h2 class="hb-h2"><span class="hb-mask"><span>Babadan oğula, yeni bir sayfa</span></span></h2>
         </div>
-        <a href={url("/hakkimda/")} class="link-arrow">Hikâyenin tamamı →</a>
+        <a href={url("/hakkimda/")} class="hb-link">Hikâyenin tamamı <i aria-hidden="true">→</i></a>
       </div>
-      <ol class="timeline timeline-2">
-        <li data-reveal>
-          <span class="tl-label">Babam</span>
+      <ol class="hb-tl">
+        <li>
+          <span class="hb-tl-label hb-mono">Babam</span>
           <h3>Mehmet Koçal</h3>
           <p>Carrefour mağazaları, oteller, kentsel dönüşüm, yap-sat villa projeleri ve Kuzey Irak'ta mağaza ve villa işleri. Taahhüt döneminde 80–100 sigortalı çalışanla yürütülen işler; sahada kazanılmış bir iş ahlakı.</p>
         </li>
-        <li class="now" data-reveal>
-          <span class="tl-label">Bugün</span>
+        <li class="now">
+          <span class="hb-tl-label hb-mono">Bugün</span>
           <h3>Efe Koçal</h3>
           <p>Aileden gelen güveni planlama, şeffaf raporlama ve dijital araçlarla birleştirip işi büyütmek.</p>
         </li>
@@ -164,14 +318,14 @@ const jsonLd = {
   </section>
 
   {posts.length > 0 && (
-    <section class="section section-alt">
-      <div class="wrap">
-        <div class="section-head">
+    <section class="hb-sec hb-blog">
+      <div class="hb-w">
+        <div class="hb-head">
           <div>
-            <p class="eyebrow">Blog</p>
-            <h2>Son yazılar</h2>
+            <p class="hb-mono">Blog</p>
+            <h2 class="hb-h2"><span class="hb-mask"><span>Son yazılar</span></span></h2>
           </div>
-          <a href={url("/blog/")} class="link-arrow">Tüm yazılar →</a>
+          <a href={url("/blog/")} class="hb-link">Tüm yazılar <i aria-hidden="true">→</i></a>
         </div>
         <div class="posts">{posts.map((p) => <PostCard post={p} />)}</div>
       </div>
@@ -179,4 +333,8 @@ const jsonLd = {
   )}
 
   <CtaBand />
+
+  <script>
+    import "../scripts/home-b";
+  </script>
 </Base>

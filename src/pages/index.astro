@@ -12,6 +12,7 @@ import DinarMap from "../components/DinarMap.astro";
 import { DINAR } from "../data/dinar";
 import { Image } from "astro:assets";
 import efePhoto from "../assets/efe.jpg";
+import heroPhoto from "../assets/hero-silivri.jpg";
 import "@fontsource-variable/archivo/wdth.css";
 import "@fontsource-variable/jetbrains-mono";
 import "../styles/home-b.css";
@@ -20,8 +21,8 @@ const projects = (await getCollection("projects")).sort((a, b) => a.data.order -
 const featuredAll = projects.filter((p) => p.data.featured);
 const featured = featuredAll.slice(0, 3);
 const heroProject = projects.find((p) => p.id === "silivri-selimpasa")!;
-const heroImg = heroProject.data.images[0];
-const heroAlt = heroProject.data.imageAlts[0] || heroProject.data.title;
+const heroImg = heroPhoto;
+const heroAlt = `${heroProject.data.title}, villa cephesi`;
 const posts = (await getCollection("blog", isPublished))
   .sort(byPinnedThenDate)
   .slice(0, 3);

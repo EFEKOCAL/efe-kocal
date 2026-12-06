@@ -41,6 +41,44 @@ async function init() {
     .to(".hb-bp", { opacity: 0.55, duration: 1.2 }, 2.6);
   window.__hbReady = true;
 
+  // ---- Hero fotoğraf döngüsü: çapraz geçiş + Ken Burns (CSS), görünürken ve sekme açıkken
+  const slides = q("[data-hb-slide]");
+  const cap = document.querySelector<HTMLElement>("[data-hb-cap]");
+  const hero = document.querySelector<HTMLElement>(".hb-hero");
+  if (slides.length > 1 && hero) {
+    const HOLD = 7000;
+    let cur = 0;
+    let timer: number | undefined;
+    let visible = true;
+    const imgOf = (s: HTMLElement) => s.querySelector<HTMLImageElement>("img")!;
+    slides.forEach((s) => (imgOf(s).loading = "eager"));
+    const show = (n: number) => {
+      slides.forEach((s, i) => s.classList.toggle("is-active", i === n));
+      if (cap) cap.textContent = `0${n + 1} / 0${slides.length} — ${slides[n].dataset.label}`;
+      cur = n;
+    };
+    const next = async () => {
+      const n = (cur + 1) % slides.length;
+      try { await imgOf(slides[n]).decode(); } catch { /* yine de göster */ }
+      if (timer !== undefined) show(n);
+      schedule();
+    };
+    const schedule = () => {
+      clearTimeout(timer);
+      timer = undefined;
+      if (visible && !document.hidden) timer = window.setTimeout(next, HOLD);
+    };
+    const sync = () => (visible && !document.hidden ? schedule() : (clearTimeout(timer), (timer = undefined)));
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; sync(); }).observe(hero);
+    document.addEventListener("visibilitychange", sync);
+    // İlk fotoğraf açılış animasyonunu bitirsin; sonra döngü başlar
+    window.setTimeout(() => {
+      hero.querySelector(".hb-hero-media")?.classList.add("hb-rot");
+      show(0);
+      schedule();
+    }, 2500);
+  }
+
   // Hero kaydırma: görsel yavaş iner, içerik hafif solar
   gsap.to("[data-hb-media]", {
     yPercent: 14,

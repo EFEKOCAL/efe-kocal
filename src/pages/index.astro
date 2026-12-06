@@ -13,6 +13,8 @@ import { DINAR } from "../data/dinar";
 import { Image } from "astro:assets";
 import efePhoto from "../assets/efe.jpg";
 import heroPhoto from "../assets/hero-silivri.jpg";
+import heroMutfak from "../assets/hero-kosuyolu-mutfak.jpg";
+import heroAvlu from "../assets/hero-kosuyolu-avlu.jpg";
 import "@fontsource-variable/archivo/wdth.css";
 import "@fontsource-variable/jetbrains-mono";
 import "../styles/home-b.css";
@@ -21,8 +23,12 @@ const projects = (await getCollection("projects")).sort((a, b) => a.data.order -
 const featuredAll = projects.filter((p) => p.data.featured);
 const featured = featuredAll.slice(0, 3);
 const heroProject = projects.find((p) => p.id === "silivri-selimpasa")!;
-const heroImg = heroPhoto;
-const heroAlt = `${heroProject.data.title}, villa cephesi`;
+const kosuyolu = projects.find((p) => p.id === "kosuyolu-sirket-binasi")!;
+const heroSlides = [
+  { src: heroPhoto, alt: `${heroProject.data.title}, villa cephesi`, label: heroProject.data.title, pos: "62% 50%" },
+  { src: heroMutfak, alt: `${kosuyolu.data.title}, mutfak`, label: kosuyolu.data.title, pos: "50% 50%" },
+  { src: heroAvlu, alt: `${kosuyolu.data.title}, avlu`, label: kosuyolu.data.title, pos: "50% 50%" },
+];
 const posts = (await getCollection("blog", isPublished))
   .sort(byPinnedThenDate)
   .slice(0, 3);
@@ -99,17 +105,23 @@ const axes = [["A", 200], ["B", 420], ["C", 610], ["D", 800]] as [string, number
 
   <section class="hb-hero" id="hb-hero">
     <div class="hb-hero-media" data-hb-media>
-      <Image
-        src={heroImg}
-        alt={heroAlt}
-        widths={[1024, 1600, 2000]}
-        sizes="100vw"
-        loading="eager"
-        fetchpriority="high"
-        class="hb-hero-img"
-      />
+      {heroSlides.map((h, i) => (
+        <div class="hb-slide" data-hb-slide data-label={h.label} style={`--pos:${h.pos}`}>
+          <Image
+            src={h.src}
+            alt={h.alt}
+            widths={[1024, 1600, 2000]}
+            sizes="100vw"
+            loading={i === 0 ? "eager" : "lazy"}
+            decoding={i === 0 ? "auto" : "async"}
+            fetchpriority={i === 0 ? "high" : "low"}
+            class="hb-hero-img"
+          />
+        </div>
+      ))}
     </div>
     <div class="hb-shade" aria-hidden="true"></div>
+    <p class="hb-cap" data-hb-cap aria-hidden="true">01 / 0{heroSlides.length} — {heroSlides[0].label}</p>
 
     <svg class="hb-bp" viewBox="0 0 1000 900" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" focusable="false">
       <g class="hb-bp-grid">

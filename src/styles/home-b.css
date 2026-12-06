@@ -77,7 +77,16 @@ html.lenis, html.lenis body { height: auto; }
 /* ============ HERO ============ */
 .hb-hero { position: relative; isolation: isolate; min-height: max(100svh, 700px); display: flex; overflow: hidden; background: #0c0d0e; color: var(--ink); }
 .hb-hero-media { position: absolute; inset: -2% 0 0; z-index: -3; will-change: transform; }
-.hb-hero-img { width: 100%; height: 100%; object-fit: cover; object-position: 62% 50%; }
+.hb-slide { position: absolute; inset: 0; opacity: 0; overflow: hidden; }
+.hb-slide:first-child { opacity: 1; }
+.hb-hero-img { width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 62% 50%); transform: scale(1); }
+/* Dönüşüm yalnızca JS "hb-rot" ekleyince: yavaş çapraz geçiş + Ken Burns */
+.hb-rot .hb-slide { transition: opacity 1.5s ease-in-out; }
+.hb-rot .hb-slide:first-child { opacity: 0; }
+.hb-rot .hb-slide.is-active { opacity: 1; }
+.hb-rot .hb-hero-img { transition: transform 0s 1.6s; }
+.hb-rot .hb-slide.is-active .hb-hero-img { transform: scale(1.06); transition: transform 8.5s linear; }
+.hb-cap { position: absolute; z-index: 1; top: calc(var(--nav-h) + 28px); right: var(--g); margin: 0; font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(236, 233, 226, 0.75); text-align: right; }
 .hb-shade { position: absolute; inset: 0; z-index: -2; background:
   linear-gradient(180deg, rgba(12, 13, 14, 0.62) 0, rgba(12, 13, 14, 0) 22%),
   linear-gradient(90deg, rgba(12, 13, 14, 0.9) 0, rgba(12, 13, 14, 0.62) 45%, rgba(12, 13, 14, 0.18) 100%),
@@ -136,7 +145,7 @@ html.lenis, html.lenis body { height: auto; }
 @keyframes hb-scan { 60%, 100% { transform: translateX(100%); } }
 
 /* Açılış hâli: yalnızca JS + hareket serbestse gizli başlar */
-.hb-anim .hb-hero-img { filter: grayscale(1) brightness(0.4) contrast(1.15); }
+.hb-anim .hb-slide:first-child .hb-hero-img { filter: grayscale(1) brightness(0.4) contrast(1.15); }
 .hb-anim [data-hb], .hb-anim [data-hb-line] { visibility: hidden; }
 .hb-anim .hb-bp-grid .d, .hb-anim .hb-bp-draw .d { stroke-dasharray: 1; stroke-dashoffset: 1; }
 .hb-anim .hb-bp-fade { opacity: 0; }
@@ -260,7 +269,8 @@ html.lenis, html.lenis body { height: auto; }
   .home-b .nav-links a:not(.btn), .home-b .nav-dark .nav-links a:not(.btn) { color: var(--ink); font-stretch: 115%; font-weight: 500; }
   .home-b .nav-links .nav-sub a { color: var(--muted); }
   .hb-hero-body { padding-top: calc(var(--nav-h) + 20px); }
-  .hb-hero-img { object-position: 70% 50%; }
+  .hb-slide:first-child .hb-hero-img { object-position: 70% 50%; }
+  .hb-cap { top: calc(var(--nav-h) + 60px); left: var(--g); right: auto; text-align: left; font-size: 0.66rem; }
   .hb-shade { background:
     linear-gradient(180deg, rgba(12, 13, 14, 0.7) 0, rgba(12, 13, 14, 0.5) 40%, rgba(12, 13, 14, 0.9) 100%); }
   .hb-scroll { display: none; }

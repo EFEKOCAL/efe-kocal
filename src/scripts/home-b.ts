@@ -115,10 +115,6 @@ async function init() {
   q(".hb-row").forEach((el) =>
     gsap.from(el, { autoAlpha: 0, y: 40, duration: 0.9, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 88%", once: true } }),
   );
-  q(".hb-tl li").forEach((el, i) =>
-    gsap.from(el, { autoAlpha: 0, y: 40, duration: 0.9, delay: i * 0.12, ease: "power3.out", scrollTrigger: { trigger: ".hb-tl", start: "top 82%", once: true } }),
-  );
-  gsap.fromTo(".hb-tl", { "--line": 0 }, { "--line": 1, ease: "none", scrollTrigger: { trigger: ".hb-tl", start: "top 80%", end: "bottom 70%", scrub: true } });
   q(".hb-blog .post").forEach((el) =>
     gsap.from(el, { autoAlpha: 0, y: 30, duration: 0.8, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 92%", once: true } }),
   );

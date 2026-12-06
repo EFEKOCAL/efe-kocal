@@ -19,7 +19,6 @@ import "../styles/home-b.css";
 
 const projects = (await getCollection("projects")).sort((a, b) => a.data.order - b.data.order);
 const featuredAll = projects.filter((p) => p.data.featured);
-const featured = featuredAll.slice(0, 3);
 const heroProject = projects.find((p) => p.id === "silivri-selimpasa")!;
 const kosuyolu = projects.find((p) => p.id === "kosuyolu-sirket-binasi")!;
 const heroSlides = [
@@ -118,7 +117,7 @@ const jsonLd = {
           </h1>
           <p class="hb-lead" data-hb>
             Ben Efe Koçal. Babam Mehmet Koçal'ın yıllara dayanan inşaat ve ticari tecrübesiyle birlikte
-            inşaat, taahhüt ve gayrimenkul projeleri yürütüyoruz. Bilgisayar mühendisliği altyapımı işin planlama ve takip tarafına taşıyorum.
+            inşaat, taahhüt ve gayrimenkul projeleri yürütüyorum. Bilgisayar mühendisliği altyapımı işin planlama ve takip tarafına taşıyorum.
           </p>
           <div class="hb-cta" data-hb>
             <a href={url("/yapi/")} class="btn">İnşaat hizmetleri</a>
@@ -141,14 +140,6 @@ const jsonLd = {
             </div>
           </a>
         )}
-      </div>
-
-      <div class="hb-refs" data-hb>
-        <span class="hb-mono">Projeler arasında</span>
-        <ul>
-          {featured.map((p) => <li><a href={url(`/referanslar/${p.id}/`)}>{p.data.title}</a></li>)}
-        </ul>
-        <span class="hb-scroll hb-mono" aria-hidden="true">Kaydır <i></i></span>
       </div>
     </div>
   </section>

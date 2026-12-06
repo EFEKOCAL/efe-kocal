@@ -272,3 +272,6 @@ html.lenis, html.lenis body { height: auto; }
   .hb-announce-tag::before, .hb-land-live::before, .hb-scroll i::after { animation: none; }
   .hb-land, .hb-row, .home-b .post { transition: none; }
 }
+
+/* WhatsApp button: square like the rest of the home page */
+body.home-b .fab { border-radius: 0; box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35); }

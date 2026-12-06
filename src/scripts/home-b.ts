@@ -28,17 +28,12 @@ async function init() {
     attributeFilter: ["class"],
   });
 
-  // ---- Hero açılışı: çizim kendini çizer, fotoğraf renge döner, başlık maskeden çıkar
+  // ---- Hero açılışı: fotoğraf renge döner, başlık maskeden çıkar
   const img = document.querySelector<HTMLElement>(".hb-hero-img");
   const tl = gsap.timeline({ defaults: { ease: "power2.inOut" } });
-  tl.to(".hb-bp-grid .d", { strokeDashoffset: 0, duration: 1.4, stagger: 0.035 }, 0)
-    .to(".hb-bp-draw .d:not(.w):not(.h)", { strokeDashoffset: 0, duration: 1.8, stagger: 0.06 }, 0.25)
-    .to(".hb-bp-draw .w, .hb-bp-draw .h", { strokeDashoffset: 0, duration: 1.1, stagger: 0.03 }, 1.1)
-    .to(".hb-bp-fade", { opacity: 1, duration: 0.9 }, 1.5)
-    .fromTo(img, { filter: "grayscale(1) brightness(0.4) contrast(1.15)" }, { filter: "grayscale(0) brightness(1) contrast(1)", duration: 2, ease: "power2.out" }, 1.4)
+  tl.fromTo(img, { filter: "grayscale(1) brightness(0.4) contrast(1.15)" }, { filter: "grayscale(0) brightness(1) contrast(1)", duration: 2, ease: "power2.out" }, 1.4)
     .fromTo("[data-hb-line]", { yPercent: 115, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: 1.2, stagger: 0.14, ease: "power4.out" }, 0.8)
-    .fromTo("[data-hb]", { y: 22, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.9, stagger: 0.1, ease: "power3.out" }, 1.3)
-    .to(".hb-bp", { opacity: 0.55, duration: 1.2 }, 2.6);
+    .fromTo("[data-hb]", { y: 22, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.9, stagger: 0.1, ease: "power3.out" }, 1.3);
   window.__hbReady = true;
 
   // ---- Hero fotoğraf döngüsü: çapraz geçiş + Ken Burns (CSS), görünürken ve sekme açıkken
@@ -83,11 +78,6 @@ async function init() {
   gsap.to("[data-hb-media]", {
     yPercent: 14,
     scale: 1.08,
-    ease: "none",
-    scrollTrigger: { trigger: ".hb-hero", start: "top top", end: "bottom top", scrub: true },
-  });
-  gsap.to(".hb-bp", {
-    yPercent: -8,
     ease: "none",
     scrollTrigger: { trigger: ".hb-hero", start: "top top", end: "bottom top", scrub: true },
   });

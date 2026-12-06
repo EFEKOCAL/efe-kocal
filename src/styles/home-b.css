@@ -89,17 +89,8 @@ html.lenis, html.lenis body { height: auto; }
 .hb-cap { position: absolute; z-index: 1; top: calc(var(--nav-h) + 28px); right: var(--g); margin: 0; font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(236, 233, 226, 0.75); text-align: right; }
 .hb-shade { position: absolute; inset: 0; z-index: -2; background:
   linear-gradient(180deg, rgba(12, 13, 14, 0.62) 0, rgba(12, 13, 14, 0) 22%),
-  linear-gradient(90deg, rgba(12, 13, 14, 0.9) 0, rgba(12, 13, 14, 0.62) 45%, rgba(12, 13, 14, 0.18) 100%),
+  linear-gradient(90deg, rgba(12, 13, 14, 0.82) 0, rgba(12, 13, 14, 0.5) 45%, rgba(12, 13, 14, 0.1) 100%),
   linear-gradient(0deg, #0c0d0e 0, rgba(12, 13, 14, 0.7) 22%, rgba(12, 13, 14, 0) 55%); }
-.hb-bp { position: absolute; z-index: -1; top: 0; right: 0; width: min(66vw, 1100px); height: 100%; opacity: 0.55; pointer-events: none; color: #ece9e2; fill: none; stroke: currentColor; stroke-width: 1; }
-.hb-bp-grid line { stroke-opacity: 0.16; }
-.hb-bp-draw path { stroke-opacity: 0.8; stroke-linecap: square; }
-.hb-bp-draw .w { stroke-opacity: 0.55; }
-.hb-bp-draw .h { stroke-opacity: 0.4; }
-.hb-bp .dim { stroke-opacity: 0.55; stroke-dasharray: 3 4; }
-.hb-bp .dim.acc, .hb-bp-t.acc { stroke: var(--accent); fill: var(--accent); stroke-opacity: 1; stroke-dasharray: none; }
-.hb-bp-t { font-family: var(--mono); font-size: 14px; fill: currentColor; stroke: none; letter-spacing: 0.04em; opacity: 0.85; }
-.hb-bp-t.acc { stroke: none; }
 
 .hb-hero-body { position: relative; z-index: 1; width: 100%; max-width: 1680px; margin-inline: auto; padding: calc(var(--nav-h) + 28px) var(--g) clamp(28px, 4vw, 52px); display: flex; flex-direction: column; justify-content: space-between; gap: 32px; }
 .hb-hero-top { min-height: 40px; }
@@ -147,9 +138,6 @@ html.lenis, html.lenis body { height: auto; }
 /* Açılış hâli: yalnızca JS + hareket serbestse gizli başlar */
 .hb-anim .hb-slide:first-child .hb-hero-img { filter: grayscale(1) brightness(0.4) contrast(1.15); }
 .hb-anim [data-hb], .hb-anim [data-hb-line] { visibility: hidden; }
-.hb-anim .hb-bp-grid .d, .hb-anim .hb-bp-draw .d { stroke-dasharray: 1; stroke-dashoffset: 1; }
-.hb-anim .hb-bp-fade { opacity: 0; }
-.hb-anim .hb-bp { opacity: 1; }
 
 /* ============ RAKAMLAR ============ */
 .hb-stats { border-block: 1px solid var(--line); background: #0c0d0e; }
@@ -250,7 +238,6 @@ html.lenis, html.lenis body { height: auto; }
 @media (max-width: 980px) {
   .hb-hero-grid.has-land { grid-template-columns: 1fr; }
   .hb-land { max-width: 480px; }
-  .hb-bp { width: 100%; opacity: 0.4; }
 }
 @media (max-width: 899px) {
   .hb-track { flex-direction: column; overflow: visible; padding-inline: var(--g); gap: clamp(36px, 8vw, 56px); scroll-snap-type: none; }

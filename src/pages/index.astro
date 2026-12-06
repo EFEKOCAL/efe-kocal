@@ -64,32 +64,6 @@ const jsonLd = {
     },
   ],
 };
-
-// Hero'daki mimari çizim (viewBox 1000x900): yalnızca dekoratif teknik çizim.
-const grid = [
-  ...Array.from({ length: 11 }, (_, i) => ({ x1: i * 100, y1: 0, x2: i * 100, y2: 900 })),
-  ...Array.from({ length: 10 }, (_, i) => ({ x1: 0, y1: i * 100, x2: 1000, y2: i * 100 })),
-];
-const draw: string[] = [
-  "M200 720 V500 H420 V280 H800 V720",
-  "M410 280 V268 H810 V280",
-  "M200 610 H800", "M420 500 H800", "M420 390 H800",
-  "M310 500 V720", "M610 280 V720",
-  "M60 720 H940",
-  "M760 120 H985", "M870 120 L880 82 L890 120", "M940 120 V210 M934 210 H946 V226 H934 Z",
-  "M870 720 V120 M890 720 V120",
-  "M140 720 V280",
-  "M90 82 L99 118 L90 111 L81 118 Z",
-];
-let zig = "M870 720";
-for (let y = 680, i = 0; y >= 120; y -= 40, i++) zig += ` L${i % 2 ? 870 : 890} ${y}`;
-draw.push(zig);
-const wins: string[] = [];
-for (const y of [280, 390, 500, 610]) for (const x of [450, 540, 650, 720]) wins.push(`M${x} ${y + 28} h56 v54 h-56 Z`);
-for (const y of [500, 610]) for (const x of [225, 335]) wins.push(`M${x} ${y + 28} h56 v54 h-56 Z`);
-const hatch = Array.from({ length: 22 }, (_, i) => `M${80 + i * 40} 720 l-14 18`);
-const levels = [["±0.00", 720], ["+3.00", 610], ["+6.00", 500], ["+9.00", 390], ["+12.00", 280]] as [string, number][];
-const axes = [["A", 200], ["B", 420], ["C", 610], ["D", 800]] as [string, number][];
 ---
 
 <Base jsonLd={jsonLd} bodyClass="home-b">
@@ -122,34 +96,6 @@ const axes = [["A", 200], ["B", 420], ["C", 610], ["D", 800]] as [string, number
     </div>
     <div class="hb-shade" aria-hidden="true"></div>
     <p class="hb-cap" data-hb-cap aria-hidden="true">01 / 0{heroSlides.length} — {heroSlides[0].label}</p>
-
-    <svg class="hb-bp" viewBox="0 0 1000 900" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" focusable="false">
-      <g class="hb-bp-grid">
-        {grid.map((l) => <line class="d" pathLength="1" {...l} />)}
-      </g>
-      <g class="hb-bp-draw">
-        {draw.map((d) => <path class="d" pathLength="1" d={d} />)}
-        {wins.map((d) => <path class="d w" pathLength="1" d={d} />)}
-        {hatch.map((d) => <path class="d h" pathLength="1" d={d} />)}
-      </g>
-      <g class="hb-bp-fade">
-        {levels.map(([t, y], i) => (
-          <>
-            <path class:list={["dim", { acc: i === 0 }]} d={`M126 ${y} h28 M158 ${y} H196`} />
-            <text class:list={["hb-bp-t", { acc: i === 0 }]} x="118" y={y + 4} text-anchor="end">{t}</text>
-          </>
-        ))}
-        {axes.map(([t, x]) => (
-          <>
-            <path class="dim" d={`M${x} 740 V812`} />
-            <circle class="dim" cx={x} cy="830" r="18" />
-            <text class="hb-bp-t" x={x} y="835" text-anchor="middle">{t}</text>
-          </>
-        ))}
-        <circle class="dim" cx="90" cy="100" r="28" />
-        <text class="hb-bp-t" x="90" y="146" text-anchor="middle">N</text>
-      </g>
-    </svg>
 
     <div class="hb-hero-body">
       <div class="hb-hero-top" data-hb>

@@ -81,7 +81,8 @@ const jsonLd = {
           <Image
             src={h.src}
             alt={h.alt}
-            widths={[1024, 1600, 2000]}
+            widths={[1024, 1600]}
+            quality={55}
             sizes="100vw"
             loading={i === 0 ? "eager" : "lazy"}
             decoding={i === 0 ? "auto" : "async"}

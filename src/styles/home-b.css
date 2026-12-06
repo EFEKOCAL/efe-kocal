@@ -151,16 +151,6 @@ body.home-b [data-reveal] { opacity: 1; transform: none; transition: none; }
 .hb-row .hb-more { margin-top: 1.1em; }
 
 /* ============ HİKÂYE ============ */
-.hb-tl { --line: 0; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 112px); position: relative; }
-.hb-tl::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: var(--accent); transform: scaleX(var(--line)); transform-origin: left; }
-.hb-tl::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: var(--line); z-index: -1; }
-.hb-tl li { padding-top: 36px; position: relative; }
-.hb-tl li::before { content: ""; position: absolute; top: -5px; left: 0; width: 11px; height: 11px; border-radius: 50%; background: #0c0d0e; border: 1px solid var(--ink); }
-.hb-tl li.now::before { background: var(--accent); border-color: var(--accent); }
-.hb-tl h3 { font-size: clamp(1.9rem, 4vw, 3.8rem); line-height: 1; margin: 0 0 0.6em; }
-.hb-tl p { font-size: clamp(1rem, 1.3vw, 1.2rem); color: var(--ink-2); max-width: 32em; }
-.hb-tl-label { display: block; color: var(--accent); }
-.hb-tl .now .hb-tl-label { color: var(--accent); }
 
 /* ============ BLOG (satır listesi) ============ */
 .home-b .posts { display: block; border-top: 1px solid var(--line); }
@@ -197,7 +187,6 @@ body.home-b [data-reveal] { opacity: 1; transform: none; transition: none; }
   .hb-work-pin { padding-top: clamp(64px, 14vw, 100px); }
   .hb-row { grid-template-columns: 1fr; gap: 12px; }
   .hb-row-num { margin: 0; }
-  .hb-tl { grid-template-columns: 1fr; gap: 56px; }
   .home-b .post { grid-template-columns: 1fr; }
   .home-b .post p { grid-column: auto; grid-row: auto; }
   .home-b .nav-links { background: #0c0d0e; }

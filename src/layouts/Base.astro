@@ -16,8 +16,9 @@ interface Props {
   jsonLd?: Record<string, unknown>;
   darkHeader?: boolean;
   noindex?: boolean; // içerik hazır olana kadar Google'da çıkmasın
+  bodyClass?: string;
 }
-const { title, description = SITE.description, image, type = "website", jsonLd, darkHeader = false, noindex = false } = Astro.props;
+const { title, description = SITE.description, image, type = "website", jsonLd, darkHeader = false, noindex = false, bodyClass } = Astro.props;
 const fullTitle = title ? `${title} | ${SITE.name}` : SITE.title;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 // Sayfaya özel görsel yoksa varsayılan paylaşım görseli (public/og.png)
@@ -53,6 +54,7 @@ const ogImage = new URL(image || url("/og.png"), Astro.site).href;
     <meta property="og:image:alt" content={`${SITE.name} — İnşaat · Taahhüt · Gayrimenkul`} />
     <meta name="twitter:card" content="summary_large_image" />
 
+    <slot name="head" />
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
     {SITE.cfAnalyticsToken && (
       <script
@@ -63,7 +65,7 @@ const ogImage = new URL(image || url("/og.png"), Astro.site).href;
       ></script>
     )}
   </head>
-  <body>
+  <body class={bodyClass}>
     <a class="skip" href="#main">İçeriğe geç</a>
     <Header dark={darkHeader} />
     <main id="main">

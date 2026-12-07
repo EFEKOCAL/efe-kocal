@@ -10,6 +10,7 @@ import CtaBand from "../../components/CtaBand.astro";
 import { CATEGORIES } from "../../config";
 import { SERVICES } from "../../data/services";
 import { url } from "../../lib/url";
+import { byPhotosThenOrder } from "../../lib/projects";
 
 export async function getStaticPaths() {
   const all = await getCollection("projects");
@@ -20,7 +21,7 @@ const { project, all } = Astro.props as { project: CollectionEntry<"projects">; 
 const p = project.data;
 const { Content } = await render(project);
 const services = SERVICES.filter((s) => p.categories.includes(s.category));
-const related = all.filter((o) => o.id !== project.id).sort((a, b) => a.data.order - b.data.order).slice(0, 3);
+const related = all.filter((o) => o.id !== project.id).sort(byPhotosThenOrder).slice(0, 3);
 const full = await Promise.all(p.images.map((img) => getImage({ src: img, width: 1800 })));
 const og = p.images[0] ? (await getImage({ src: p.images[0], width: 1200 })).src : undefined;
 const mosaic = p.heroMosaic && p.images.length >= 5;

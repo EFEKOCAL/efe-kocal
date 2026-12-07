@@ -68,73 +68,89 @@ const jsonLd = {
 };
 
 const facts = [
-  ["Kategori", p.categories.map((c) => CATEGORIES[c]).join(", ")],
-  ["Yürüten", p.era === "efe" ? "Efe Koçal" : "Mehmet Koçal"],
-  ["İşveren", p.client, p.clientLink],
-  ["Ortaklık", p.partner && `${p.partner} ile ortak yürütüldü`],
   ["Konum", p.location],
   ["Yıl", p.year],
+  ["Alan", p.area ? `${p.area.toLocaleString("tr-TR")} m²` : undefined],
+  ["İşveren", p.client, p.clientLink],
+  ["Yürüten", p.era === "efe" ? "Efe Koçal" : "Mehmet Koçal"],
+  ["Ortaklık", p.partner && `${p.partner} ile ortak`],
 ].filter(([, v]) => v) as [string, string, string?][];
 ---
 
 <Base title={seoTitle} description={p.summary} image={og} jsonLd={jsonLd}>
   <article>
-    <header class="article-head">
-      <div class="wrap">
-        <a href={url("/referanslar/")} class="back">← Projeler</a>
-        <div class="tags">
-          {p.categories.map((c) => <span class="tag">{CATEGORIES[c]}</span>)}
-          {p.era === "efe" && <span class="tag tag-accent">Efe Koçal</span>}
-          {p.partner && <span class="tag tag-partner">{p.partner} ortaklığı</span>}
+    {p.images[0] ? (
+      <header class="page-hero proj-hero">
+        <div class="ph-media" aria-hidden="true">
+          <Image src={p.images[0]} alt="" widths={[800, 1280, 1920, 2400]} sizes="100vw" loading="eager" fetchpriority="high" />
         </div>
-        <h1>{p.title}</h1>
-        <p class="lead">{p.summary}</p>
-      </div>
-    </header>
-
-    <div class="wrap">
-      {mosaic ? (
-        <div class="hero-mosaic">
-          {p.images.slice(0, 5).map((img, i) => (
-            <button type="button" data-open={i} aria-label={`Fotoğraf ${i + 1}`} class={i === 0 ? "m-main" : undefined}>
-              <Image src={img} alt={altFor(i)} widths={i === 0 ? [500, 900] : [400, 700]} sizes={i === 0 ? "(max-width: 700px) 60vw, 440px" : "(max-width: 700px) 40vw, 360px"} loading="eager" />            </button>
-          ))}
-        </div>
-      ) : (
-        <div class="detail-hero">
-          {p.images[0] ? <Image src={p.images[0]} alt={altFor(0)} widths={[800, 1400, 2000]} sizes="(max-width: 1200px) 100vw, 1160px" loading="eager" /> : <Placeholder label={p.title} note="Proje fotoğrafları eklenecek" />}
-        </div>
-      )}
-      {p.credits.length > 0 && (
-        <ul class="credits" aria-label="Görsel kaynakları">
-          {p.credits.map((c) => <li>Görsel: {c}</li>)}
-        </ul>
-      )}
-
-      <div class="two-col">
-        <div class="prose"><Content /></div>
-        <aside>
-          <dl class="facts">{facts.map(([k, v, href]) => <div><dt>{k}</dt><dd>{href ? <a href={url(href)} class="fact-link">{v}</a> : v}</dd></div>)}</dl>
-          {p.scope.length > 0 && (
-            <>
-              <h4 style="margin-top:2em">Kapsam</h4>
-              <ul class="pill-list">{p.scope.map((s) => <li>{s}</li>)}</ul>
-            </>
+        <div class="ph-shade" aria-hidden="true"></div>
+        <div class="wrap">
+          <a href={url("/referanslar/")} class="back">← Projeler</a>
+          <p class="eyebrow">{p.categories.slice(0, 2).map((c) => CATEGORIES[c]).join(" · ")}</p>
+          <h1>{p.title}</h1>
+          {p.images.length > 1 && (
+            <div class="hero-cta"><button type="button" class="btn btn-ghost" data-open="0">Fotoğraflar ({p.images.length})</button></div>
           )}
-          {services.map((sv, i) => <p style={i === 0 ? "margin-top:2em" : "margin-top:.4em"}><a href={url(`/yapi/${sv.slug}/`)} class="link-arrow">{sv.title} hizmeti →</a></p>)}
-        </aside>
-      </div>
+        </div>
+      </header>
+    ) : (
+      <header class="page-header">
+        <div class="wrap">
+          <a href={url("/referanslar/")} class="back">← Projeler</a>
+          <p class="eyebrow">{p.categories.slice(0, 2).map((c) => CATEGORIES[c]).join(" · ")}</p>
+          <h1>{p.title}</h1>
+        </div>
+      </header>
+    )}
 
-      {p.images.length > 1 && (
-        <div class="gallery">
+    <section class="kunye" aria-label="Proje künyesi">
+      <div class="wrap">
+        <dl class="kunye-grid">
+          {facts.map(([k, v, href]) => (
+            <div><dt>{k}</dt><dd>{href ? <a href={url(href)} class="fact-link">{v}</a> : v}</dd></div>
+          ))}
+        </dl>
+        {p.credits.length > 0 && (
+          <ul class="credits" aria-label="Görsel kaynakları">
+            {p.credits.map((c) => <li>Görsel: {c}</li>)}
+          </ul>
+        )}
+      </div>
+    </section>
+
+    <div class="wrap proj-body">
+      <div>
+        <p class="proj-lead">{p.summary}</p>
+        <div class="prose"><Content /></div>
+      </div>
+      <aside class="proj-side">
+        {p.scope.length > 0 && (
+          <>
+            <h2 class="side-h">Kapsam</h2>
+            <ul class="scope-list">{p.scope.map((s) => <li>{s}</li>)}</ul>
+          </>
+        )}
+        {services.length > 0 && (
+          <>
+            <h2 class="side-h">İlgili hizmetler</h2>
+            <ul class="side-links">{services.map((sv) => <li><a href={url(`/yapi/${sv.slug}/`)}>{sv.title} →</a></li>)}</ul>
+          </>
+        )}
+      </aside>
+    </div>
+
+    {p.images.length > 1 && (
+      <section class="wrap proj-gallery-wrap" aria-label="Fotoğraflar">
+        <div class="proj-gallery">
           {p.images.map((img, i) => (
-            <button type="button" data-full={full[i].src} aria-label={`Fotoğraf ${i + 1}`}>
-              <Image src={img} alt={altFor(i)} widths={[400, 700]} sizes="(max-width: 820px) 50vw, 380px" />
+            <button type="button" data-full={full[i].src} aria-label={`Fotoğraf ${i + 1}`} class={i === 0 ? "pg-big" : undefined}>
+              <Image src={img} alt={altFor(i)} widths={i === 0 ? [700, 1200] : [400, 700]} sizes={i === 0 ? "(max-width: 820px) 100vw, 800px" : "(max-width: 820px) 50vw, 400px"} />
             </button>
           ))}
         </div>
-      )}
-    </div>
+      </section>
+    )}
   </article>
 
   {posts.length > 0 && (

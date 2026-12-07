@@ -9,8 +9,9 @@ import { CATEGORIES } from "../../config";
 import DinarMap from "../../components/DinarMap.astro";
 import { DINAR } from "../../data/dinar";
 import { url } from "../../lib/url";
+import { byPhotosThenOrder } from "../../lib/projects";
 
-const projects = (await getCollection("projects")).sort((a, b) => a.data.order - b.data.order);
+const projects = (await getCollection("projects")).sort(byPhotosThenOrder);
 // Bu kategoriler, henüz işi olmasa bile filtrede her zaman görünür
 const ALWAYS_SHOW = ["taahhut", "cephe", "dekorasyon"];
 const filters: [string, string][] = [

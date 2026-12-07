@@ -5,7 +5,8 @@ era: aile
 partner: "Elyapı"
 summary: "Suadiye'de 40 daireli kentsel dönüşüm projesi. Elyapı ortaklığıyla anahtar teslim."
 location: "Suadiye, Kadıköy, İstanbul"
-year: "2012"
+yprovinces: [İstanbul]
+ear: "2012"
 scope:
   - "Kentsel dönüşüm"
   - "40 daire"

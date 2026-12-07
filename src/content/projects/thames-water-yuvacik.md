@@ -5,6 +5,7 @@ categories: [taahhut, dekorasyon]
 era: aile
 summary: "Yuvacık Barajı işletme firması Thames Water için Kocaeli genelinde 64 pompa istasyonunun tadilatı, Yuvacık arıtma tesisinde ek bina inşaatı ve open office iç dekorasyonu."
 location: "Yuvacık, Başiskele, Kocaeli"
+provinces: [Kocaeli]
 year: ""
 client: "Thames Water (Yuvacık Barajı işletmesi)"
 scope:

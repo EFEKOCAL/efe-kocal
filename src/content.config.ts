@@ -32,6 +32,12 @@ const projects = defineCollection({
       heroMosaic: z.boolean().default(false),
       // Bize ait olmayan fotoğrafların kaynağı ve lisansı (sitede görsellerin altında gösterilir)
       credits: z.array(z.string()).default([]),
+      // m² cinsinden bizim yaptığımız inşaat alanı (yalnızca dosyada açıkça yazılı ise). Ana sayfadaki toplam rakamı buradan hesaplanır.
+      area: z.number().optional(),
+      // Sıfırdan inşa ettiğimiz villa sayısı (ana sayfadaki toplam villa rakamı).
+      villas: z.number().optional(),
+      // Projenin yapıldığı Türkiye illeri; yurt dışı buraya girmez (ana sayfadaki il sayısı).
+      provinces: z.array(z.string()).default([]),
       featured: z.boolean().default(false),
       order: z.number().default(100), // küçük sayı = önce
     }),

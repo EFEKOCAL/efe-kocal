@@ -4,6 +4,8 @@ categories: [taahhut, dekorasyon, ince, peyzaj]
 era: aile
 summary: "6.000 m² inşaat imalatı, 52 odalı otel. Mobilyasına kadar anahtar teslim; havuzuyla birlikte."
 location: "Maşukiye, Kartepe, Kocaeli"
+area: 6000
+provinces: [Kocaeli]
 year: "2013"
 client: "Yalçın Eldoğan – Elyapı"
 scope:

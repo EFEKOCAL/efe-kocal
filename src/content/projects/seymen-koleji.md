@@ -4,7 +4,8 @@ categories: [taahhut, cephe, dekorasyon, ince]
 era: aile
 summary: "Ek binanın sıfırdan inşaatı; ana binada iç ve dış cephe, spor salonu tadilatı ve dekorasyon tadilatları."
 location: "Yahyakaptan, İzmit, Kocaeli"
-year: "2008–2010"
+yprovinces: [Kocaeli]
+ear: "2008–2010"
 client: "Seymen Koleji"
 scope:
   - "Ek bina inşaatı (sıfırdan)"

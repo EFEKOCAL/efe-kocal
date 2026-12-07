@@ -44,6 +44,7 @@ export const NAV = [
     ],
   },
   { href: "/hakkimda/", label: "Hakkımda" },
+  { href: "/imar-hesaplayici/", label: "Hesaplayıcı" },
   { href: "/blog/", label: "Blog" },
   // Mühendislik sayfası içerik gelene kadar menüde yok (sayfa duruyor, noindex)
 ];

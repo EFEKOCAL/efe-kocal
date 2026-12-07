@@ -5,6 +5,7 @@ categories: [ince, cephe]
 era: aile
 summary: "İzmit Kuruçeşme Doktorlar Sitesi bölgesindeki İrfan Sanal villalarında iç cephe ince işleri."
 location: "Kuruçeşme Doktorlar Sitesi bölgesi, İzmit, Kocaeli"
+provinces: [Kocaeli]
 year: ""
 client: "İrfan Sanal"
 scope:

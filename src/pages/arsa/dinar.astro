@@ -59,41 +59,43 @@ const jsonLd = {
 ---
 
 <Base title={D.seoTitle} description={D.seoDescription} image={og} jsonLd={jsonLd}>
-  <article>
-    <header class="article-head">
-      <div class="wrap">
-        <a href={url("/")} class="back">← Ana sayfa</a>
-        <div class="tags">
-          <span class="tag tag-live">Yeni · Kat karşılığı satılık</span>
-          <span class="tag">Afyonkarahisar / Dinar</span>
-        </div>
-        <h1>{D.title}</h1>
-        <p class="lead">
-          Düşündüğümüz proje: altta AVM, üstte konut, kapalı otopark.
-        </p>
-        <div class="hero-cta" style="margin:1.8em 0 0">
-          {CONTACT.whatsapp && <a href={waLink(D.waMessage)} class="btn btn-wa" target="_blank" rel="noopener">WhatsApp'tan görüşelim</a>}
-          <a href={D.mapsLink} class="btn btn-ghost" target="_blank" rel="noopener">Google Maps'te aç</a>
-        </div>
-      </div>
-    </header>
-
-    <div class="wrap">
-      <div class="dinar-proje">
-        <Image src={projeImg} alt="Dinar arsası örnek proje: altta AVM, üstte konut blokları" widths={[600, 900, 1200]} sizes="(max-width: 760px) 100vw, 50vw" loading="eager" />
-        <video src={url("/video/dinar-proje.mp4")} poster={url("/video/dinar-proje-poster.jpg")} autoplay muted loop playsinline preload="metadata" aria-label="Dinar arsası örnek proje videosu"></video>
-      </div>
-      <p class="credits" style="margin:10px 0 28px">Örnek proje · Temsili görsel</p>
-      <DinarMap route eager />
-      <ul class="credits" style="margin-top:10px"><li>Görsel: {D.credit}. İşaretlemeler bize ait.</li></ul>
+  <header class="page-hero dinar-hero">
+    <div class="ph-media" aria-hidden="true">
+      <Image src={projeImg} alt="" widths={[800, 1280, 1920]} sizes="100vw" loading="eager" fetchpriority="high" />
     </div>
-  </article>
-
-  <section class="section-tight section-dark">
+    <div class="ph-shade" aria-hidden="true"></div>
     <div class="wrap">
-      <dl class="figures figures-4">
+      <a href={url("/")} class="back">← Ana sayfa</a>
+      <p class="eyebrow"><span class="live-dot" aria-hidden="true"></span>Yeni · Kat karşılığı satılık · Afyonkarahisar / Dinar</p>
+      <h1>{D.title}</h1>
+      <p class="lead">Düşündüğümüz proje: altta AVM, üstte konut, kapalı otopark.</p>
+      <div class="hero-cta">
+        {CONTACT.whatsapp && <a href={waLink(D.waMessage)} class="btn" target="_blank" rel="noopener">WhatsApp'tan görüşelim</a>}
+        <a href={D.mapsLink} class="btn btn-ghost" target="_blank" rel="noopener">Google Maps'te aç</a>
+      </div>
+    </div>
+    <p class="ph-cap">Örnek proje · temsili görsel</p>
+  </header>
+
+  <section class="section-tight dinar-figs" aria-label="Arsa rakamları">
+    <div class="wrap">
+      <dl class="figures">
         {D.figures.map((f) => <div><dt>{f.value}</dt><dd>{f.label}</dd></div>)}
       </dl>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap route-grid">
+      <div>
+        <DinarMap route />
+        <ul class="credits"><li>Görsel: {D.credit}. İşaretlemeler bize ait.</li></ul>
+      </div>
+      <aside>
+        <h2 class="side-h">Tapu bilgileri</h2>
+        <dl class="facts">{D.tapu.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+        <p class="small muted" style="margin-top:1em">Kaynak: TKGM Parsel Sorgu. Tapu ve imar belgeleri görüşmede paylaşılır.</p>
+      </aside>
     </div>
   </section>
 
@@ -118,11 +120,10 @@ const jsonLd = {
           </div>
         </div>
       </div>
-      <aside>
-        <p class="eyebrow">Tapu bilgileri</p>
-        <dl class="facts">{D.tapu.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
-        <p class="small muted" style="margin-top:1em">Kaynak: TKGM Parsel Sorgu. Tapu ve imar belgeleri görüşmede paylaşılır.</p>
-      </aside>
+      <figure class="dinar-video">
+        <video src={url("/video/dinar-proje.mp4")} poster={url("/video/dinar-proje-poster.jpg")} autoplay muted loop playsinline preload="metadata" aria-label="Dinar arsası örnek proje videosu"></video>
+        <figcaption class="credits">Örnek proje · temsili görsel</figcaption>
+      </figure>
     </div>
   </section>
 

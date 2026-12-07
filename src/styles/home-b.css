@@ -103,6 +103,14 @@ body.home-b [data-reveal] { opacity: 1; transform: none; transition: none; }
   .hb-stats-grid dt { font-size: clamp(2.2rem, 11vw, 3.4rem); }
 }
 
+/* ============ 1999'DAN BERİ ============ */
+.hb-since { border-bottom: 1px solid var(--line); padding: clamp(56px, 8vw, 120px) 0; }
+.hb-since-grid { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(28px, 6vw, 96px); align-items: end; }
+.hb-since-year { margin: 0; font-size: clamp(5.5rem, 19vw, 17rem); line-height: 0.8; font-weight: 600; font-stretch: 122%; letter-spacing: -0.06em; color: var(--accent); font-variant-numeric: tabular-nums; }
+.hb-since-year small { display: block; font-size: 0.95rem; line-height: 1; letter-spacing: 0; font-stretch: 100%; font-weight: 600; color: var(--muted); margin: 0 0 18px 0.4em; }
+.hb-since-text p { font-size: clamp(1.4rem, 2.8vw, 2.5rem); line-height: 1.2; font-weight: 500; letter-spacing: -0.02em; max-width: 16em; margin: 0 0 24px; }
+@media (max-width: 760px) { .hb-since-grid { grid-template-columns: 1fr; gap: 20px; } }
+
 /* ============ PROJE GALERİSİ ============ */
 .hb-work { position: relative; background: var(--bg); }
 .hb-work-pin { overflow-x: clip; display: flex; flex-direction: column; padding: clamp(72px, 7vw, 104px) 0 clamp(20px, 2.4vw, 36px); }

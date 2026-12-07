@@ -99,7 +99,7 @@ body:has(.page-hero) .nav.scrolled, body:has(.page-hero) .nav.open { background:
 body:has(.page-hero) .page-hero { margin-top: 0; }
 .nav-inner { width: min(1680px, 100% - 2 * var(--g)); display: flex; align-items: center; justify-content: space-between; height: var(--nav-h); }
 .brand { display: inline-flex; align-items: center; gap: 0.65em; font-weight: 600; text-decoration: none; letter-spacing: -0.005em; }
-.mark { display: grid; place-items: center; width: 34px; height: 34px; border-radius: var(--radius-sm); background: var(--accent); color: #0c0d0e; font-family: var(--serif); font-size: 0.92rem; font-weight: 700; font-stretch: 120%; }
+.mark { display: block; width: 30px; height: 30px; flex: none; }
 .brand-text { font-stretch: 115%; font-weight: 600; }
 .nav-links { display: flex; align-items: center; gap: 1.7em; }
 .nav-links a:not(.btn) { text-decoration: none; font-size: 0.9rem; color: var(--muted); position: relative; padding: 4px 0; transition: color 0.15s; }

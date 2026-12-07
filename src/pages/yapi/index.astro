@@ -55,17 +55,16 @@ const jsonLd = {
   <PageHeader image={heroImg} caption="El Garden Otel, Maşukiye" eyebrow="İnşaat · Taahhüt · Gayrimenkul" title="Hizmetlerimiz" />
   <section class="section">
     <div class="wrap">
-      <div class="cards cards-3">
+      <div class="projects">
         {cards.map(({ s, img, alt, project }, i) => (
-          <a href={url(`/yapi/${s.slug}/`)} class="card svc-card" data-reveal>
-            <div class="svc-media">
-              {img && <Image src={img} alt={alt} widths={[400, 700]} sizes="(max-width: 1000px) 50vw, 380px" loading={i < 3 ? "eager" : "lazy"} />}
-              {project && <span class="svc-cap">{project}</span>}
+          <a href={url(`/yapi/${s.slug}/`)} class="project svc" data-reveal>
+            <div class="project-media">
+              {img && <Image src={img} alt={alt} widths={[400, 700]} sizes="(max-width: 1000px) 50vw, 400px" loading={i < 3 ? "eager" : "lazy"} />}
+              {project && <span class="badge">{project}</span>}
             </div>
-            <div class="svc-body">
+            <div class="project-body">
               <h3>{s.title}</h3>
-              <p>{s.short}</p>
-              <span class="more">Detaylar →</span>
+              <p class="svc-short">{s.short}</p>
             </div>
           </a>
         ))}
@@ -73,10 +72,9 @@ const jsonLd = {
     </div>
   </section>
 
-  <section class="section section-dark">
+  <section class="section">
     <div class="wrap">
-      <p class="eyebrow">Rakamlarla</p>
-      <h2 data-reveal>Projelerden</h2>
+      <h2 data-reveal>Rakamlarla</h2>
       <dl class="figures">
         {figures.map((f) => <div data-reveal><dt>{f.v}</dt><dd>{f.d}</dd></div>)}
       </dl>

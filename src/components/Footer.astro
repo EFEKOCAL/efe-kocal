@@ -1,4 +1,5 @@
 ---
+import Mark from "./Mark.astro";
 import { NAV, SITE } from "../config";
 import { contactLinks, url } from "../lib/url";
 import { SERVICES } from "../data/services";
@@ -9,7 +10,7 @@ const links = contactLinks();
 <footer class="footer">
   <div class="wrap footer-grid">
     <div class="footer-brand">
-      <a href={url("/")} class="brand"><span class="mark">EK</span><span class="brand-text">{SITE.name}</span></a>
+      <a href={url("/")} class="brand"><Mark /><span class="brand-text">{SITE.name}</span></a>
       <p>{SITE.role}</p>
       <p class="muted">{SITE.area}</p>
     </div>

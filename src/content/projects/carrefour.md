@@ -5,6 +5,7 @@ categories: [cephe, ince, dekorasyon, taahhut]
 era: aile
 summary: "2005–2006 yıllarında İstanbul, Ankara, Adana ve İzmit'te Carrefour mağazaları ve ChampionSA marketlerinde, toplam 9 noktada dış ve iç cephe, açık ve kapalı otopark tadilatı ve AVM dekorasyonu."
 location: "İstanbul, Ankara, Adana, İzmit"
+provinces: [İstanbul, Ankara, Adana, Kocaeli]
 year: "2005–2006"
 client: "CarrefourSA"
 scope:

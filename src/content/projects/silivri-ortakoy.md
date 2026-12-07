@@ -4,6 +4,9 @@ categories: [taahhut, gayrimenkul, cephe, ince, peyzaj]
 era: aile
 summary: "Silivri Ortaköy'de 6 havuzlu villa. Her biri 270 m², sıfırdan yap-sat proje."
 location: "Ortaköy, Silivri, İstanbul"
+area: 1620
+villas: 6
+provinces: [İstanbul]
 year: "2021–2023"
 scope:
   - "6 villa"

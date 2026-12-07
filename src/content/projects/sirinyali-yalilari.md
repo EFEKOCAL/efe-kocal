@@ -4,6 +4,7 @@ categories: [cephe, ince, taahhut, peyzaj]
 era: aile
 summary: "Kocaeli Körfez Şirinyalı'da iki yalıda iç ve dış cephe, ince işler, çatı, havuz ve peyzaj."
 location: "Şirinyalı, Körfez, Kocaeli"
+provinces: [Kocaeli]
 year: ""
 scope:
   - "İç ve dış cephe"

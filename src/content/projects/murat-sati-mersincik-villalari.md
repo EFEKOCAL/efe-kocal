@@ -5,6 +5,7 @@ categories: [ince, cephe]
 era: aile
 summary: "Derince Mersincik'te Murat Satı villalarının iç ve dış ince işleri."
 location: "Mersincik, Derince, Kocaeli"
+provinces: [Kocaeli]
 year: ""
 client: "Murat Satı"
 scope:

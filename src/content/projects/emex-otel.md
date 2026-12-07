@@ -5,6 +5,7 @@ categories: [cephe]
 era: aile
 summary: "İzmit'teki 5 yıldızlı Emex Otel'de (eski adıyla Grand Yükseliş Otel) iç ve dış cephe restorasyonu; dış cepheye özel karışım elastik macun uygulaması."
 location: "İzmit, Kocaeli"
+provinces: [Kocaeli]
 year: "2005"
 client: "Emex Otel"
 scope:

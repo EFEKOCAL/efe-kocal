@@ -5,6 +5,8 @@ categories: [taahhut, cephe, ince]
 era: aile
 summary: "Yazar Selman Tan için 1.300 m² inşaat alanlı şirket binası; araç asansörlü iki katlı yeraltı otoparkıyla temelden anahtar teslim."
 location: "Koşuyolu, Kadıköy, İstanbul"
+area: 1300
+provinces: [İstanbul]
 year: "2023–2024"
 client: "Selman Tan"
 clientLink: "/blog/selman-tan-kimdir/"

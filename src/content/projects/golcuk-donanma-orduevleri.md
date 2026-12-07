@@ -5,6 +5,7 @@ categories: [taahhut, dekorasyon]
 era: aile
 summary: "1999 depremi hasarı sonrası Gölcük Donanma Subay ve Astsubay Orduevlerinde güçlendirme, komple plan tadilatı, dekorasyon ve çatı yenileme."
 location: "Gölcük, Kocaeli"
+provinces: [Kocaeli]
 year: ""
 scope:
   - "Deprem sonrası güçlendirme"

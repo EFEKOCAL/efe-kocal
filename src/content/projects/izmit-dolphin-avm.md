@@ -4,7 +4,8 @@ categories: [ince]
 era: aile
 summary: "İzmit Dolphin AVM'de alçı, alçıpan, boya ve yağlı boya işleri."
 location: "İzmit, Kocaeli"
-year: "2005"
+yprovinces: [Kocaeli]
+ear: "2005"
 client: "Dolphin AVM"
 scope:
   - "Alçı"

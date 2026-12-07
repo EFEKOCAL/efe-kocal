@@ -5,6 +5,7 @@ categories: [ince, cephe]
 era: aile
 summary: "İzmit Kuruçeşme Fatih Mahallesi'nde Rahmi Seymen'in Vefa Sitesi'nde bütün ince işler: alçı, sıva ve dış cephe boyası."
 location: "Kuruçeşme Fatih, İzmit, Kocaeli"
+provinces: [Kocaeli]
 year: ""
 client: "Rahmi Seymen"
 scope:

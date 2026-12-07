@@ -5,6 +5,7 @@ categories: [ince, cephe]
 era: aile
 summary: "Derince Mersincik Mahallesi'nde Rahmi Seymen'in yaklaşık 150 dairelik konutlarında iç ve dış bütün işler."
 location: "Mersincik, Derince, Kocaeli"
+provinces: [Kocaeli]
 year: ""
 client: "Rahmi Seymen"
 scope:

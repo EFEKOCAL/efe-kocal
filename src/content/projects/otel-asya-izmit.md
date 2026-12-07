@@ -5,6 +5,7 @@ categories: [taahhut, dekorasyon, ince]
 era: aile
 summary: "İzmit Otel Asya'da kolon güçlendirmesi, restoran bölümü dekorasyonu ve 90 odanın komple tadilatı: alçı, alçıpan, boya ve dekorasyon."
 location: "İzmit, Kocaeli"
+provinces: [Kocaeli]
 year: "2012"
 client: "Otel Asya"
 scope:

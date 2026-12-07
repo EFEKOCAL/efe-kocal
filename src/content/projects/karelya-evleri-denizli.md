@@ -5,6 +5,7 @@ categories: [peyzaj, taahhut]
 era: aile
 summary: "Denizli Karelya Evleri'nde çok amaçlı spor sahaları (tenis ve basketbol), çocuk oyun parkı, açık hava spor aletleri ve traverten yürüyüş yolları yapımı."
 location: "Denizli"
+provinces: [Denizli]
 year: "2013"
 scope:
   - "Spor sahası yapımı"

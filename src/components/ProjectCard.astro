@@ -20,14 +20,12 @@ const meta = [p.location, p.year].filter(Boolean).join(" · ");
     {p.images.length > 1 && <span class="badge">{p.images.length} fotoğraf</span>}
   </div>
   <div class="project-body">
-    <div class="tags">
-      {p.categories.map((c) => <span class="tag">{CATEGORIES[c]}</span>)}
-      {p.era === "efe" && <span class="tag tag-accent">Efe Koçal</span>}
-      {p.partner && <span class="tag tag-partner">{p.partner} ortaklığı</span>}
-    </div>
+    <p class="project-cat">
+      {CATEGORIES[p.categories[0]]}
+      {p.era === "efe" && <span> · Efe Koçal</span>}
+      {p.partner && <span> · {p.partner} ortaklığı</span>}
+    </p>
     <h3>{p.title}</h3>
     {meta && <div class="meta">{meta}</div>}
-    <p>{p.summary}</p>
-    <span class="more">İncele →</span>
   </div>
 </a>

@@ -3,6 +3,7 @@ import { isPublished, byPinnedThenDate } from "../../lib/posts";
 import { getCollection } from "astro:content";
 import Base from "../../layouts/Base.astro";
 import PageHeader from "../../components/PageHeader.astro";
+import heroImg from "../../content/projects/kosuyolu-sirket-binasi/05-cephe-alt-konstruksiyon.jpg";
 import PostCard from "../../components/PostCard.astro";
 import { BLOG_CATEGORIES } from "../../config";
 
@@ -11,7 +12,7 @@ const cats = Object.entries(BLOG_CATEGORIES).filter(([k]) => posts.some((p) => p
 ---
 
 <Base title="Blog" description="İnşaat, gayrimenkul, teknoloji ve yapay zekâ üzerine yazılar. Sahadan ve mühendislikten notlar.">
-  <PageHeader eyebrow="Blog" title="Sahadan ve mühendislikten notlar" lead="İnşaat, gayrimenkul, teknoloji ve yapay zekâ üzerine öğrendiklerim." />
+  <PageHeader image={heroImg} caption="Koşuyolu, cephe alt konstrüksiyonu" eyebrow="Blog" title="Sahadan ve mühendislikten notlar" lead="İnşaat, gayrimenkul, teknoloji ve yapay zekâ üzerine öğrendiklerim." />
 
   <section class="section">
     <div class="wrap">

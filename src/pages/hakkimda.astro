@@ -1,6 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import PageHeader from "../components/PageHeader.astro";
+import heroImg from "../content/projects/hendek-kentsel-donusum/04-gece-beton-dokumu.jpg";
 import { Image } from "astro:assets";
 import efePhoto from "../assets/efe.jpg";
 import CtaBand from "../components/CtaBand.astro";
@@ -9,9 +10,10 @@ import { SITE } from "../config";
 
 <Base title="Hakkımda" description="Efe Koçal: bilgisayar mühendisliği öğrencisi; babası Mehmet Koçal'ın yanında taahhüt, dekorasyon ve gayrimenkul işlerini yürütüyor.">
   <PageHeader
-    eyebrow="Hakkımda"
-    title="Müteahhitlik ailemin mesleği. Ben onu yeni teknolojiyle yeniden kuruyorum."
-    lead="Yıllardır elle, tecrübeyle yürüyen bir işi dijital araçlarla daha ölçülebilir ve şeffaf hale getirmenin yollarını deniyorum. Keşfettiklerimi burada paylaşıyorum."
+    title="Hakkımda"
+    image={heroImg}
+    caption="Hendek kentsel dönüşüm, gece beton dökümü"
+    lead="İnşaat, taahhüt ve gayrimenkul. Sahadaki tecrübeyi dijital araçlarla birleştiriyorum."
   />
 
   <section class="section">
@@ -21,17 +23,10 @@ import { SITE } from "../config";
       </div>
       <div class="prose" data-reveal>
         <p>
-          Ben Efe Koçal. Bilgisayar mühendisliği okuyorum ve aynı zamanda ailemin yıllardır içinde olduğu inşaat,
-          dekorasyon ve gayrimenkul işlerini yürütüyorum.
+          Ben Efe Koçal. Bilgisayar mühendisliği okuyorum; ailemin inşaat, dekorasyon ve gayrimenkul işlerini yürütüyorum.
         </p>
         <p>
-          İnşaatın içinde büyüdüm: şantiye ortamı, ustalar, inişler, çıkışlar, hatta çıkamayışlar... Ama işin içine gerçekten girmem son
-          zamanlarda oldu. Babamla daha çok vakit geçirdikçe, sıfırdan bir kariyer planı kurmak yerine
-          mühendisliği bu işle birbirine entegre edebileceğimi gördüm.
-        </p>
-        <p>
-          Hedefim bu birikimi korumak; sahadan gelen tecrübeyi sistematik çalışma ve dijital araçlarla
-          birleştirerek geleneği büyütmek.
+          Şantiyede büyüdüm. Hedefim bu birikimi korumak ve mühendislikle büyütmek.
         </p>
       </div>
     </div>
@@ -41,7 +36,7 @@ import { SITE } from "../config";
   <section class="section section-dark">
     <div class="wrap">
       <blockquote class="quote" data-reveal>
-        İnşaat çok eski bir sektör. Ama işin yönetiminde teknolojinin yapabileceği daha çok şey var.
+        İnşaat eski bir sektör. Yönetimi yeni olabilir.
       </blockquote>
     </div>
   </section>

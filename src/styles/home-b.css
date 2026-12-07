@@ -193,7 +193,7 @@ body.home-b [data-reveal] { opacity: 1; transform: none; transition: none; }
   .home-b .nav-links a:not(.btn), .home-b .nav-dark .nav-links a:not(.btn) { color: var(--ink); font-stretch: 115%; font-weight: 500; }
   .home-b .nav-links .nav-sub a { color: var(--muted); }
   .hb-hero-body { padding-top: calc(var(--nav-h) + 20px); }
-  .hb-slide:first-child .hb-hero-img { object-position: 70% 50%; }
+  .hb-slide:first-child .hb-hero-img { object-position: 18% 50%; }
   /* Dar ekranda künye başlık satırının üstüne biniyordu; mobilde gizli */
   .hb-cap { display: none; }
   .hb-shade { background:

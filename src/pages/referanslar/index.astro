@@ -2,6 +2,7 @@
 import { getCollection } from "astro:content";
 import Base from "../../layouts/Base.astro";
 import PageHeader from "../../components/PageHeader.astro";
+import heroImg from "../../content/projects/normcity-bagcesme/03-turuncu-cephe.jpg";
 import ProjectCard from "../../components/ProjectCard.astro";
 import CtaBand from "../../components/CtaBand.astro";
 import { CATEGORIES } from "../../config";
@@ -25,7 +26,7 @@ const filters: [string, string][] = [
 ---
 
 <Base title="Projeler" description="Taahhüt, dış cephe, ince işler ve dekorasyon alanında yapılan işler: Carrefour mağazaları ve ChampionSA marketleri, El Garden ve Richmond otelleri, Suadiye ve Hendek kentsel dönüşüm projeleri, Koşuyolu şirket binası, Silivri villaları, Erbil Majidi Mall, Şirinyalı yalıları, Seymen Koleji ve daha fazlası.">
-  <PageHeader title="Projeler" />
+  <PageHeader image={heroImg} caption="Normcity Bağçeşme" title="Projeler" lead="Konut, otel, mağaza, okul ve ticari yapılarda taahhüt, cephe, ince işler ve dekorasyon." />
 
   <section class="section ongoing" id="devam-eden">
     <div class="wrap">

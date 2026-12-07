@@ -14,6 +14,11 @@ export function getStaticPaths() {
 const { service: s } = Astro.props as { service: Service };
 const related = (await getCollection("projects", (p) => p.data.categories.includes(s.category))).sort((a, b) => a.data.order - b.data.order);
 const others = SERVICES.filter((o) => o.slug !== s.slug);
+// Girişte bu hizmetin proje fotoğrafı (services.ts → photo)
+const all = await getCollection("projects");
+const heroProj = s.photo && all.find((p) => p.id === s.photo!.project);
+const heroIdx = heroProj ? heroProj.data.images.findIndex((img) => img.src.includes(s.photo!.file.replace(/\.jpg$/, ""))) : -1;
+const heroImg = heroProj && heroIdx >= 0 ? heroProj.data.images[heroIdx] : undefined;
 
 const graph: Record<string, unknown>[] = [
   { "@type": "Service", name: s.title, description: s.short, areaServed: "Türkiye", serviceType: s.title },
@@ -28,8 +33,8 @@ const jsonLd = { "@context": "https://schema.org", "@graph": graph };
 ---
 
 <Base title={s.title} description={s.short} jsonLd={jsonLd}>
-  <PageHeader eyebrow="İnşaat & Gayrimenkul · Hizmet" title={s.title} lead={s.short}>
-    <div class="hero-cta" style="margin-bottom:0">
+  <PageHeader image={heroImg} caption={heroProj?.data.title} eyebrow="Hizmet" title={s.title} lead={s.short}>
+    <div class="hero-cta">
       <a href={url("/iletisim/")} class="btn">Keşif talep et</a>
       <a href={url("/yapi/")} class="btn btn-ghost">Tüm hizmetler</a>
     </div>

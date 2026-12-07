@@ -1,0 +1,415 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHeader from "../components/PageHeader.astro";
+import heroImg from "../content/projects/hendek-kentsel-donusum/08-doseme-donatisi.jpg";
+import CtaBand from "../components/CtaBand.astro";
+import { DEFAULTS, TIPLER, ETIKET, flat, hesapla, kartlar, brutNot } from "../lib/imar";
+import { akisSvg, kutleSvg, planSvg, secenekHtml } from "../lib/imar-svg";
+import { url } from "../lib/url";
+
+const r = hesapla(flat(DEFAULTS));
+const cards = kartlar(r);
+const selKey = r.sel?.key ?? "";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  name: "İmar Hesaplayıcı",
+  url: new URL(url("/imar-hesaplayici/"), Astro.site).href,
+  description: "Arsa alanı, cephe, nizam, TAKS, KAKS ve kat sınırından arsanıza yapılabilecek tek bina, çok bina ve villa tipi yapılaşma seçeneklerini üreten, kuşbakışı plan ve bina kütlesini çizen ücretsiz ön fizibilite aracı.",
+  applicationCategory: "UtilitiesApplication",
+  operatingSystem: "Any",
+  inLanguage: "tr-TR",
+  isAccessibleForFree: true,
+  offers: { "@type": "Offer", price: "0", priceCurrency: "TRY" },
+};
+---
+
+<Base
+  title="İmar Hesaplayıcı: Arsama Ne Yapılır? TAKS, Emsal, Kat ve Bina Seçenekleri"
+  description="Arsa alanı, cephe, nizam, TAKS, KAKS ve kat sınırını girin; arsanıza yapılabilecek tek bina, çok bina ve villa tipi seçenekleri kuşbakışı plan ve bina kütlesi çizimiyle görün, sonra daire planını ve satışı hesaplayın."
+  jsonLd={jsonLd}
+>
+  <PageHeader image={heroImg} caption="Hendek, döşeme donatısı" eyebrow="Araçlar" title="İmar hesaplayıcı" lead="Arsanızın alanını ve imar değerlerini girin; yapılabilecek bina seçeneklerini görün, birini seçip dairelerinizi ve satışı planlayın." />
+
+  <section class="section">
+    <div class="wrap imar">
+      <form class="quote-form imar-form" id="imar-form" onsubmit="return false" autocomplete="off">
+        <p class="eyebrow imar-sh">1 · Arsa ve imar</p>
+        <div class="imar-field">
+          <label for="im-a">Net parsel alanı (m²)</label>
+          <input id="im-a" name="a" type="number" inputmode="decimal" min="100" max="5000" step="10" value={DEFAULTS.a} data-k="a" aria-describedby="im-a-h" />
+          <input type="range" min="100" max="5000" step="10" value={DEFAULTS.a} data-range="a" tabindex="-1" aria-label="Net parsel alanı kaydırıcı" />
+          <small id="im-a-h">İmar durumunda yazan net imar parseli alanı; taban ve emsal bunun üzerinden hesaplanır (Md. 5/5).</small>
+        </div>
+        <div class="imar-field">
+          <label for="im-c">Ön cephe genişliği (m)</label>
+          <input id="im-c" name="c" type="number" inputmode="decimal" min="1" max="1000" step="0.5" value={DEFAULTS.cephe ?? ""} data-k="c" placeholder="Boş: kare" aria-describedby="im-c-h" />
+          <small id="im-c-h">Yola bakan kenarın uzunluğu (tapu krokisi). Boş bırakırsanız arsa kare kabul edilir. <span id="imar-der">{r.derNot}</span></small>
+        </div>
+        <div class="imar-field">
+          <span class="imar-lbl" id="im-kul-l">Kullanım</span>
+          <div class="imar-seg imar-seg-3" role="radiogroup" aria-labelledby="im-kul-l">
+            <label><input type="radio" name="kul" value="konut" data-r checked /><span>Konut</span></label>
+            <label><input type="radio" name="kul" value="karma" data-r /><span>Karma</span></label>
+            <label><input type="radio" name="kul" value="ticaret" data-r /><span>Ticaret</span></label>
+          </div>
+          <small>Kat yüksekliği uyarıları için (Md. 28/1).</small>
+        </div>
+        <div class="imar-field">
+          <span class="imar-lbl" id="im-niz-l">Yapı nizamı</span>
+          <div class="imar-seg imar-seg-3" role="radiogroup" aria-labelledby="im-niz-l">
+            <label><input type="radio" name="niz" value="ayrik" data-r checked /><span>Ayrık</span></label>
+            <label><input type="radio" name="niz" value="blok" data-r /><span>Blok (ikiz)</span></label>
+            <label><input type="radio" name="niz" value="bitisik" data-r /><span>Bitişik</span></label>
+          </div>
+          <small>Planda yoksa ayrık nizam (Md. 8/5). Ayrık: iki yanda yan bahçe; blok: bir yan komşuya bitişik, diğer yan bahçe; bitişik: iki yan komşuya bitişik.</small>
+        </div>
+        <div class="imar-field">
+          <label for="im-taks">TAKS</label>
+          <input id="im-taks" name="taks" type="number" inputmode="decimal" min="0.05" max="1" step="0.01" value={DEFAULTS.taks ?? ""} data-k="taks" placeholder="0,40" aria-describedby="im-taks-h" />
+          <input type="range" min="0.05" max="1" step="0.01" value={DEFAULTS.taks ?? 0.05} data-range="taks" tabindex="-1" aria-label="TAKS kaydırıcı" />
+          <small id="im-taks-h">Binanın zemine oturabileceği alanın arsaya oranı. Boşsa ayrık ve blokta 0,40 alınır (Md. 5/6); bitişikte boşsa yalnızca bahçe mesafeleri sınırlar.</small>
+        </div>
+        <div class="imar-field">
+          <label for="im-kaks">KAKS / Emsal</label>
+          <input id="im-kaks" name="kaks" type="number" inputmode="decimal" min="0.1" max="6" step="0.05" value={DEFAULTS.kaks ?? ""} data-k="kaks" placeholder="Boş" aria-describedby="im-kaks-h" />
+          <input type="range" min="0.1" max="6" step="0.05" value={DEFAULTS.kaks ?? 0.1} data-range="kaks" tabindex="-1" aria-label="KAKS kaydırıcı" />
+          <small id="im-kaks-h">Toplam inşaat alanının arsa alanına oranı. Boşsa kat sınırı zorunludur; emsal = taban × kat adedi olur (Md. 21/4).</small>
+        </div>
+        <div class="imar-field">
+          <span class="imar-lbl" id="im-mod-l">Kat adedi veya Hmax</span>
+          <div class="imar-seg" role="radiogroup" aria-labelledby="im-mod-l">
+            <label><input type="radio" name="mod" value="kat" data-r data-mod checked /><span>Kat adedi</span></label>
+            <label><input type="radio" name="mod" value="hmax" data-r data-mod /><span>Hmax (m)</span></label>
+          </div>
+          <div class="imar-panel" data-panel="kat">
+            <input id="im-kat" name="kat" type="number" inputmode="decimal" min="1" max="100" step="1" value="" data-k="kat" placeholder="Sınırsız" aria-label="Kat adedi" aria-describedby="im-kat-h" />
+            <small id="im-kat-h">İmar durumundaki kat adedi. Boşsa aşağıdaki yol genişliğine bakılır; o da boşsa kat sınırı yok kabul edilir.</small>
+          </div>
+          <div class="imar-panel" data-panel="hmax" hidden>
+            <input id="im-hmax" name="hmax" type="number" inputmode="decimal" min="3" max="200" step="0.5" value="" data-k="hmax" placeholder="Boş" aria-label="Hmax (m)" aria-describedby="im-hmax-h" />
+            <small id="im-hmax-h">Azami bina yüksekliği: kot noktasından saçak seviyesine (Md. 4/1-n). Kat adedine aşağı yuvarlanarak çevrilir (Md. 9/1-c).</small>
+            <label for="im-sub">Subasman (m)</label>
+            <input id="im-sub" name="sub" type="number" inputmode="decimal" min="0" max="1.2" step="0.05" value={DEFAULTS.sub} data-k="sub" aria-describedby="im-sub-h" />
+            <small id="im-sub-h">Kot noktasından zemin kat döşemesine yükseklik; en fazla 1,20 m (Md. 9/1-c).</small>
+          </div>
+        </div>
+        <div class="imar-field">
+          <label for="im-yol">Yol genişliği (m) · isteğe bağlı</label>
+          <input id="im-yol" name="yol" type="number" inputmode="decimal" min="1" max="100" step="0.5" value="" data-k="yol" placeholder="Boş" aria-describedby="im-yol-h" />
+          <small id="im-yol-h">Planda kat ve yükseklik yoksa, kat sınırı yol genişliğinden bulunur (Md. 9/1-a). Kat adedi ya da Hmax girildiyse kullanılmaz.</small>
+        </div>
+        <div class="imar-field" role="group" aria-labelledby="im-bah-l">
+          <span class="imar-lbl" id="im-bah-l">Bahçe mesafeleri (m)</span>
+          <div class="imar-trio">
+            <label for="im-on">Ön<input id="im-on" name="on" type="number" inputmode="decimal" min="0" max="50" step="0.5" value={DEFAULTS.on} data-k="on" /></label>
+            <label for="im-yan">Yan<input id="im-yan" name="yan" type="number" inputmode="decimal" min="0" max="50" step="0.5" value={DEFAULTS.yan} data-k="yan" /></label>
+            <label for="im-arka">Arka<input id="im-arka" name="arka" type="number" inputmode="decimal" min="0" max="50" step="0.5" value={DEFAULTS.arka} data-k="arka" /></label>
+          </div>
+          <small>İmar durumunda farklıysa girin. Yönetmelikte ön 5, yan 3, arka 3 m; dört kattan yüksek binada yan ve arka mesafe her kat için 0,50 m artar (Md. 23/1).</small>
+        </div>
+        <div class="imar-field" role="group" aria-labelledby="im-var-l">
+          <span class="imar-lbl" id="im-var-l">Varsayımlar</span>
+          <label for="im-min">En küçük bina eni ve derinliği (m)</label>
+          <input id="im-min" name="min" type="number" inputmode="decimal" min="3" max="50" step="0.5" value={DEFAULTS.min} data-k="min" aria-describedby="im-min-h" />
+          <small id="im-min-h">Varsayılan 6 m: yönetmeliğin asgari parsel genişliği (yan bahçeler + 6 m, Md. 6/2) 6 m'lik binaya izin verir. Daha dar binalar seçenek olarak gösterilmez.</small>
+          <label for="im-ky">Kat yüksekliği (m)</label>
+          <input id="im-ky" name="ky" type="number" inputmode="decimal" min="2.4" max="5" step="0.1" value={DEFAULTS.ky} data-k="ky" aria-describedby="im-ky-h" />
+          <small id="im-ky-h">Döşeme üstünden döşeme üstüne ortalama yükseklik; bina yüksekliği ve bahçe artışı için kullanılır. Konutta en fazla 3,60 m; bodrum hariç 3 katı geçmeyen binalarda 4,00 m (Md. 28/1).</small>
+          <label for="im-verim">Verimlilik oranı (%)</label>
+          <input id="im-verim" name="verim" type="number" inputmode="decimal" min="60" max="100" step="1" value={DEFAULTS.verim} data-k="verim" aria-describedby="im-verim-h" />
+          <input type="range" min="60" max="100" step="1" value={DEFAULTS.verim} data-range="verim" tabindex="-1" aria-label="Verimlilik oranı kaydırıcı" />
+          <small id="im-verim-h">Emsal alanının daire içi net alana dönüşen kısmı; duvarlar ve emsale dahil ortak alanlar düşülür. Varsayımdır.</small>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn btn-ghost" id="imar-copy">Bağlantıyı kopyala</button>
+          <button type="button" class="btn btn-ghost" id="imar-reset">Sıfırla</button>
+        </div>
+      </form>
+
+      <div class="imar-out">
+        <p class="eyebrow imar-sh">Arsa ve imar sonuçları</p>
+        <ul class="imar-cards" id="imar-cards" aria-live="polite">
+          {cards.map((c) => (
+            <li data-card={c.key}>
+              <small>{c.label}</small>
+              <strong data-v>{c.value}</strong>
+              <span data-n>{c.note}</span>
+            </li>
+          ))}
+        </ul>
+        <ul class="imar-warn" id="imar-warn" role="status">
+          {r.uyarilar.map((u) => <li>{u}</li>)}
+        </ul>
+        <ul class="imar-info" id="imar-info">
+          {r.bilgiler.map((u) => <li>{u}</li>)}
+        </ul>
+        <p class="small muted">Plan notları, eğim, otopark ve sığınak zorunlulukları sonucu değiştirebilir; kesin bilgi için imar durumu belgesi alın.</p>
+
+        <p class="eyebrow imar-sh imar-sh-gap">2 · Yapılaşma seçenekleri</p>
+        <p class="small muted">Arsanıza sığan bina düzenleri, emsali en iyi kullananlar önde. Birini seçin.</p>
+        <div class="imar-opts" id="imar-opts" role="radiogroup" aria-label="Yapılaşma seçenekleri" set:html={secenekHtml(r, selKey)} />
+        <div class="imar-fig">
+          <p class="eyebrow">Kuşbakışı plan</p>
+          <div id="imar-plan" set:html={planSvg(r, r.sel, true)} />
+          <p class="small muted">Kesikli çizgi çekme zarfıdır; ölçüler metredir. Çizim şematiktir.</p>
+        </div>
+        <div class="imar-fig">
+          <p class="eyebrow">Bina kütlesi</p>
+          <div id="imar-kutle" set:html={kutleSvg(r)} />
+          <p class="small muted">Her kat tek bir blok, daire kutularının genişliği net m² ile orantılıdır. Villa tipinde daireler tüm bina yüksekliğince çizilir.</p>
+        </div>
+        <p class="small muted" id="imar-brut">{brutNot(r)}</p>
+
+        <p class="eyebrow imar-sh imar-sh-gap">3 · Daire planı</p>
+        <div class="imar-fig imar-mixbox" role="group" aria-labelledby="im-mix-l">
+          <span class="imar-lbl" id="im-mix-l">Daire karışımı</span>
+          <p class="imar-sum" id="imar-sum" aria-live="polite">{r.daireOzet}</p>
+          <small class="imar-hint">Her tipin net m² alanını ve adedini siz girin. Daireler seçili seçeneğin bina ve katlarına büyükten küçüğe, üst kattan başlayarak yerleşir. İsterseniz "Kalanı doldur" ile bir tipi otomatik dolduran seçebilirsiniz.</small>
+          <div class="imar-mix-head" aria-hidden="true"><span>Kalanı doldur</span><span>Net m²</span><span>Adet</span></div>
+          <div class="imar-mix-row imar-mix-none">
+            <label class="imar-fill"><input type="radio" name="fill" value="yok" data-r data-fill checked /><span>Yok</span></label>
+            <small>Otomatik doldurma kapalı</small>
+          </div>
+          {TIPLER.map((t) => (
+            <div class="imar-mix-row" data-row={t}>
+              <label class="imar-fill"><input type="radio" name="fill" value={t} data-r data-fill /><span>{ETIKET[t]}</span></label>
+              <input id={`im-s${t}`} name={`s${t}`} type="number" inputmode="decimal" min="20" max="500" step="5" value={DEFAULTS.s[t]} data-k={`s${t}`} aria-label={`${ETIKET[t]} net alanı (m²)`} />
+              <div class="imar-step">
+                <button type="button" data-step="-1" aria-label={`${ETIKET[t]} adedini azalt`}>−</button>
+                <input id={`im-n${t}`} name={`n${t}`} type="number" inputmode="numeric" min="0" max="999" step="1" value={DEFAULTS.n[t]} data-k={`n${t}`} aria-label={`${ETIKET[t]} adedi`} />
+                <button type="button" data-step="1" aria-label={`${ETIKET[t]} adedini artır`}>+</button>
+              </div>
+              <em class="imar-auto" data-auto hidden>otomatik</em>
+            </div>
+          ))}
+          <button type="button" class="btn btn-ghost imar-villa" id="imar-villa" hidden>Her binaya 1 villa</button>
+          <small id="imar-mix-info" aria-live="polite">{r.mixBilgi}</small>
+          <small id="imar-tek">{r.tekTipNot}</small>
+        </div>
+        <div class="imar-fig">
+          <p class="eyebrow">Alan akışı</p>
+          <div id="imar-akis" set:html={akisSvg(r)} />
+        </div>
+
+        <div class="imar-fig imar-sat" id="imar-satis">
+          <p class="eyebrow">4 · Satış</p>
+          <p class="small muted">Fiyatları siz girin; site fiyat önermez.</p>
+          {r.satis.satirlar.map((x) => (
+            <div class="imar-field imar-sat-row" data-sat={x.tip} hidden={x.adet === 0}>
+              <label for={`im-p${x.tip}`}>{x.etiket} · Daire başı satış fiyatı (₺)</label>
+              <input id={`im-p${x.tip}`} name={`p${x.tip}`} type="number" inputmode="decimal" min="0" step="50000" value="" placeholder="Fiyat girin" data-k={`p${x.tip}`} />
+              <small data-sat-n>{x.not}</small>
+            </div>
+          ))}
+          <p class="imar-sat-top" id="imar-satis-top" aria-live="polite">{r.satis.toplamMetin}</p>
+          <p class="small muted" id="imar-satis-not">{r.satis.not}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="wrap imar-how">
+      <h2>Nasıl hesaplanır?</h2>
+      <h3>İmar durumundan alınacak veriler</h3>
+      <ul>
+        <li>Net parsel alanı, kullanım (konut, karma, ticaret), yapı nizamı (ayrık, blok, bitişik).</li>
+        <li>TAKS, KAKS (emsal), kat adedi ya da Hmax, bahçe mesafeleri ve plan notları.</li>
+        <li>Tapu ve krokiden: ön cephe genişliği, parsel derinliği, yol genişliği.</li>
+      </ul>
+      <h3>Seçenek motoru</h3>
+      <ol>
+        <li><strong>Net alan</strong> üzerinden taban ve emsal hesaplanır (Md. 5/5). TAKS yoksa ayrık ve blokta en fazla 0,40 (Md. 5/6). Nizam planda yoksa ayrık sayılır (Md. 8/5).</li>
+        <li><strong>Kat sınırı</strong>: önce Hmax (Hmax − subasman) ÷ kat yüksekliği, aşağı yuvarlanır (Md. 9/1-c); ya da girilen kat adedi; ikisi de yoksa yol genişliğine göre Md. 9/1-a tablosu; hiçbiri yoksa en çok 60 kat denenir.</li>
+        <li><strong>Çekme zarfı</strong>: cepheden ve derinlikten bahçe mesafeleri düşülür (Md. 23/1). Dört kattan yüksek binada yan ve arka mesafe her kat için 0,50 m artar; kat sayısı = yükseklik ÷ 3, artık 2,50 m'yi aşarsa 1 kat sayılır (Md. 23/1-ç, d). Ayrıkta iki yan, blokta bir yan, bitişikte hiç yan bahçe düşülmez.</li>
+        <li><strong>Düzenler</strong>: zarfa yan yana c sütun × ön arkaya r sıra eşit bina yerleştirilir (c en çok 8, r en çok 4; bitişikte yalnızca sıra). Binalar arası mesafe, iki binanın yan mesafeleri toplamıdır (Md. 24).</li>
+        <li><strong>Bina başı taban</strong> = zarfa sığan alan ile TAKS × arsa ÷ bina sayısının küçüğü (Md. 20/3). Bina eni ya da derinliği en küçük ölçünün altına düşen düzen elenir.</li>
+        <li><strong>Kat sayısı</strong>: her düzen için 1'den kat sınırına kadar denenir; emsali karşılayan en küçük kat seçilir. Karşılayan yoksa en çok emsal veren kat seçilir. Emsal yoksa kat sınırı kullanılır (Md. 21/4).</li>
+        <li><strong>Sıralama</strong>: emsal kullanım yüzdesi yüksek olan önde; eşitse daha az bina, sonra daha çok kat. Aynı bina ve kat sayısından yalnızca en iyisi gösterilir; en çok 6 seçenek.</li>
+        <li><strong>Tür</strong>: tek bina; bina başına taban 200 m² ve altında, 3 kat ve altında ise villa tipi; diğerleri blok.</li>
+      </ol>
+      <h3>Daire planı ve satış</h3>
+      <ol>
+        <li><strong>Satılabilir net alan</strong> = kullanılan emsal × verimlilik oranı (varsayım). Bu oran emsal alanına göredir; emsal dışı alanlar dahil brüt alana oranlanınca genellikle %65–75 civarına denk gelir.</li>
+        <li><strong>Daireleri siz girersiniz</strong>: her tip için net m² ve adet. Bina × kat hücresinin net kapasitesi = kat alanı × verimlilik. Daireler büyükten küçüğe, üst kattan başlayarak sığdıkları ilk hücreye konur; hiçbir hücreye sığmayan sayılmaz. Villa tipinde hücre tüm binadır. "Kalanı doldur" seçilirse o tip her hücrenin kalan alanına sığdığı kadar eklenir.</li>
+        <li><strong>Satış</strong>: toplam satış = Σ (adet × daire fiyatı). Fiyatlar yalnızca sizin girdinizdir.</li>
+        <li><strong>Emsal dışı alanlar</strong>: balkon, merdiven gibi alanlar en fazla %30 ekleyebilir (Md. 5/8).</li>
+      </ol>
+      <h3>Varsayımlar</h3>
+      <ul>
+        <li>Parsel dikdörtgendir; binalar eşit boyutlu ve dikdörtgendir.</li>
+        <li>Binalar arası mesafe, iki binanın yan mesafeleri toplamıdır; hem yan yana hem ön arkaya aynı alınır.</li>
+        <li>En küçük bina eni ve derinliği varsayılan 6 m'dir: Md. 6/2'deki asgari parsel genişliği (yan bahçeler + 6 m) bu ölçüye karşılık gelir. Değiştirilebilir.</li>
+        <li>Asgari parsel genişliği ve derinliği (Md. 6) yalnızca uyarı olarak denetlenir.</li>
+      </ul>
+      <h3>Sınırlar</h3>
+      <ul>
+        <li>Düzensiz parsel şekli, eğim ve kot farkları hesaba katılmaz.</li>
+        <li>Otopark ve sığınak zorunlulukları hesaplanmaz.</li>
+        <li>Plan notları, özel hükümler ve çıkma gibi ayrıntılar sonucu değiştirebilir.</li>
+      </ul>
+      <p class="imar-disclaimer">Kaynak: Planlı Alanlar İmar Yönetmeliği (Resmî Gazete, 1 Temmuz 2026 tarihli 33297 sayılı değişiklik dahil).</p>
+      <p class="imar-disclaimer">Ön fizibilite içindir. Plan notları, eğim, otopark ve sığınak zorunlulukları sonucu değiştirebilir; kesin bilgi için belediyeden imar durumu belgesi alınmalı.</p>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>
+
+<script>
+  import { DEFAULTS, flat, hesapla, kartlar, brutNot, toHash, fromHash, type ImarResult } from "../lib/imar";
+  import { akisSvg, kutleSvg, planSvg, secenekHtml } from "../lib/imar-svg";
+
+  const form = document.getElementById("imar-form") as HTMLFormElement;
+  const nums = [...document.querySelectorAll<HTMLInputElement>("input[data-k]")];
+  const ranges = [...document.querySelectorAll<HTMLInputElement>("input[data-range]")];
+  const radios = [...document.querySelectorAll<HTMLInputElement>("input[data-r]")];
+  const $ = (id: string) => document.getElementById(id)!;
+
+  const panels = [...form.querySelectorAll<HTMLElement>("[data-panel]")];
+  const rows = [...document.querySelectorAll<HTMLElement>("[data-row]")];
+  const pick = (name: string, def: string) => radios.find((m) => m.name === name && m.checked)?.value ?? def;
+  const applyMod = () => {
+    panels.forEach((p) => (p.hidden = p.dataset.panel !== pick("mod", "kat")));
+  };
+  let selKey = "";
+  let lastOpts = "";
+  let last: ImarResult | null = null;
+
+  function setAll(v: Record<string, number | string | null>) {
+    const d: Record<string, string> = { mod: "kat", kul: "konut", niz: "ayrik", fill: "yok" };
+    radios.forEach((m) => (m.checked = m.value === String(v[m.name] ?? d[m.name])));
+    selKey = String(v.sec ?? "");
+    applyMod();
+    nums.forEach((n) => (n.value = v[n.dataset.k!] == null ? "" : String(v[n.dataset.k!])));
+    ranges.forEach((r) => { const x = v[r.dataset.range!]; if (x != null) r.value = String(x); });
+  }
+  function read() {
+    return {
+      ...Object.fromEntries(nums.map((n) => [n.dataset.k!, n.value])),
+      mod: pick("mod", "kat"), kul: pick("kul", "konut"), niz: pick("niz", "ayrik"), fill: pick("fill", "yok"), sec: selKey,
+    };
+  }
+  function render() {
+    const r = hesapla(read());
+    last = r;
+    kartlar(r).forEach((c) => {
+      const li = document.querySelector(`[data-card="${c.key}"]`)!;
+      li.querySelector("[data-v]")!.textContent = c.value;
+      li.querySelector("[data-n]")!.textContent = c.note;
+    });
+    $("imar-warn").innerHTML = r.uyarilar.map((u) => `<li>${u}</li>`).join("");
+    $("imar-info").innerHTML = r.bilgiler.map((u) => `<li>${u}</li>`).join("");
+    $("imar-der").textContent = r.derNot;
+    $("imar-brut").textContent = brutNot(r);
+
+    // Seçenek kartları: yalnızca içerik değişince yeniden kurulur (odak korunur)
+    const html = secenekHtml(r, "");
+    if (html !== lastOpts) { $("imar-opts").innerHTML = html; lastOpts = html; }
+    const key = r.sel?.key ?? "";
+    $("imar-opts").querySelectorAll<HTMLInputElement>("input[name='sec']").forEach((x) => (x.checked = x.value === key));
+    $("imar-plan").innerHTML = planSvg(r, r.sel, true);
+    $("imar-kutle").innerHTML = kutleSvg(r);
+    $("imar-akis").innerHTML = akisSvg(r);
+
+    // Daire karışımı: dolduran satır salt-okunur, adedi otomatik
+    rows.forEach((row) => {
+      const auto = row.dataset.row === r.input.fill;
+      const inp = row.querySelector<HTMLInputElement>("input[data-k^='n']")!;
+      if (auto) inp.value = String(r.adet[r.input.fill as "11"]);
+      inp.readOnly = auto;
+      row.querySelectorAll("button").forEach((b) => (b.disabled = auto));
+      row.querySelector<HTMLElement>("[data-auto]")!.hidden = !auto;
+    });
+    $("imar-sum").textContent = r.daireOzet;
+    $("imar-mix-info").textContent = r.mixBilgi;
+    $("imar-tek").textContent = r.tekTipNot;
+    $("imar-villa").hidden = r.sel?.tur !== "Villa tipi";
+
+    // Satış
+    r.satis.satirlar.forEach((x) => {
+      const row = document.querySelector<HTMLElement>(`[data-sat="${x.tip}"]`)!;
+      row.hidden = x.adet === 0;
+      row.querySelector("[data-sat-n]")!.textContent = x.not;
+    });
+    $("imar-satis-top").textContent = r.satis.toplamMetin;
+    $("imar-satis-not").textContent = r.satis.not;
+    history.replaceState(null, "", "#" + toHash({ ...r.input, sec: key || r.input.sec }));
+  }
+
+  nums.forEach((n) =>
+    n.addEventListener("input", () => {
+      const r = document.querySelector<HTMLInputElement>(`[data-range="${n.dataset.k}"]`);
+      if (r && n.value !== "") r.value = n.value;
+      render();
+    }),
+  );
+  radios.forEach((m) => m.addEventListener("change", () => {
+    if (m.name === "mod") applyMod();
+    if (m.name === "fill") {
+      // önceki dolduran satır elle girilebilir olur, 0'dan başlar
+      rows.forEach((row) => {
+        const inp = row.querySelector<HTMLInputElement>("input[data-k^='n']")!;
+        if (inp.readOnly) inp.value = "0";
+      });
+    }
+    render();
+  }));
+  $("imar-opts").addEventListener("change", (e) => {
+    const t = e.target as HTMLInputElement;
+    if (t.name === "sec") { selKey = t.value; render(); }
+  });
+  rows.forEach((row) =>
+    row.querySelectorAll<HTMLButtonElement>("button[data-step]").forEach((b) =>
+      b.addEventListener("click", () => {
+        const inp = row.querySelector<HTMLInputElement>("input[data-k^='n']")!;
+        if (inp.readOnly) return;
+        inp.value = String(Math.min(999, Math.max(0, (parseInt(inp.value, 10) || 0) + Number(b.dataset.step))));
+        render();
+      }),
+    ),
+  );
+  ranges.forEach((r) =>
+    r.addEventListener("input", () => {
+      document.querySelector<HTMLInputElement>(`input[data-k="${r.dataset.range}"]`)!.value = r.value;
+      render();
+    }),
+  );
+  // Villa tipi: her binaya 1 villa → 4+1 satırı, m² = bina net alanı, adet = bina sayısı
+  $("imar-villa").addEventListener("click", () => {
+    if (!last?.sel) return;
+    radios.forEach((m) => { if (m.name === "fill") m.checked = m.value === "yok"; });
+    nums.forEach((n) => { if (/^n\d\d$/.test(n.dataset.k!)) { n.readOnly = false; n.value = "0"; } });
+    document.querySelector<HTMLInputElement>("input[data-k='s41']")!.value = String(last.villaNet);
+    document.querySelector<HTMLInputElement>("input[data-k='n41']")!.value = String(last.sel.k);
+    render();
+  });
+
+  const copy = $("imar-copy");
+  copy.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(location.href);
+      copy.textContent = "Kopyalandı";
+    } catch {
+      copy.textContent = "Adres çubuğundan kopyalayın";
+    }
+    setTimeout(() => (copy.textContent = "Bağlantıyı kopyala"), 2000);
+  });
+  $("imar-reset").addEventListener("click", () => {
+    setAll(flat(DEFAULTS));
+    render();
+  });
+
+  const loadHash = () => {
+    if (location.hash.length > 1) {
+      setAll(flat(fromHash(location.hash)));
+      render();
+    }
+  };
+  applyMod();
+  loadHash();
+  // Aynı sayfada başka bir paylaşılan bağlantı açılırsa da güncellensin
+  addEventListener("hashchange", loadHash);
+</script>

@@ -1,12 +1,40 @@
 ---
-const { eyebrow, title, lead } = Astro.props as { eyebrow?: string; title: string; lead?: string };
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+
+// İç sayfa girişi. image verilirse: tam genişlikte kendi proje fotoğrafı
+// (ana sayfa hero'su gibi). Verilmezse: açık zeminde sade başlık.
+const { eyebrow, title, lead, image, imagePos, caption } = Astro.props as {
+  eyebrow?: string;
+  title: string;
+  lead?: string;
+  image?: ImageMetadata;
+  imagePos?: string;
+  caption?: string;
+};
 ---
 
-<section class="page-header">
-  <div class="wrap">
-    {eyebrow && <p class="eyebrow">{eyebrow}</p>}
-    <h1>{title}</h1>
-    {lead && <p class="lead">{lead}</p>}
-    <slot />
-  </div>
-</section>
+{image ? (
+  <section class="page-hero">
+    <div class="ph-media" aria-hidden="true">
+      <Image src={image} alt="" widths={[800, 1280, 1920]} sizes="100vw" loading="eager" fetchpriority="high" style={imagePos ? `object-position:${imagePos}` : undefined} />
+    </div>
+    <div class="ph-shade" aria-hidden="true"></div>
+    <div class="wrap">
+      {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+      <h1>{title}</h1>
+      {lead && <p class="lead">{lead}</p>}
+      <slot />
+    </div>
+    {caption && <p class="ph-cap">{caption}</p>}
+  </section>
+) : (
+  <section class="page-header">
+    <div class="wrap">
+      {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+      <h1>{title}</h1>
+      {lead && <p class="lead">{lead}</p>}
+      <slot />
+    </div>
+  </section>
+)}

@@ -1,6 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import PageHeader from "../components/PageHeader.astro";
+import heroImg from "../content/projects/silivri-selimpasa/02-villa-sirasi.jpg";
 import Icon from "../components/Icon.astro";
 import { CONTACT, SITE } from "../config";
 import { SERVICES } from "../data/services";
@@ -20,7 +21,7 @@ const jsonLd = {
 ---
 
 <Base title="İletişim" description="Tadilat, cephe, yeni yapı, kentsel dönüşüm ya da arsa değerlendirmesi için keşif talebi. WhatsApp, telefon veya form ile ulaşın." jsonLd={jsonLd}>
-  <PageHeader eyebrow="İletişim" title="Bir projeniz mi var?" lead="Keşif ve ilk görüşme için WhatsApp'tan tek tıkla yazın ya da formu doldurun.">
+  <PageHeader image={heroImg} caption="Silivri Selimpaşa villaları" eyebrow="İletişim" title="Bir projeniz mi var?" lead="Keşif ve ilk görüşme için WhatsApp'tan tek tıkla yazın ya da formu doldurun.">
     {CONTACT.whatsapp && (
       <div class="hero-cta" style="margin-bottom:0">
         <a href={waLink()} class="btn btn-wa" target="_blank" rel="noopener">WhatsApp ile yazın</a>

@@ -49,9 +49,10 @@ body.home-b [data-reveal] { opacity: 1; transform: none; transition: none; }
 .hb-rot .hb-slide.is-active .hb-hero-img { transform: scale(1.06); transition: transform 8.5s linear; }
 .hb-cap { position: absolute; z-index: 1; top: calc(var(--nav-h) + 28px); right: var(--g); margin: 0; font-family: var(--mono); font-size: 0.86rem; color: rgba(236, 233, 226, 0.75); text-align: right; }
 .hb-shade { position: absolute; inset: 0; z-index: -2; background:
-  linear-gradient(180deg, rgba(12, 13, 14, 0.62) 0, rgba(12, 13, 14, 0) 22%),
-  linear-gradient(90deg, rgba(12, 13, 14, 0.82) 0, rgba(12, 13, 14, 0.5) 45%, rgba(12, 13, 14, 0.1) 100%),
-  linear-gradient(0deg, #0c0d0e 0, rgba(12, 13, 14, 0.7) 22%, rgba(12, 13, 14, 0) 55%); }
+  linear-gradient(180deg, rgba(12, 13, 14, 0.55) 0, rgba(12, 13, 14, 0) 22%),
+  linear-gradient(90deg, rgba(12, 13, 14, 0.68) 0, rgba(12, 13, 14, 0.32) 45%, rgba(12, 13, 14, 0.05) 100%),
+  linear-gradient(0deg, #0c0d0e 0, rgba(12, 13, 14, 0.55) 18%, rgba(12, 13, 14, 0) 45%); }
+.hb-h1, .hb-lead, .hb-kicker p { text-shadow: 0 2px 18px rgba(0, 0, 0, 0.45); }
 
 .hb-hero-body { position: relative; z-index: 1; width: 100%; max-width: 1680px; margin-inline: auto; padding: calc(var(--nav-h) + 28px) var(--g) clamp(28px, 4vw, 52px); display: flex; flex-direction: column; justify-content: space-between; gap: 32px; }
 @keyframes hb-blink { 50% { opacity: 0.2; } }

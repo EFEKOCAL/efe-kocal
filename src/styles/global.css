@@ -212,10 +212,10 @@ a.card:hover { transform: translateY(-3px); border-color: var(--accent); }
 .pill-list li { padding: 6px 14px; border-radius: var(--pill); background: var(--surface); border: 1px solid var(--line); font-size: 0.9rem; color: var(--ink-2); }
 
 /* ============ FILTERS ============ */
-.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 2.2em; }
-.filters button { font: 500 0.86rem var(--sans); padding: 0.7em 1.2em; border-radius: var(--pill); border: 1px solid var(--line); background: transparent; color: var(--muted); cursor: pointer; transition: all 0.15s; }
-.filters button:hover { color: var(--ink); border-color: var(--line-strong); }
-.filters button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #0c0d0e; }
+.filters { display: flex; flex-wrap: wrap; gap: 4px 24px; margin-bottom: 2.4em; border-bottom: 1px solid var(--line); }
+.filters button { font: 500 0.98rem var(--sans); padding: 10px 0 12px; margin-bottom: -1px; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--muted); cursor: pointer; transition: color 0.15s, border-color 0.15s; }
+.filters button:hover { color: var(--ink); }
+.filters button[aria-pressed="true"] { color: var(--ink); border-bottom-color: var(--accent); }
 
 /* ============ PROJECTS ============ */
 /* Proje kartı: kutu yok; büyük fotoğraf, altında başlık (dergi düzeni) */
@@ -234,9 +234,9 @@ a.card:hover { transform: translateY(-3px); border-color: var(--accent); }
 .placeholder span { font-family: var(--serif); font-stretch: 118%; font-weight: 600; font-size: 2.4rem; color: var(--line-strong); display: block; line-height: 1; margin-bottom: 8px; }
 .empty { grid-column: 1 / -1; padding: 48px 24px; text-align: center; border: 1px dashed var(--line); border-radius: var(--radius); color: var(--muted); }
 
-.tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
-.tag { display: inline-block; font-family: var(--mono); font-size: 0.86rem; font-weight: 500; padding: 4px 10px; border-radius: var(--pill); border: 1px solid var(--line); color: var(--muted); }
-.tag-accent { background: var(--accent-tint); color: var(--accent-ink); border-color: rgba(255, 90, 31, 0.4); }
+.tags { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-bottom: 12px; }
+.tag { display: inline-block; font-size: 0.88rem; font-weight: 600; padding: 0; color: var(--accent-ink); }
+.tag-accent { color: var(--accent-ink); }
 
 /* ============ PROJECT DETAIL ============ */
 .detail-hero { aspect-ratio: 16 / 8; position: relative; border-radius: var(--radius); overflow: hidden; background: var(--bg-alt); margin-bottom: 48px; }
@@ -267,7 +267,7 @@ a.card:hover { transform: translateY(-3px); border-color: var(--accent); }
 .proj-hero .btn-ghost { color: #fff; border-color: rgba(255, 255, 255, 0.45); }
 .proj-hero .btn-ghost:hover { background: #fff; color: #111; border-color: #fff; }
 .kunye { border-bottom: 1px solid var(--line); padding: clamp(28px, 3.5vw, 44px) 0; }
-.kunye-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 24px clamp(20px, 3vw, 40px); margin: 0; }
+.kunye-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 24px clamp(20px, 3vw, 40px); margin: 0; }
 .kunye-grid div { min-width: 0; }
 .kunye-grid dt { font-size: 0.88rem; color: var(--muted); margin-bottom: 6px; }
 .kunye-grid dd { margin: 0; font-size: clamp(1.1rem, 1.5vw, 1.35rem); font-weight: 600; line-height: 1.25; letter-spacing: -0.01em; overflow-wrap: anywhere; }
@@ -286,6 +286,11 @@ a.card:hover { transform: translateY(-3px); border-color: var(--accent); }
 .proj-gallery .pg-big { grid-column: span 2; grid-row: span 2; }
 .proj-gallery img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
 .proj-gallery button:hover img { transform: scale(1.04); }
+@media (max-width: 760px) {
+  .filters { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: calc(-1 * var(--g)); padding-inline: var(--g); }
+  .filters::-webkit-scrollbar { display: none; }
+  .filters button { white-space: nowrap; flex: none; }
+}
 @media (max-width: 900px) {
   .proj-body { grid-template-columns: minmax(0, 1fr); }
   .proj-side { position: static; }

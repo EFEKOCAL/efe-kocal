@@ -49,7 +49,7 @@ async function init() {
     slides.forEach((s) => (imgOf(s).loading = "eager"));
     const show = (n: number) => {
       slides.forEach((s, i) => s.classList.toggle("is-active", i === n));
-      if (cap) cap.textContent = `0${n + 1} / 0${slides.length} — ${slides[n].dataset.label}`;
+      if (cap) cap.textContent = slides[n].dataset.label ?? "";
       cur = n;
     };
     const next = async () => {
@@ -101,6 +101,20 @@ async function init() {
     gsap.from(el, { autoAlpha: 0, y: 30, duration: 0.8, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 92%", once: true } }),
   );
   gsap.from(".cta-inner", { autoAlpha: 0, y: 40, duration: 1, ease: "power3.out", scrollTrigger: { trigger: ".cta-band", start: "top 80%", once: true } });
+
+  // ---- Rakamlar: görünür olunca 0'dan sayar (HTML'de son değer statik yazılı)
+  q("[data-count]").forEach((el) => {
+    const end = Number(el.getAttribute("data-count"));
+    const suffix = el.textContent!.includes("m²") ? " m²" : "";
+    const o = { v: 0 };
+    gsap.to(o, {
+      v: end,
+      duration: 1.8,
+      ease: "power2.out",
+      onUpdate: () => (el.textContent = Math.round(o.v).toLocaleString("tr-TR") + suffix),
+      scrollTrigger: { trigger: el, start: "top 90%", once: true },
+    });
+  });
 
   // ---- Proje galerisi
   const mm = gsap.matchMedia();

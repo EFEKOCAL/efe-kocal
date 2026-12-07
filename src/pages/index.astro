@@ -5,7 +5,7 @@ import Base from "../layouts/Base.astro";
 import Placeholder from "../components/Placeholder.astro";
 import PostCard from "../components/PostCard.astro";
 import CtaBand from "../components/CtaBand.astro";
-import { SITE, CONTACT, CATEGORIES } from "../config";
+import { SITE, CONTACT } from "../config";
 import { SERVICES } from "../data/services";
 import { url } from "../lib/url";
 import DinarMap from "../components/DinarMap.astro";
@@ -99,7 +99,7 @@ const jsonLd = {
       ))}
     </div>
     <div class="hb-shade" aria-hidden="true"></div>
-    <p class="hb-cap" data-hb-cap aria-hidden="true">01 / 0{heroSlides.length} — {heroSlides[0].label}</p>
+    <p class="hb-cap" data-hb-cap aria-hidden="true">{heroSlides[0].label}</p>
 
     <div class="hb-hero-body">
 
@@ -176,17 +176,11 @@ const jsonLd = {
                 ) : (
                   <Placeholder label={d.title} />
                 )}
-                <span class="hb-proj-idx hb-mono">{String(i + 1).padStart(2, "0")} / {String(featuredAll.length).padStart(2, "0")}</span>
               </div>
               <div class="hb-proj-body">
                 <p class="hb-mono hb-proj-meta">{[d.location, d.year].filter(Boolean).join(" · ")}</p>
                 <h3>{d.title}</h3>
                 <p class="hb-proj-sum">{d.summary}</p>
-                <ul class="hb-proj-tags">
-                  {d.categories.map((c) => <li>{CATEGORIES[c]}</li>)}
-                  {d.era === "efe" && <li>Efe Koçal</li>}
-                  {d.partner && <li>{d.partner} ortaklığı</li>}
-                </ul>
                 <span class="hb-more">İncele <i aria-hidden="true">→</i></span>
               </div>
             </a>
@@ -203,7 +197,6 @@ const jsonLd = {
       <h2 class="hb-h2"><span class="hb-mask"><span>Ne yapıyorum</span></span></h2>
       <div class="hb-rows">
         <a href={url("/yapi/")} class="hb-row">
-          <span class="hb-row-num hb-mono">01</span>
           <div class="hb-row-main">
             <h3>İnşaat &amp; Gayrimenkul</h3>
             <p>İnşaat taahhüdü, ticari yapılar ve gayrimenkul geliştirme. Ailemizin onlarca yıllık inşaat ve ticari tecrübesi, net teklif ve şeffaf takiple.</p>
@@ -212,7 +205,6 @@ const jsonLd = {
           <span class="hb-more">Hizmetleri gör <i aria-hidden="true">→</i></span>
         </a>
         <a href={url("/muhendislik/")} class="hb-row">
-          <span class="hb-row-num hb-mono">02</span>
           <div class="hb-row-main">
             <h3>Mühendislik &amp; Teknoloji</h3>
             <p>Marmara Üniversitesi Bilgisayar Mühendisliği öğrencisiyim. Projelerim ve profillerim bu bölümde.</p>

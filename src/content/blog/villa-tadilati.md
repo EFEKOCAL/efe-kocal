@@ -36,7 +36,7 @@ biten yüzey yeniden açılır.
 | Çatı onarımı, bölme duvar tamiri | Ruhsat eki projeleri değiştiren işler |
 
 Dış cephe rengi ve kaplaması için belediyenin kuralı olabilir. Sit alanı, Boğaziçi ve tescilli yapılarda
-ayrıca izin gerekir: [yalı tadilatı ve izinler](/blog/yali-tadilati/). İşe başlamadan önce ilçe
+ayrıca izin gerekir: [yalı tadilatı](/blog/yali-tadilati/). İşe başlamadan önce ilçe
 belediyesine sorulmalı.
 
 ## Maliyeti ne belirler?

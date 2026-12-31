@@ -8,6 +8,7 @@ area: 6000
 provinces: [Kocaeli]
 year: "2013"
 client: "Yalçın Eldoğan – Elyapı"
+clientLink: "/blog/yalcin-eldogan-kimdir/"
 scope:
   - "6.000 m² inşaat imalatı"
   - "52 oda"

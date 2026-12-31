@@ -3,6 +3,7 @@ title: "Selman Tan kimdir? Yazar Y. Selman Tan ve kitapları"
 description: "Y. Selman Tan kimdir? Erkam Yayınları'ndan çıkan biyografi kitapları ve Altınoluk dergisindeki yazılarıyla tanınan yazarın eserleri."
 date: 2026-12-02
 category: notlar
+projects: ["kosuyolu-sirket-binasi"]
 person:
   name: "Y. Selman Tan"
   alternateName: ["Selman Tan"]

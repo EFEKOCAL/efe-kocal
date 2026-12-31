@@ -22,6 +22,7 @@ export const GET: APIRoute = async ({ site }) => {
     ...(DINAR.ACTIVE ? ["## Aktif iş", `- [${DINAR.title}](${abs(DINAR.path)}): ${DINAR.short}`, ""] : []),
     "## Hizmetler",
     ...SERVICES.map((s) => `- [${s.title}](${abs(`/yapi/${s.slug}/`)}): ${s.short}`),
+    `- [Mağaza ve ofis tadilatı](${abs("/magaza-ofis-tadilati/")}): İstanbul'da mağaza, ofis, kafe, restoran ve otel tadilatı, anahtar teslim.`,
     "",
     "## Projeler",
     ...projects.map((p) => {

@@ -1,6 +1,6 @@
 ---
 import { CONTACT } from "../config";
-import { url, waLink } from "../lib/url";
+import { url, waLink, waNumber } from "../lib/url";
 const {
   title = "Bir projeniz mi var?",
   text = "Yeni bir yapı, ticari bir proje ya da bir arsa kararı. Görüşmek için WhatsApp'tan yazın ya da formu doldurun.",
@@ -15,7 +15,7 @@ const {
       <p>{text}</p>
     </div>
     <div class="form-actions">
-      {CONTACT.whatsapp && <a href={waLink(wa)} class="btn btn-wa" target="_blank" rel="noopener">WhatsApp ile yazın</a>}
+      {CONTACT.whatsapp && <a href={waLink(wa, waNumber(Astro.url.pathname))} class="btn btn-wa" target="_blank" rel="noopener">WhatsApp ile yazın</a>}
       <a href={url("/iletisim/")} class="btn">Keşif formu</a>
     </div>
   </div>

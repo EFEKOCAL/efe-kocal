@@ -26,6 +26,9 @@ export const CONTACT = {
   whatsapp: "905538544498", // başında + olmadan, ülke koduyla
   whatsappDisplay: "0553 854 44 98", // sitede bu haliyle görünür
   whatsappLabel: "Efe Koçal",
+  // İnşaat ve tadilat sayfaları (Hizmetler, Projeler, Mağaza ve ofis tadilatı) ile keşif formu bu numaraya yazar
+  whatsappYapi: "905327800800",
+  whatsappYapiLabel: "Mehmet Koçal",
   whatsappMessage: "Merhaba, efekocal.com üzerinden ulaşıyorum. Şu iş için görüşmek istiyorum: ",
   email: "iletisim@efekocal.com", // Cloudflare Email Routing ile Gmail'e yönlenir; sayfa kodunda parçalı yazılır
   instagram: "thisisefekocal", // kullanıcı adı, @ olmadan

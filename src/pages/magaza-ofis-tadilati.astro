@@ -1,0 +1,123 @@
+---
+/*
+ * Mağaza, ofis, kafe ve otel tadilatı: reklam ve arama için açılış sayfası.
+ * Sadece iş tanımı; anlatım cümlesi yazma.
+ */
+import { Image } from "astro:assets";
+import Base from "../layouts/Base.astro";
+import PageHeader from "../components/PageHeader.astro";
+import CtaBand from "../components/CtaBand.astro";
+import { CONTACT, SITE } from "../config";
+import { telLink, url, waLink, waNumber } from "../lib/url";
+
+import hero from "../content/projects/kosuyolu-sirket-binasi/08-salon.jpg";
+import mutfak from "../content/projects/kosuyolu-sirket-binasi/09-mutfak.jpg";
+import zemin from "../content/projects/kosuyolu-sirket-binasi/15-zemin-kat.jpg";
+import merdiven from "../content/projects/kosuyolu-sirket-binasi/11-merdiven-holu.jpg";
+import kapi from "../content/projects/kosuyolu-sirket-binasi/10-avluya-acilan-kapi.jpg";
+import avlu from "../content/projects/kosuyolu-sirket-binasi/01-avlu-peyzaj.jpg";
+import restoran from "../content/projects/el-garden-hotel/03-restoran.jpg";
+import magaza from "../content/projects/erbil-majidi-mall/03-collezione-ic.jpg";
+import vitrin from "../content/projects/erbil-majidi-mall/02-collezione-cephe.jpg";
+import optik from "../content/projects/erbil-majidi-mall/05-kanyon-optik-ic.jpg";
+
+const title = "Mağaza ve Ofis Tadilatı, Anahtar Teslim — İstanbul";
+const description =
+  "İstanbul'da mağaza, ofis, kafe, restoran ve otel tadilatı. Alçıpan, zemin, elektrik, klima, mutfak, mobilya, boya. Keşif ve kalem kalem yazılı teklif.";
+const waText = "Merhaba, efekocal.com tadilat sayfasından yazıyorum.\nMekân (mağaza / ofis / kafe / otel): \nİlçe: \nYaklaşık m²: \nNe zaman başlamalı: ";
+
+const kosuyolu = { m: "Koşuyolu, Kadıköy · 2023–2024", href: "/referanslar/kosuyolu-sirket-binasi/" };
+const erbil = { m: "Majidi Mall, Erbil · 35 günde teslim", href: "/referanslar/erbil-majidi-mall/" };
+const works = [
+  { img: mutfak, alt: "Koşuyolu Şirket Binası mutfağı, beyaz dolaplar, ray spotlar ve gizli ışıklı tavan", t: "Mutfak ve gizli ışıklı tavan", ...kosuyolu },
+  { img: zemin, alt: "Koşuyolu Şirket Binası zemin katı, parlak gri porselen zemin ve spot aydınlatma", t: "Porselen zemin ve spot aydınlatma", ...kosuyolu },
+  { img: merdiven, alt: "Koşuyolu Şirket Binası merdiven holü, ahşap basamaklı çelik merdiven, cam korkuluk ve taş duvar", t: "Çelik merdiven, cam korkuluk, taş duvar", ...kosuyolu },
+  { img: kapi, alt: "Avluya açılan çift kanatlı siyah alüminyum kapı", t: "Alüminyum doğrama", ...kosuyolu },
+  { img: avlu, alt: "Koşuyolu Şirket Binası avlusu, ahşap oturma bankları, saksılı bitkiler ve çim alan", t: "Avlu ve peyzaj", ...kosuyolu },
+  { img: restoran, alt: "El Garden Otel restoranı, tuğla kaplı kolonlar ve gizli ışıklı tavan", t: "Otel restoranı", m: "El Garden Otel, Maşukiye", href: "/referanslar/el-garden-hotel/" },
+  { img: magaza, alt: "Collezione mağaza içi, raf ve askı sistemleri", t: "Giyim mağazası", ...erbil },
+  { img: vitrin, alt: "Collezione mağaza cephesi, Majidi Mall AVM koridoru", t: "Mağaza cephesi ve vitrin", ...erbil },
+  { img: optik, alt: "Kanyon Optik mağaza içi, ışıklı gözlük teşhir dolapları", t: "Optik mağazası", ...erbil },
+];
+
+const scope = [
+  "Alçıpan bölme ve asma tavan",
+  "Zemin ve seramik",
+  "Elektrik ve aydınlatma",
+  "Klima",
+  "Mutfak",
+  "Mobilya, raf ve teşhir",
+  "Boya ve alçı",
+  "Merdiven ve korkuluk",
+  "Kapı ve doğrama",
+  "Kepenk ve kamera",
+  "Dış cephe ve vitrin",
+];
+
+const steps = [
+  { t: "Keşif", d: "Yerinde inceleme ve ölçü" },
+  { t: "Teklif", d: "Kalem kalem, yazılı" },
+  { t: "Planlama", d: "İş programı, malzeme, ekip" },
+  { t: "Uygulama", d: "Saha yönetimi" },
+  { t: "Teslim", d: "Kontrol ve teslim" },
+];
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: "Mağaza ve ofis tadilatı",
+  serviceType: "Anahtar teslim ticari tadilat ve dekorasyon",
+  description,
+  areaServed: { "@type": "City", name: SITE.city },
+  provider: { "@type": "GeneralContractor", name: SITE.name, telephone: telLink().replace("tel:", ""), url: new URL(url("/"), Astro.site).href },
+};
+---
+
+<Base title={title} description={description} jsonLd={jsonLd}>
+  <PageHeader
+    image={hero}
+    caption="Koşuyolu Şirket Binası, Kadıköy"
+    eyebrow="Mehmet Koçal · 1999'dan beri"
+    title="Mağaza ve ofis tadilatı"
+    lead="Mağaza, ofis, kafe, restoran, otel. İstanbul. Anahtar teslim."
+  >
+    <div class="hero-cta">
+      <a href={telLink()} class="btn">Ara: {CONTACT.phone}</a>
+      <a href={waLink(waText, waNumber(Astro.url.pathname))} class="btn btn-wa" target="_blank" rel="noopener">WhatsApp ile yazın</a>
+    </div>
+  </PageHeader>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>Yapılan işler</h2>
+      <div class="projects works">
+        {works.map((w) => (
+          <a href={url(w.href)} class="project">
+            <div class="project-media"><Image src={w.img} alt={w.alt} widths={[480, 800]} sizes="(max-width: 720px) 100vw, 400px" /></div>
+            <div class="project-body"><h3>{w.t}</h3><div class="meta">{w.m}</div></div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="wrap two-col">
+      <h2>İş kalemleri</h2>
+      <ul class="check-list">{scope.map((i) => <li>{i}</li>)}</ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>Süreç</h2>
+      <ol class="process">{steps.map((s) => <li><h3>{s.t}</h3><p>{s.d}</p></li>)}</ol>
+    </div>
+  </section>
+
+  <CtaBand title="Keşif ve teklif" text="Mekân türü, ilçe, yaklaşık m², fotoğraf." wa={waText} />
+</Base>
+
+<style>
+  .works { margin-top: 2em; }
+</style>

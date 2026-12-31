@@ -37,7 +37,11 @@ const jsonLd = { "@context": "https://schema.org", "@graph": graph };
   <PageHeader image={heroImg} caption={heroProj?.data.title} eyebrow="Hizmet" title={s.title} lead={s.short}>
     <div class="hero-cta">
       <a href={url("/iletisim/")} class="btn">Keşif talep et</a>
-      <a href={url("/yapi/")} class="btn btn-ghost">Tüm hizmetler</a>
+      {s.slug === "dekorasyon-ic-mimari" ? (
+        <a href={url("/magaza-ofis-tadilati/")} class="btn btn-ghost">Mağaza ve ofis tadilatı</a>
+      ) : (
+        <a href={url("/yapi/")} class="btn btn-ghost">Tüm hizmetler</a>
+      )}
     </div>
   </PageHeader>
 
@@ -97,5 +101,8 @@ const jsonLd = { "@context": "https://schema.org", "@graph": graph };
     </div>
   </section>
 
-  <CtaBand title={`${s.title} için keşif`} />
+  <CtaBand
+    title={`${s.title} için keşif`}
+    text={["dekorasyon", "ince"].includes(s.category) ? "Mekân türü, ilçe, yaklaşık m², fotoğraf." : undefined}
+  />
 </Base>

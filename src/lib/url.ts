@@ -8,8 +8,14 @@ export function url(path = "/") {
 }
 
 /** WhatsApp sohbetini hazır mesajla açan link. */
-export function waLink(text = CONTACT.whatsappMessage) {
-  return `https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(text)}`;
+export function waLink(text = CONTACT.whatsappMessage, number = CONTACT.whatsapp) {
+  return `https://wa.me/${number}?text=${encodeURIComponent(text)}`;
+}
+
+/** Sayfanın WhatsApp numarası: inşaat ve tadilat sayfalarında Mehmet Koçal, diğerlerinde Efe Koçal. */
+export function waNumber(pathname: string) {
+  const yapi = ["/yapi/", "/referanslar/", "/magaza-ofis-tadilati/"].some((p) => pathname.startsWith(url(p)));
+  return yapi ? CONTACT.whatsappYapi : CONTACT.whatsapp;
 }
 
 /** tel: linki uluslararası biçimde (+90...). */
@@ -22,6 +28,7 @@ export function contactLinks() {
   const c = CONTACT;
   const out: { label: string; value: string; href: string; icon: IconName; eml?: [string, string] }[] = [];
   if (c.whatsapp) out.push({ label: c.whatsappLabel ? `WhatsApp · ${c.whatsappLabel}` : "WhatsApp", value: c.whatsappDisplay || "Mesaj gönder", href: waLink(), icon: "whatsapp" });
+  if (c.whatsappYapi) out.push({ label: `WhatsApp · ${c.whatsappYapiLabel}`, value: c.phone, href: waLink(undefined, c.whatsappYapi), icon: "whatsapp" });
   if (c.phone) out.push({ label: c.phoneLabel ? `Telefon · ${c.phoneLabel}` : "Telefon", value: c.phone, href: telLink(), icon: "phone" });
   if (c.email) {
     // Adres sayfa kodunda düz yazılmaz; tarayıcıda Base.astro'daki script birleştirir (spam botlarına karşı).

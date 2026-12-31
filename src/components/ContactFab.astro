@@ -1,10 +1,10 @@
 ---
 import { CONTACT } from "../config";
-import { telLink, waLink } from "../lib/url";
+import { telLink, waLink, waNumber } from "../lib/url";
 
 // Ekranın sağ altında sabit duran iletişim butonu.
 // WhatsApp numarası varsa WhatsApp'ı hazır mesajla açar, yoksa telefonu arar. İkisi de boşsa görünmez.
-const href = CONTACT.whatsapp ? waLink() : CONTACT.phone ? telLink() : "";
+const href = CONTACT.whatsapp ? waLink(undefined, waNumber(Astro.url.pathname)) : CONTACT.phone ? telLink() : "";
 const label = CONTACT.whatsapp ? "WhatsApp ile yazın" : "Hemen arayın";
 ---
 
